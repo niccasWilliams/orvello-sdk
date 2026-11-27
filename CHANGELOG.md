@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.53 - 2026-11-28
+
+- `OrvelloApiError.headers`: die diagnostischen Antwort-Kopfzeilen (`server`, `via`, `cf-ray`, `cf-mitigated`, `retry-after`, `ratelimit-*`, `x-ratelimit-*`, `x-railway-*`, Namen klein). Der Client fuellt sie bei jedem Antwortfehler (Token-Abruf, Anfrage, `success=false`, PDF-Abruf). Auth-, Cookie- und sonstige Kopfzeilen bleiben draussen. Neuer sechster Konstruktor-Parameter mit Standard `{}`, bestehende Aufrufe bleiben gueltig. Neu exportiert: `diagnosticResponseHeaders(headers)`.
+- `describeTokenFailure` nennt bei 429 und 5xx den Antwortgeber: die App (RateLimit-Kopf), den Railway-Proxy (`x-railway-*`), eine Cloudflare-Regel (`cf-mitigated`) oder den Cloudflare-Rand (`server=cloudflare` mit `cf-ray`), dazu `cf-ray` und bei 429 `Retry-After`. Ohne Kopfzeilen bleibt die Meldung wie bisher (PRB-000206, TSK-000472 #5397).
+
 ## 0.7.52 - 2026-11-27
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
