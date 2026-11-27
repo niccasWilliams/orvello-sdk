@@ -2984,11 +2984,11 @@ export const apiRoutes_managing_companies = {
   "managing_companies_invites_pending_company_preview": {
     method: "GET",
     path: "/managing-companies/invites/pending/company/:managingCompanyId/preview",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["managing-companies","invites"],
       summary: "Invite-Preview (Unternehmensdaten)",
-      description: "Preview von Unternehmensdaten zu einem Invite-Token (z.B. zur Anzeige vor Annahme). Auth: Bearer.",
+      description: "Preview von Unternehmensdaten zu einem Invite-Token (z.B. zur Anzeige vor Annahme). Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
       validated: {"params":true,"query":true,"body":false},
     },
     types: null as unknown as {
@@ -3003,11 +3003,11 @@ export const apiRoutes_managing_companies = {
   "managing_companies_invites_accept": {
     method: "POST",
     path: "/managing-companies/invites/accept/:token",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["managing-companies","invites"],
       summary: "Einladung annehmen",
-      description: "Nimmt eine Einladung per Token an und legt/aktiviert die Zuweisung. Auth: Bearer.",
+      description: "Nimmt eine Einladung per Token an und legt/aktiviert die Zuweisung. Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
       validated: {"params":true,"query":false,"body":false},
     },
     types: null as unknown as {
@@ -3022,11 +3022,11 @@ export const apiRoutes_managing_companies = {
   "managing_companies_invites_reject": {
     method: "POST",
     path: "/managing-companies/invites/reject/:token",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["managing-companies","invites"],
       summary: "Einladung ablehnen",
-      description: "Lehnt eine Einladung per Token ab. Auth: Bearer.",
+      description: "Lehnt eine Einladung per Token ab. Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
       validated: {"params":true,"query":false,"body":false},
     },
     types: null as unknown as {
@@ -3041,11 +3041,11 @@ export const apiRoutes_managing_companies = {
   "managing_companies_invites_cancel": {
     method: "DELETE",
     path: "/managing-companies/invites/cancel/:inviteId",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["managing-companies","invites"],
       summary: "Einladung stornieren",
-      description: "Storniert eine ausstehende Einladung (i.d.R. durch Admin/Editor). Auth: Bearer.",
+      description: "Storniert eine ausstehende Einladung (i.d.R. durch Admin/Editor). Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {

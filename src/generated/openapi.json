@@ -101012,7 +101012,7 @@
           "invites"
         ],
         "summary": "Invite-Preview (Unternehmensdaten)",
-        "description": "Preview von Unternehmensdaten zu einem Invite-Token (z.B. zur Anzeige vor Annahme). Auth: Bearer.",
+        "description": "Preview von Unternehmensdaten zu einem Invite-Token (z.B. zur Anzeige vor Annahme). Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -101162,7 +101162,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "http",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/managing-companies/invites/accept/:token": {
@@ -101173,7 +101176,7 @@
           "invites"
         ],
         "summary": "Einladung annehmen",
-        "description": "Nimmt eine Einladung per Token an und legt/aktiviert die Zuweisung. Auth: Bearer.",
+        "description": "Nimmt eine Einladung per Token an und legt/aktiviert die Zuweisung. Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -101254,7 +101257,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "http",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/managing-companies/invites/reject/:token": {
@@ -101265,7 +101271,7 @@
           "invites"
         ],
         "summary": "Einladung ablehnen",
-        "description": "Lehnt eine Einladung per Token ab. Auth: Bearer.",
+        "description": "Lehnt eine Einladung per Token ab. Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -101334,7 +101340,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "http",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/managing-companies/invites/cancel/:inviteId": {
@@ -101345,7 +101354,7 @@
           "invites"
         ],
         "summary": "Einladung stornieren",
-        "description": "Storniert eine ausstehende Einladung (i.d.R. durch Admin/Editor). Auth: Bearer.",
+        "description": "Storniert eine ausstehende Einladung (i.d.R. durch Admin/Editor). Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -101436,7 +101445,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "http",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/managing-companies/api-keys/create": {
