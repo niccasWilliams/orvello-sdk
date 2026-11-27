@@ -101,6 +101,8 @@ export type PfAllocationKind = 'percent' | 'fixed' | 'remainder';
 // BASE APP TYPES (schema.ts)
 // ============================================================================
 
+export type EmailTokenPurpose = "verify" | "email_change" | "email_change_revoke";
+
 export type SessionOrigin = "direct" | "account_bridge";
 
 export type NodeBillUser = {
@@ -113,6 +115,11 @@ export type NodeBillUser = {
   lastName: string | null;
   name: string | null;
   emailVerifiedAt: Date | null;
+  /**
+   * Neue Adresse, die auf Bestaetigung wartet (SEC-000014 #4374). Bis zum Klick im neuen Postfach
+   * bleibt `email` die gueltige Adresse; ein Widerruf aus dem alten Postfach leert das Feld.
+   */
+  pendingEmail: string | null;
   /**
    * Letzter Sync-Zeitpunkt vom Frontend. Vergleich gegen sourceUpdatedAt
    * im /internal/users/sync schützt vor Out-of-order-Updates.
@@ -156,6 +163,11 @@ export type UserInsert = {
   lastName?: string | null;
   name?: string | null;
   emailVerifiedAt?: Date | null;
+  /**
+   * Neue Adresse, die auf Bestaetigung wartet (SEC-000014 #4374). Bis zum Klick im neuen Postfach
+   * bleibt `email` die gueltige Adresse; ein Widerruf aus dem alten Postfach leert das Feld.
+   */
+  pendingEmail?: string | null;
   /**
    * Letzter Sync-Zeitpunkt vom Frontend. Vergleich gegen sourceUpdatedAt
    * im /internal/users/sync schützt vor Out-of-order-Updates.
@@ -296,6 +308,7 @@ export type AuthEmailVerificationToken = {
   userId: number;
   tokenHash: string;
   email: string;
+  purpose: EmailTokenPurpose;
   expiresAt: Date;
   consumedAt: Date | null;
   createdAt: Date;
@@ -305,6 +318,7 @@ export type AuthEmailVerificationTokenInsert = {
   userId: number;
   tokenHash: string;
   email: string;
+  purpose?: EmailTokenPurpose;
   expiresAt: Date;
   consumedAt?: Date | null;
   createdAt: Date;
@@ -337,6 +351,8 @@ export type DirectAuthUser = {
   imageUpdatedAt: Date | null;
   emailVerified: boolean;
   emailVerifiedAt: Date | null;
+  /** Neue Adresse, die auf den Klick im neuen Postfach wartet; bis dahin gilt `email`. */
+  pendingEmail: string | null;
   createdAt: Date;
   updatedAt: Date | null;
 };
@@ -386,6 +402,11 @@ export type DirectAuthResponse = {
   user: DirectAuthUser;
   accessToken: string;
   refreshToken: string;
+};
+
+export type DirectAuthRegisterResponse = {
+  ok: true;
+  verificationRequired: true;
 };
 
 export type DirectAuthVerifyEmailResponse = {
@@ -452,7 +473,7 @@ export type AppLogId = number;
 
 export type Webhook = {
   id: number;
-  /** z. B. "Stripe", "PayPal", "Printful" */
+  /** z. B. "Stripe", "PayPal", "Printful" */
   provider: string;
   eventType: string;
   externalId: string;
@@ -499,7 +520,8 @@ export type RolePermission = {
   id: number;
   roleId: number;
   permissionId: number;
-  assignedBy: number;
+  /** Wer vergeben hat. Faellt beim Loeschen dieses Kontos auf null, die Vergabe bleibt (SEC-000014 #4477). */
+  assignedBy: number | null;
   revokedBy: number | null;
   createdAt: Date;
   validTo: Date | null;
@@ -514,7 +536,8 @@ export type RoleAssignment = {
   roleId: number;
   validFrom: Date;
   validTo: Date | null;
-  assignedBy: number;
+  /** Wer vergeben hat. Faellt beim Loeschen dieses Kontos auf null, die Vergabe bleibt (SEC-000014 #4477). */
+  assignedBy: number | null;
   revokedBy: number | null;
   createdAt: Date;
 };
@@ -6308,6 +6331,108 @@ export type BookkeepingTaxEvent = {
   evidence: TaxEventEvidence;
   createdAt: Date;
   createdBy: number;
+};
+
+
+
+// Quelle: src/routes/bookkeeping/booking-commit/booking-write-request.schema.ts
+
+export type BookkeepingWriteRequest = {
+  id: number;
+  managingCompanyId: number;
+  idempotencyKey: string;
+  operation: string;
+  requestHash: string;
+  targetType: string;
+  targetId: number;
+  /** Was die erste Antwort ausser der Buchung trug (Schritte, Kassenbuchung), fuer die Wiederholung. */
+  result: { steps: string[]; cashPaymentId: number | null };
+  createdBy: number | null;
+  createdAt: Date;
+};
+
+
+
+// Quelle: src/routes/bookkeeping/saved-views/saved-view.schema.ts
+
+export type SavedViewSort = { by: string; dir: "asc" | "desc" };
+
+export type SavedView = {
+  id: number;
+  userId: number;
+  managingCompanyId: number;
+  listKey: string;
+  name: string;
+  filters: any | null;
+  sort: SavedViewSort | null | null;
+  columns: string[] | null | null;
+  isDefault: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type SavedViewInsert = {
+  userId: number;
+  managingCompanyId: number;
+  listKey: string;
+  name: string;
+  filters?: any | null;
+  sort?: SavedViewSort | null | null;
+  columns?: string[] | null | null;
+  isDefault?: boolean;
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
+
+
+// Quelle: src/features/merchant-invoicing/fakturion-order-outbox.schema.ts
+
+export type FakturionOrderOutboxRow = {
+  id: number;
+  orderId: string;
+  managingCompanyId: number;
+  sandbox: boolean;
+  invoiceId: number;
+  invoiceRevision: string;
+  format: string;
+  /** pending: wartet auf Uebergabe; delivered: Fakturion hat angenommen; failed: nicht wiederholbar abgelehnt oder abgelaufen. */
+  status: "pending" | "delivered" | "failed";
+  order: any | null;
+  attempts: number;
+  nextAttemptAt: Date;
+  lastErrorCode: string | null;
+  acceptedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+
+
+// Quelle: src/features/merchant-invoicing/fakturion-artifact-import.schema.ts
+
+export type FakturionArtifactImportRow = {
+  id: number;
+  resultId: string;
+  orderId: string;
+  managingCompanyId: number;
+  sandbox: boolean;
+  invoiceId: number;
+  kind: "xml" | "pdf";
+  artifactId: string;
+  sha256: string;
+  sizeBytes: number;
+  mediaType: "application/xml" | "application/pdf";
+  fileName: string;
+  /** pending: Datei folgt; imported: Dokument liegt bei Bills; failed: Abholfenster abgelaufen. */
+  status: "pending" | "imported" | "failed";
+  attempts: number;
+  nextAttemptAt: Date;
+  lastErrorCode: string | null;
+  documentId: number | null;
+  importedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 

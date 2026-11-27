@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.51 - 2026-11-27
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: EmailTokenPurpose, DirectAuthRegisterResponse, BookkeepingWriteRequest, SavedViewSort, SavedView, SavedViewInsert, FakturionOrderOutboxRow, FakturionArtifactImportRow (+30)
+
 ## 0.7.50 - 2026-11-21
 
 - Sync the node-bill contract snapshot to node-bill@7a41116f (E-Rechnungs-Artefakte, Route `merchant_invoicing_einvoice_download`).

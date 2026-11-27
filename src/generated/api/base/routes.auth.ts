@@ -2,7 +2,7 @@
 // AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
 // Run `pnpm run api:generate` to regenerate
 
-import type { DirectAuthLoginResponse, DirectAuthMe, DirectAuthOkResponse, DirectAuthRequestVerificationResponse, DirectAuthResponse, DirectAuthSessionListResponse, DirectAuthTokens, DirectAuthUser, DirectAuthVerifyEmailResponse, GoogleAuthConfigResponse } from "../../frontend-types";
+import type { DirectAuthLoginResponse, DirectAuthMe, DirectAuthOkResponse, DirectAuthRegisterResponse, DirectAuthRequestVerificationResponse, DirectAuthResponse, DirectAuthSessionListResponse, DirectAuthTokens, DirectAuthUser, DirectAuthVerifyEmailResponse, GoogleAuthConfigResponse } from "../../frontend-types";
 
 export type AuthAccountConfigParams = undefined;
 export type AuthAccountConfigQuery = {
@@ -23,6 +23,11 @@ export type AuthAccountConfigResponseData = {
   accountManagement: "authority";
 };
   selfService: Array<string>;
+  passwordPolicy: {
+  minCodePoints: number;
+  maxCodePoints: number;
+  rejects: Array<"password_too_short" | "password_too_long" | "password_too_common" | "password_matches_email">;
+} | null;
 };
 export type AuthAccountConfigResponse = import("../types").ApiEnvelope<AuthAccountConfigResponseData>;
 
@@ -116,7 +121,7 @@ export type AuthRegisterBody = {
   platform?: "ios" | "android" | "web" | "expo";
 };
 };
-export type AuthRegisterResponseData = DirectAuthResponse;
+export type AuthRegisterResponseData = DirectAuthRegisterResponse;
 export type AuthRegisterResponse = import("../types").ApiEnvelope<AuthRegisterResponseData>;
 
 export type AuthLoginParams = undefined;
@@ -187,6 +192,21 @@ export type AuthMeQuery = {
 export type AuthMeBody = undefined;
 export type AuthMeResponseData = DirectAuthMe;
 export type AuthMeResponse = import("../types").ApiEnvelope<AuthMeResponseData>;
+
+export type AuthMeDeleteParams = undefined;
+export type AuthMeDeleteQuery = undefined;
+export type AuthMeDeleteBody = {
+  password?: string;
+  google?: {
+  clientKind: "web" | "android" | "ios";
+  code: string;
+  codeVerifier: string;
+  redirectUri: string;
+  nonce: string;
+};
+};
+export type AuthMeDeleteResponseData = DirectAuthOkResponse;
+export type AuthMeDeleteResponse = import("../types").ApiEnvelope<AuthMeDeleteResponseData>;
 
 export type AuthMeProfileUpdateParams = undefined;
 export type AuthMeProfileUpdateQuery = undefined;
@@ -318,6 +338,46 @@ export type AuthVerifyEmailLandingQuery = {
 export type AuthVerifyEmailLandingBody = undefined;
 export type AuthVerifyEmailLandingResponseData = Blob;
 export type AuthVerifyEmailLandingResponse = Blob;
+
+export type AuthVerifyEmailLandingSubmitParams = undefined;
+export type AuthVerifyEmailLandingSubmitQuery = undefined;
+export type AuthVerifyEmailLandingSubmitBody = {
+  token: string;
+};
+export type AuthVerifyEmailLandingSubmitResponseData = Blob;
+export type AuthVerifyEmailLandingSubmitResponse = Blob;
+
+export type AuthEmailChangeConfirmLandingParams = undefined;
+export type AuthEmailChangeConfirmLandingQuery = {
+  token?: string;
+};
+export type AuthEmailChangeConfirmLandingBody = undefined;
+export type AuthEmailChangeConfirmLandingResponseData = Blob;
+export type AuthEmailChangeConfirmLandingResponse = Blob;
+
+export type AuthEmailChangeConfirmLandingSubmitParams = undefined;
+export type AuthEmailChangeConfirmLandingSubmitQuery = undefined;
+export type AuthEmailChangeConfirmLandingSubmitBody = {
+  token: string;
+};
+export type AuthEmailChangeConfirmLandingSubmitResponseData = Blob;
+export type AuthEmailChangeConfirmLandingSubmitResponse = Blob;
+
+export type AuthEmailChangeRevokeLandingParams = undefined;
+export type AuthEmailChangeRevokeLandingQuery = {
+  token?: string;
+};
+export type AuthEmailChangeRevokeLandingBody = undefined;
+export type AuthEmailChangeRevokeLandingResponseData = Blob;
+export type AuthEmailChangeRevokeLandingResponse = Blob;
+
+export type AuthEmailChangeRevokeLandingSubmitParams = undefined;
+export type AuthEmailChangeRevokeLandingSubmitQuery = undefined;
+export type AuthEmailChangeRevokeLandingSubmitBody = {
+  token: string;
+};
+export type AuthEmailChangeRevokeLandingSubmitResponseData = Blob;
+export type AuthEmailChangeRevokeLandingSubmitResponse = Blob;
 
 export type AuthMeEmailPatchParams = undefined;
 export type AuthMeEmailPatchQuery = undefined;
@@ -508,7 +568,7 @@ export const apiRoutes_auth = {
     auth: {"type":"public"},
     meta: {
       tags: ["auth"],
-      summary: "Register a new direct-auth account",
+      summary: "Register a new direct-auth account; same answer for new and existing addresses, no session until the address is confirmed",
       bodyContentType: "application/json",
       validated: {"params":false,"query":false,"body":true},
     },
@@ -612,6 +672,25 @@ export const apiRoutes_auth = {
       body: AuthMeBody;
       response: AuthMeResponse;
       responseData: AuthMeResponseData;
+    },
+  },
+  // Contract source: explicit
+  "auth_me_delete": {
+    method: "DELETE",
+    path: "/auth/me",
+    auth: {"type":"frontend_bearer_http"},
+    meta: {
+      tags: ["auth"],
+      summary: "Delete the current account after confirming with the password or a fresh Google sign-in; revokes all sessions",
+      bodyContentType: "application/json",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: AuthMeDeleteParams;
+      query: AuthMeDeleteQuery;
+      body: AuthMeDeleteBody;
+      response: AuthMeDeleteResponse;
+      responseData: AuthMeDeleteResponseData;
     },
   },
   // Contract source: explicit
@@ -828,7 +907,7 @@ export const apiRoutes_auth = {
     auth: {"type":"public"},
     meta: {
       tags: ["auth"],
-      summary: "Browser landing page that consumes the verification token",
+      summary: "Browser landing page for email verification; shows a button and consumes nothing",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
@@ -840,13 +919,106 @@ export const apiRoutes_auth = {
     },
   },
   // Contract source: explicit
+  "auth_verify_email_landing_submit": {
+    method: "POST",
+    path: "/auth/verify-email",
+    auth: {"type":"public"},
+    meta: {
+      tags: ["auth"],
+      summary: "Form post of the landing page for email verification; consumes the token",
+      bodyContentType: "application/x-www-form-urlencoded",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: AuthVerifyEmailLandingSubmitParams;
+      query: AuthVerifyEmailLandingSubmitQuery;
+      body: AuthVerifyEmailLandingSubmitBody;
+      response: AuthVerifyEmailLandingSubmitResponse;
+      responseData: AuthVerifyEmailLandingSubmitResponseData;
+    },
+  },
+  // Contract source: explicit
+  "auth_email_change_confirm_landing": {
+    method: "GET",
+    path: "/auth/email-change/confirm",
+    auth: {"type":"public"},
+    meta: {
+      tags: ["auth"],
+      summary: "Browser landing page for confirming a new email address; shows a button and consumes nothing",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: AuthEmailChangeConfirmLandingParams;
+      query: AuthEmailChangeConfirmLandingQuery;
+      body: AuthEmailChangeConfirmLandingBody;
+      response: AuthEmailChangeConfirmLandingResponse;
+      responseData: AuthEmailChangeConfirmLandingResponseData;
+    },
+  },
+  // Contract source: explicit
+  "auth_email_change_confirm_landing_submit": {
+    method: "POST",
+    path: "/auth/email-change/confirm",
+    auth: {"type":"public"},
+    meta: {
+      tags: ["auth"],
+      summary: "Form post of the landing page for confirming a new email address; consumes the token",
+      bodyContentType: "application/x-www-form-urlencoded",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: AuthEmailChangeConfirmLandingSubmitParams;
+      query: AuthEmailChangeConfirmLandingSubmitQuery;
+      body: AuthEmailChangeConfirmLandingSubmitBody;
+      response: AuthEmailChangeConfirmLandingSubmitResponse;
+      responseData: AuthEmailChangeConfirmLandingSubmitResponseData;
+    },
+  },
+  // Contract source: explicit
+  "auth_email_change_revoke_landing": {
+    method: "GET",
+    path: "/auth/email-change/revoke",
+    auth: {"type":"public"},
+    meta: {
+      tags: ["auth"],
+      summary: "Browser landing page for revoking an email change from the old address; shows a button and consumes nothing",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: AuthEmailChangeRevokeLandingParams;
+      query: AuthEmailChangeRevokeLandingQuery;
+      body: AuthEmailChangeRevokeLandingBody;
+      response: AuthEmailChangeRevokeLandingResponse;
+      responseData: AuthEmailChangeRevokeLandingResponseData;
+    },
+  },
+  // Contract source: explicit
+  "auth_email_change_revoke_landing_submit": {
+    method: "POST",
+    path: "/auth/email-change/revoke",
+    auth: {"type":"public"},
+    meta: {
+      tags: ["auth"],
+      summary: "Form post of the landing page for revoking an email change from the old address; consumes the token",
+      bodyContentType: "application/x-www-form-urlencoded",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: AuthEmailChangeRevokeLandingSubmitParams;
+      query: AuthEmailChangeRevokeLandingSubmitQuery;
+      body: AuthEmailChangeRevokeLandingSubmitBody;
+      response: AuthEmailChangeRevokeLandingSubmitResponse;
+      responseData: AuthEmailChangeRevokeLandingSubmitResponseData;
+    },
+  },
+  // Contract source: explicit
   "auth_me_email_patch": {
     method: "PATCH",
     path: "/auth/me/email",
     auth: {"type":"frontend_bearer_http"},
     meta: {
       tags: ["auth"],
-      summary: "Change current user's email after password confirmation",
+      summary: "Request an email change after password confirmation; the new address applies once its mailbox confirms, the old one gets a notice with an undo link",
       bodyContentType: "application/json",
       validated: {"params":false,"query":false,"body":true},
     },

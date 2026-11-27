@@ -12,7 +12,7 @@
           "security"
         ],
         "summary": "Published security credits for the authenticated frontend edge",
-        "description": "The x-api-key must identify a frontend in FRONTEND_KEYS; a supplied app ID cannot select another frontend.",
+        "description": "The x-api-key must identify a frontend in FRONTEND_KEYS; a supplied app ID cannot select another frontend. contact is the security mailbox AMP routes reports to; absent from older AMP deliveries.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -188,6 +188,46 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "passwordPolicy": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "minCodePoints": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "maxCodePoints": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "rejects": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "password_too_short",
+                                          "password_too_long",
+                                          "password_too_common",
+                                          "password_matches_email"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "minCodePoints",
+                                    "maxCodePoints",
+                                    "rejects"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             }
                           },
                           "required": [
@@ -198,7 +238,8 @@
                             "authorityAppId",
                             "directLogin",
                             "browserLogin",
-                            "selfService"
+                            "selfService",
+                            "passwordPolicy"
                           ],
                           "additionalProperties": false
                         },
@@ -119682,6 +119723,7 @@
             "ampServiceIdentity": []
           }
         ],
+        "x-transport": "https",
         "x-auth-mode": "amp-service-identity"
       }
     },
@@ -119817,6 +119859,7 @@
             "ampServiceIdentity": []
           }
         ],
+        "x-transport": "https",
         "x-auth-mode": "amp-service-identity"
       }
     },
@@ -128863,6 +128906,106 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "Token gehoert nicht zu externalUserId, oder die Sitzung kommt nicht vom Hauptfrontend",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "E-Mail gehoert bereits einem anderen Konto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -132380,7 +132523,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Register a new direct-auth account",
+        "summary": "Register a new direct-auth account; same answer for new and existing addresses, no session until the address is confirmed",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -133025,6 +133168,127 @@
                   ],
                   "additionalProperties": false
                 }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "http"
+      },
+      "delete": {
+        "operationId": "auth_me_delete",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Delete the current account after confirming with the password or a fresh Google sign-in; revokes all sessions",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {},
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 256
+                  },
+                  "google": {
+                    "type": "object",
+                    "properties": {
+                      "clientKind": {
+                        "type": "string",
+                        "enum": [
+                          "web",
+                          "android",
+                          "ios"
+                        ]
+                      },
+                      "code": {
+                        "type": "string",
+                        "minLength": 10,
+                        "maxLength": 2048
+                      },
+                      "codeVerifier": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._~-]{43,128}$"
+                      },
+                      "redirectUri": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      "nonce": {
+                        "type": "string",
+                        "minLength": 16,
+                        "maxLength": 256
+                      }
+                    },
+                    "required": [
+                      "clientKind",
+                      "code",
+                      "codeVerifier",
+                      "redirectUri",
+                      "nonce"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
               }
             }
           }
@@ -134144,7 +134408,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Browser landing page that consumes the verification token",
+        "summary": "Browser landing page for email verification; shows a button and consumes nothing",
         "responses": {
           "200": {
             "description": "Binary response",
@@ -134170,6 +134434,197 @@
             }
           }
         ]
+      },
+      "post": {
+        "operationId": "auth_verify_email_landing_submit",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Form post of the landing page for email verification; consumes the token",
+        "responses": {
+          "200": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "token"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/email-change/confirm": {
+      "get": {
+        "operationId": "auth_email_change_confirm_landing",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Browser landing page for confirming a new email address; shows a button and consumes nothing",
+        "responses": {
+          "200": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "auth_email_change_confirm_landing_submit",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Form post of the landing page for confirming a new email address; consumes the token",
+        "responses": {
+          "200": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "token"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/email-change/revoke": {
+      "get": {
+        "operationId": "auth_email_change_revoke_landing",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Browser landing page for revoking an email change from the old address; shows a button and consumes nothing",
+        "responses": {
+          "200": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "auth_email_change_revoke_landing_submit",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Form post of the landing page for revoking an email change from the old address; consumes the token",
+        "responses": {
+          "200": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "token"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
       }
     },
     "/auth/me/email": {
@@ -134178,7 +134633,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Change current user's email after password confirmation",
+        "summary": "Request an email change after password confirmation; the new address applies once its mailbox confirms, the old one gets a notice with an undo link",
         "responses": {
           "200": {
             "description": "JSON response",

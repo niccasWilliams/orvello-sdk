@@ -151,7 +151,7 @@ export const apiRoutes_permissions = {
   "permissions_assignments_list": {
     method: "GET",
     path: "/permissions/getAssignments",
-    auth: {"type":"composite_and","items":[{"type":"frontend_permission_http","permission":"permissions_manage"},{"type":"frontend_permission_http","permission":"permissions_history_view"}]},
+    auth: {"type":"frontend_permission_http","permission":"permissions_history_view"},
     meta: {
       tags: ["permissions"],
       summary: "List role-permission assignments",
