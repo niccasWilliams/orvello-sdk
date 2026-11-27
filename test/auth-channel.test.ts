@@ -484,6 +484,89 @@ describe("Ein gescheiterter Token-Abruf sagt, wer abgelehnt hat (PRB-000206)", (
     expect(detail).toMatch(/Token-Endpunkt selbst scheitert/);
   });
 
+  it("nennt bei 429 vom Cloudflare-Rand den Antwortgeber mit cf-ray und Retry-After", async () => {
+    const detail = await probeDetail(() => new Response("error code: 1015", {
+      status: 429,
+      headers: { server: "cloudflare", "cf-ray": "8f1a2b3c4d5e6f70-FRA", "retry-after": "30", "set-cookie": "geheim=1" },
+    }));
+    expect(detail).toMatch(/HTTP 429/);
+    expect(detail).toMatch(/Antwortgeber: Cloudflare-Rand/);
+    expect(detail).toMatch(/cf-ray=8f1a2b3c4d5e6f70-FRA/);
+    expect(detail).toMatch(/Retry-After=30/);
+    expect(detail).not.toMatch(/geheim/);
+  });
+
+  it("nennt bei 429 mit RateLimit-Kopf die App selbst", async () => {
+    const detail = await probeDetail(() => new Response(JSON.stringify({ message: "too many" }), {
+      status: 429,
+      headers: { server: "railway-edge", "x-railway-request-id": "req-1", "ratelimit-remaining": "0", "retry-after": "5" },
+    }));
+    expect(detail).toMatch(/Antwortgeber: die App selbst/);
+    expect(detail).toMatch(/Retry-After=5/);
+  });
+
+  it("nennt bei 503 mit x-railway-* ohne RateLimit-Kopf den Railway-Proxy", async () => {
+    const detail = await probeDetail(() => new Response("Application failed to respond", {
+      status: 503,
+      headers: { server: "railway-edge", "x-railway-request-id": "req-2", "retry-after": "10" },
+    }));
+    expect(detail).toMatch(/HTTP 503/);
+    expect(detail).toMatch(/Antwortgeber: Railway-Proxy/);
+    expect(detail).toMatch(/x-railway-request-id=req-2/);
+    expect(detail).not.toMatch(/Retry-After/);
+  });
+
+  it("nennt bei 503 mit cf-ray den Cloudflare-Rand, bei cf-mitigated die Regel", async () => {
+    const edge = await probeDetail(() => new Response("bad", {
+      status: 503,
+      headers: { server: "cloudflare", "cf-ray": "abc123-AMS" },
+    }));
+    expect(edge).toMatch(/Antwortgeber: Cloudflare-Rand/);
+    expect(edge).toMatch(/cf-ray=abc123-AMS/);
+    const rule = await probeDetail(() => new Response("challenge", {
+      status: 503,
+      headers: { server: "cloudflare", "cf-ray": "abc124-AMS", "cf-mitigated": "challenge" },
+    }));
+    expect(rule).toMatch(/Antwortgeber: Cloudflare-Regel \(cf-mitigated=challenge\)/);
+  });
+
+  it("laesst die Meldung ohne Kopfzeilen unveraendert", async () => {
+    const detail = await probeDetail(() => new Response("bad gateway", { status: 502 }));
+    expect(detail).toMatch(/Token-Endpunkt selbst scheitert \(Dienst, Edge oder Tunnel nicht bereit\)\. Der Wert ist nicht geprueft$/);
+    expect(detail).not.toMatch(/Antwortgeber/);
+  });
+
+  it("traegt die diagnostischen Kopfzeilen im OrvelloApiError, ohne Auth- oder Cookie-Kopf", async () => {
+    const client = createOrvelloClient({
+      baseUrl: "https://orvello.example.com",
+      auth: { clientId: "id", clientSecret: "secret" },
+      maxRetries: 0,
+      fetch: (async () => new Response("slow down", {
+        status: 429,
+        headers: {
+          Server: "cloudflare",
+          "CF-Ray": "r-1",
+          "Retry-After": "7",
+          "RateLimit-Policy": "10;w=60",
+          "WWW-Authenticate": "Bearer",
+          "Set-Cookie": "s=1",
+        },
+      })) as unknown as typeof fetch,
+    });
+    const error = await (client as unknown as { getAuthHeader(): Promise<string | null> }).getAuthHeader().catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(OrvelloApiError);
+    expect((error as OrvelloApiError).headers).toEqual({
+      server: "cloudflare",
+      "cf-ray": "r-1",
+      "retry-after": "7",
+      "ratelimit-policy": "10;w=60",
+    });
+  });
+
+  it("OrvelloApiError ohne Kopfzeilen-Argument hat ein leeres headers-Objekt", () => {
+    expect(new OrvelloApiError(500, "x", "/p", null).headers).toEqual({});
+  });
+
   it("nennt eine Nicht-JSON-Antwort mit Status 200 als Seite davor", async () => {
     const detail = await probeDetail(() => new Response("<html>login</html>", { status: 200 }));
     expect(detail).toMatch(/kein JSON/);

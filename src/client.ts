@@ -268,16 +268,46 @@ export type CircuitBreakerState = {
   cooldownMs: number;
 };
 
+/**
+ * Antwort-Kopfzeilen, die sagen, WER geantwortet hat: Cloudflare-Rand, Railway-Proxy oder die
+ * App selbst (PRB-000206). Nur diese gehen in {@link OrvelloApiError.headers}; Auth-, Cookie-
+ * und sonstige Kopfzeilen bleiben draussen, weil der Fehler in Logs und Befunde wandert.
+ */
+const DIAGNOSTIC_HEADER_NAMES = new Set(["server", "via", "cf-ray", "cf-mitigated", "retry-after"]);
+const DIAGNOSTIC_HEADER_PREFIXES = ["ratelimit", "x-ratelimit-", "x-railway-"];
+
+/** Die diagnostischen Kopfzeilen einer Antwort, Namen klein geschrieben; ohne Antwort ein leeres Objekt. */
+export function diagnosticResponseHeaders(headers: Headers | null | undefined): Record<string, string> {
+  const picked: Record<string, string> = {};
+  if (!headers || typeof headers.forEach !== "function") return picked;
+  headers.forEach((value, rawName) => {
+    const name = rawName.toLowerCase();
+    if (DIAGNOSTIC_HEADER_NAMES.has(name) || DIAGNOSTIC_HEADER_PREFIXES.some((prefix) => name.startsWith(prefix))) {
+      picked[name] = value;
+    }
+  });
+  return picked;
+}
+
 export class OrvelloApiError extends Error {
+  /**
+   * Die diagnostischen Antwort-Kopfzeilen (server, via, cf-ray, cf-mitigated, retry-after,
+   * ratelimit-*, x-ratelimit-*, x-railway-*), Namen klein. Leer, wenn es keine Antwort gab
+   * oder der Fehler ohne Antwort entstand.
+   */
+  public readonly headers: Readonly<Record<string, string>>;
+
   constructor(
     public readonly status: number,
     public readonly statusText: string,
     public readonly endpoint: string,
     public readonly body: unknown,
-    message?: string
+    message?: string,
+    headers: Record<string, string> = {}
   ) {
     super(message || `orvello request to ${endpoint} failed with status ${status}: ${statusText}`);
     this.name = "OrvelloApiError";
+    this.headers = Object.freeze({ ...headers });
   }
 
   /** Readable alias for the primary `status` field. */
@@ -335,9 +365,38 @@ export function describeTokenFailure(error: unknown): string {
     return `${where}: Cloudflare Access hat die Anfrage abgewiesen, bevor sie den Dienst erreichte (Access-Ausweis fehlt oder gilt nicht). Der Wert ist nicht geprueft`;
   }
   if (error.status >= 500 || error.status === 429) {
-    return `${where}: der Token-Endpunkt selbst scheitert (Dienst, Edge oder Tunnel nicht bereit). Der Wert ist nicht geprueft`;
+    return `${where}: der Token-Endpunkt selbst scheitert (Dienst, Edge oder Tunnel nicht bereit). Der Wert ist nicht geprueft${describeResponder(error)}`;
   }
   return `${where}: Antwort ohne OAuth-Fehlercode, sie kam vermutlich nicht vom Dienst. Der Wert ist nicht geprueft`;
+}
+
+/**
+ * Wer eine 429/5xx-Antwort gegeben hat, aus den diagnostischen Kopfzeilen (PRB-000206):
+ * ein RateLimit-Kopf kommt von der App, x-railway-* vom Railway-Proxy, cf-mitigated von einer
+ * Cloudflare-Regel, server=cloudflare mit cf-ray ohne beides vom Cloudflare-Rand. Ohne
+ * Kopfzeilen bleibt die Meldung wie bisher (leerer Zusatz).
+ */
+function describeResponder(error: OrvelloApiError): string {
+  const h = error.headers;
+  const names = Object.keys(h);
+  if (names.length === 0) return "";
+  const hasRateLimit = names.some((name) => name.startsWith("ratelimit") || name.startsWith("x-ratelimit-"));
+  const hasRailway = names.some((name) => name.startsWith("x-railway-"));
+  const server = (h["server"] || "").toLowerCase();
+  let who: string;
+  if (hasRateLimit) who = "die App selbst (RateLimit-Kopf)";
+  else if (hasRailway) who = "Railway-Proxy (x-railway-*, ohne RateLimit-Kopf der App)";
+  else if (h["cf-mitigated"]) who = `Cloudflare-Regel (cf-mitigated=${h["cf-mitigated"]})`;
+  else if (server === "cloudflare" && h["cf-ray"]) who = "Cloudflare-Rand (Zonenregel oder Edge, die App wurde nicht erreicht)";
+  else who = "unbekannt";
+  const details: string[] = [];
+  if (h["server"]) details.push(`server=${h["server"]}`);
+  if (h["via"]) details.push(`via=${h["via"]}`);
+  if (h["cf-ray"]) details.push(`cf-ray=${h["cf-ray"]}`);
+  const railwayId = h["x-railway-request-id"];
+  if (railwayId) details.push(`x-railway-request-id=${railwayId}`);
+  if (error.status === 429 && h["retry-after"]) details.push(`Retry-After=${h["retry-after"]}`);
+  return `. Antwortgeber: ${who}${details.length ? ` (${details.join(", ")})` : ""}`;
 }
 
 /**
@@ -645,7 +704,9 @@ export class OrvelloClient {
           resp.statusText,
           tokenEndpoint,
           errBody,
-          "Failed to obtain OAuth2 token from the orvello service"        );
+          "Failed to obtain OAuth2 token from the orvello service",
+          diagnosticResponseHeaders(resp.headers)
+        );
       }
 
     const data = (await resp.json()) as { access_token: string; expires_in?: number };
@@ -795,7 +856,14 @@ export class OrvelloClient {
               ? (errBody as { message: string }).message
               : undefined;
 
-          const error = new OrvelloApiError(resp.status, resp.statusText, cleanPath, errBody, apiMessage);
+          const error = new OrvelloApiError(
+            resp.status,
+            resp.statusText,
+            cleanPath,
+            errBody,
+            apiMessage,
+            diagnosticResponseHeaders(resp.headers)
+          );
 
           // ⭐ Eine `403` ist kein Ausfall. Der Dienst hat geantwortet, er hat nur
           // nein gesagt — der Sicherungsautomat schuetzt gegen eine tote
@@ -828,7 +896,7 @@ export class OrvelloClient {
             if (json && typeof json === "object" && "success" in json) {
               const env = json as { success: boolean; data?: unknown; message?: string };
               if (env.success === false) {
-                throw new OrvelloApiError(resp.status, resp.statusText, cleanPath, json, env.message || "API returned success=false");
+                throw new OrvelloApiError(resp.status, resp.statusText, cleanPath, json, env.message || "API returned success=false", diagnosticResponseHeaders(resp.headers));
               }
               return env.data as T;
             }
@@ -1343,7 +1411,7 @@ export class OrvelloClient {
       });
 
       if (!resp.ok) {
-        throw new OrvelloApiError(resp.status, resp.statusText, targetUrl, null, `Failed to download PDF from ${targetUrl}`);
+        throw new OrvelloApiError(resp.status, resp.statusText, targetUrl, null, `Failed to download PDF from ${targetUrl}`, diagnosticResponseHeaders(resp.headers));
       }
       return await resp.blob();
     },
