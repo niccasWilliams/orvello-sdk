@@ -39,6 +39,7 @@ export const apiMountPrefixes = {
   "/documents/private-import/external",
   "/e-invoicing",
   "/exports",
+  "/internal/amp/v1",
   "/internal/fakturion/v1",
   "/invoices",
   "/managing-companies",
@@ -124,6 +125,10 @@ export const apiGroups = {
   {
     "key": "admin",
     "module": "./features/routes.admin"
+  },
+  {
+    "key": "amp_internal",
+    "module": "./features/routes.amp_internal"
   },
   {
     "key": "banking",
@@ -226,6 +231,10 @@ export const apiGroups = {
   {
     "key": "admin",
     "module": "./features/routes.admin"
+  },
+  {
+    "key": "amp_internal",
+    "module": "./features/routes.amp_internal"
   },
   {
     "key": "amp_mail",

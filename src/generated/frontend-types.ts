@@ -4053,7 +4053,7 @@ export type DepreciationRecord = {
   fiscalYear: number;
   /** 1–12, null für Jahresbuchung */
   periodMonth: number | null;
-  /** "monthly" | "annual" */
+  /** "monthly" | "annual" | "correction" (Korrektur zu gesperrtem Satz, TSK-000519 #5513) */
   periodType: string;
   /**
    * Beträge
@@ -4103,7 +4103,7 @@ export type DepreciationRecordInsert = {
   fiscalYear: number;
   /** 1–12, null für Jahresbuchung */
   periodMonth?: number | null;
-  /** "monthly" | "annual" */
+  /** "monthly" | "annual" | "correction" (Korrektur zu gesperrtem Satz, TSK-000519 #5513) */
   periodType?: string;
   /**
    * Beträge

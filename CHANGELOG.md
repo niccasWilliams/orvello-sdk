@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.54 - 2026-11-28
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: InternalAmpReceiptAnalysisAnalyzeParams, InternalAmpReceiptAnalysisAnalyzeQuery, InternalAmpReceiptAnalysisAnalyzeBody, InternalAmpReceiptAnalysisAnalyzeResponseData, InternalAmpReceiptAnalysisAnalyzeResponse, InternalAmpReceiptAnalysisFeedbackParams, InternalAmpReceiptAnalysisFeedbackQuery, InternalAmpReceiptAnalysisFeedbackBody (+3)
+
 ## 0.7.53 - 2026-11-28
 
 - `OrvelloApiError.headers`: die diagnostischen Antwort-Kopfzeilen (`server`, `via`, `cf-ray`, `cf-mitigated`, `retry-after`, `ratelimit-*`, `x-ratelimit-*`, `x-railway-*`, Namen klein). Der Client fuellt sie bei jedem Antwortfehler (Token-Abruf, Anfrage, `success=false`, PDF-Abruf). Auth-, Cookie- und sonstige Kopfzeilen bleiben draussen. Neuer sechster Konstruktor-Parameter mit Standard `{}`, bestehende Aufrufe bleiben gueltig. Neu exportiert: `diagnosticResponseHeaders(headers)`.

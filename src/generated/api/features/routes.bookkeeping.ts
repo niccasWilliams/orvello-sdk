@@ -1347,6 +1347,15 @@ export type BookkeepingReportsAssetRegisterResponseData = {
   sourceExpenseId: number | null;
   sourceExpenseConfirmed: boolean | null;
 }>;
+  pools: Array<{
+  poolId: number;
+  fiscalYear: number;
+  totalAmount: number;
+  depreciationCurrentYear: number;
+  accumulatedDepreciation: number;
+  bookValueStartOfYear: number;
+  bookValueEndOfYear: number;
+}>;
   generatedAt: string;
   currency: string;
 };
@@ -4994,7 +5003,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","assets"],
       summary: "Anlage veräußern / aussondern",
-      description: "Markiert Anlage als abgegangen. Berechnet automatisch Restbuchwert und Buchgewinn/-verlust. Bei Verkauf wird Revenue-Eintrag mit Kategorie 'asset_disposal' erstellt. Bei Sammelposten: Asset wird inaktiv, Pool-AfA läuft weiter.",
+      description: "Markiert Anlage als abgegangen. Berechnet automatisch Restbuchwert und Buchgewinn/-verlust. Bei Verkauf wird Revenue-Eintrag mit Kategorie 'asset_disposal' erstellt. Bei Sammelposten: Asset wird inaktiv, Pool-AfA läuft weiter. Ist die AfA eines Jahres ab dem Abgang schon gesperrt, bleibt der Satz unverändert und ein eigener gesperrter Korrektursatz (periodType correction) bucht die Differenz.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {

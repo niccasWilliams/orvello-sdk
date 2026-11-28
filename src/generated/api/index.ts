@@ -5,6 +5,7 @@
 export * from "./types";
 export * from "./catalog";
 export * from "./features/routes.admin";
+export * from "./features/routes.amp_internal";
 export * from "./base/routes.amp_mail";
 export * from "./base/routes.app_info";
 export * from "./base/routes.auth";
@@ -47,6 +48,7 @@ export * from "./features/routes.work_tracking";
 
 import type { ApiEnvelope } from "./types";
 import { apiRoutes_admin } from "./features/routes.admin";
+import { apiRoutes_amp_internal } from "./features/routes.amp_internal";
 import { apiRoutes_amp_mail } from "./base/routes.amp_mail";
 import { apiRoutes_app_info } from "./base/routes.app_info";
 import { apiRoutes_auth } from "./base/routes.auth";
@@ -89,6 +91,7 @@ import { apiRoutes_work_tracking } from "./features/routes.work_tracking";
 
 export type ApiRoutes =
   typeof apiRoutes_admin
+  & typeof apiRoutes_amp_internal
   & typeof apiRoutes_amp_mail
   & typeof apiRoutes_app_info
   & typeof apiRoutes_auth
@@ -132,6 +135,7 @@ export type ApiRoutes =
 
 export const apiRoutes: ApiRoutes = {
   ...apiRoutes_admin,
+  ...apiRoutes_amp_internal,
   ...apiRoutes_amp_mail,
   ...apiRoutes_app_info,
   ...apiRoutes_auth,

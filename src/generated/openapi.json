@@ -59342,7 +59342,7 @@
           "assets"
         ],
         "summary": "Anlage veräußern / aussondern",
-        "description": "Markiert Anlage als abgegangen. Berechnet automatisch Restbuchwert und Buchgewinn/-verlust. Bei Verkauf wird Revenue-Eintrag mit Kategorie 'asset_disposal' erstellt. Bei Sammelposten: Asset wird inaktiv, Pool-AfA läuft weiter.",
+        "description": "Markiert Anlage als abgegangen. Berechnet automatisch Restbuchwert und Buchgewinn/-verlust. Bei Verkauf wird Revenue-Eintrag mit Kategorie 'asset_disposal' erstellt. Bei Sammelposten: Asset wird inaktiv, Pool-AfA läuft weiter. Ist die AfA eines Jahres ab dem Abgang schon gesperrt, bleibt der Satz unverändert und ein eigener gesperrter Korrektursatz (periodType correction) bucht die Differenz.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -61066,6 +61066,45 @@
                                 "additionalProperties": false
                               }
                             },
+                            "pools": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "poolId": {
+                                    "type": "number"
+                                  },
+                                  "fiscalYear": {
+                                    "type": "number"
+                                  },
+                                  "totalAmount": {
+                                    "type": "number"
+                                  },
+                                  "depreciationCurrentYear": {
+                                    "type": "number"
+                                  },
+                                  "accumulatedDepreciation": {
+                                    "type": "number"
+                                  },
+                                  "bookValueStartOfYear": {
+                                    "type": "number"
+                                  },
+                                  "bookValueEndOfYear": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "poolId",
+                                  "fiscalYear",
+                                  "totalAmount",
+                                  "depreciationCurrentYear",
+                                  "accumulatedDepreciation",
+                                  "bookValueStartOfYear",
+                                  "bookValueEndOfYear"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
                             "generatedAt": {
                               "type": "string"
                             },
@@ -61078,6 +61117,7 @@
                             "period",
                             "summary",
                             "items",
+                            "pools",
                             "generatedAt",
                             "currency"
                           ],
@@ -119866,6 +119906,1103 @@
             }
           }
         ],
+        "security": [
+          {
+            "ampServiceIdentity": []
+          }
+        ],
+        "x-transport": "https",
+        "x-auth-mode": "amp-service-identity"
+      }
+    },
+    "/internal/amp/v1/receipt-analysis": {
+      "post": {
+        "operationId": "internal_amp_receipt_analysis_analyze",
+        "tags": [
+          "amp-internal"
+        ],
+        "summary": "Beleg ueber Fakturion analysieren, ohne ihn zu speichern (nur AMP mit Dienstausweis).",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "analyzed"
+                    },
+                    "analysis": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "string",
+                          "const": "receipt-analysis/v1"
+                        },
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "einvoice",
+                            "text",
+                            "ocr"
+                          ]
+                        },
+                        "einvoice": {
+                          "type": "boolean"
+                        },
+                        "supplierKeys": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "vatId": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iban": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "vatId",
+                            "iban"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "fields": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "invoice",
+                                        "credit_note",
+                                        "receipt"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "supplier": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "date": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "invoiceNumber": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "net": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "tax": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "gross": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "currency": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "dueDate": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "confidence": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "source": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "xml",
+                                        "template",
+                                        "rule"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "confidence",
+                                "source"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "supplier",
+                            "date",
+                            "invoiceNumber",
+                            "net",
+                            "tax",
+                            "gross",
+                            "currency",
+                            "dueDate"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "stage",
+                        "einvoice",
+                        "supplierKeys",
+                        "fields"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "analysis"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "failed"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "failed"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "retry"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "retryAfterSeconds": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error",
+                    "retryAfterSeconds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "billsTenantId": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "sandbox": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ampServiceIdentity": []
+          }
+        ],
+        "x-transport": "https",
+        "x-auth-mode": "amp-service-identity"
+      }
+    },
+    "/internal/amp/v1/receipt-analysis/feedback": {
+      "post": {
+        "operationId": "internal_amp_receipt_analysis_feedback",
+        "tags": [
+          "amp-internal"
+        ],
+        "summary": "Bestaetigte oder korrigierte Belegfelder an Fakturion melden (nur AMP mit Dienstausweis).",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "learned"
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "learned": {
+                          "type": "boolean"
+                        },
+                        "corrected": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "learned",
+                        "corrected"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "result"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "failed"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "failed"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "retry"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "retryAfterSeconds": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error",
+                    "retryAfterSeconds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "supplierKeys": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 200
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "vatId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 30
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "iban": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 34
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "supplier": {
+                        "type": "object",
+                        "properties": {
+                          "suggested": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "final": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "suggested",
+                          "final"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "date": {
+                        "type": "object",
+                        "properties": {
+                          "suggested": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "final": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "suggested",
+                          "final"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "invoiceNumber": {
+                        "type": "object",
+                        "properties": {
+                          "suggested": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "final": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "suggested",
+                          "final"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "net": {
+                        "type": "object",
+                        "properties": {
+                          "suggested": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "final": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "suggested",
+                          "final"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "tax": {
+                        "type": "object",
+                        "properties": {
+                          "suggested": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "final": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "suggested",
+                          "final"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "gross": {
+                        "type": "object",
+                        "properties": {
+                          "suggested": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "final": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "suggested",
+                          "final"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "currency": {
+                        "type": "object",
+                        "properties": {
+                          "suggested": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "final": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "suggested",
+                          "final"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "dueDate": {
+                        "type": "object",
+                        "properties": {
+                          "suggested": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "final": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "suggested",
+                          "final"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "billsTenantId": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "sandbox": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "supplierKeys",
+                  "fields",
+                  "billsTenantId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
         "security": [
           {
             "ampServiceIdentity": []
