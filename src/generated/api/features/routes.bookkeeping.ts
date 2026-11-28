@@ -424,12 +424,13 @@ export type BookkeepingExpensesCommitBody = {
   asset?: {
   name?: string;
   description?: string | null;
-  assetType?: "equipment" | "vehicle" | "software" | "furniture" | "leasehold_improvement" | "other";
+  assetType?: "equipment" | "vehicle" | "software" | "digital_asset" | "furniture" | "leasehold_improvement" | "other";
   purchaseDate?: string;
   purchaseAmountNet?: string | number;
   currency?: string;
   usefulLifeMonths?: number;
-  depreciationMethod?: "linear" | "immediate_gwg" | "none";
+  depreciationMethod?: "linear" | "degressive" | "immediate_gwg" | "sammelposten" | "digital_afa" | "none";
+  degressiveRate?: string | number | null;
   residualValue?: string | number;
   inputVatEligibility?: "NONE" | "FULL" | "PARTIAL";
   inputVatAmount?: string | number | null;
@@ -553,12 +554,13 @@ export type BookkeepingExpensesCreateBody = {
   asset?: {
   name?: string;
   description?: string | null;
-  assetType?: "equipment" | "vehicle" | "software" | "furniture" | "leasehold_improvement" | "other";
+  assetType?: "equipment" | "vehicle" | "software" | "digital_asset" | "furniture" | "leasehold_improvement" | "other";
   purchaseDate?: string;
   purchaseAmountNet?: string | number;
   currency?: string;
   usefulLifeMonths?: number;
-  depreciationMethod?: "linear" | "immediate_gwg" | "none";
+  depreciationMethod?: "linear" | "degressive" | "immediate_gwg" | "sammelposten" | "digital_afa" | "none";
+  degressiveRate?: string | number | null;
   residualValue?: string | number;
   inputVatEligibility?: "NONE" | "FULL" | "PARTIAL";
   inputVatAmount?: string | number | null;
@@ -670,12 +672,13 @@ export type BookkeepingExpensesMarkAsAssetQuery = undefined;
 export type BookkeepingExpensesMarkAsAssetBody = {
   name?: string;
   description?: string | null;
-  assetType?: "equipment" | "vehicle" | "software" | "furniture" | "leasehold_improvement" | "other";
+  assetType?: "equipment" | "vehicle" | "software" | "digital_asset" | "furniture" | "leasehold_improvement" | "other";
   purchaseDate?: string;
   purchaseAmountNet?: string | number;
   currency?: string;
   usefulLifeMonths?: number;
-  depreciationMethod?: "linear" | "immediate_gwg" | "none";
+  depreciationMethod?: "linear" | "degressive" | "immediate_gwg" | "sammelposten" | "digital_afa" | "none";
+  degressiveRate?: string | number | null;
   residualValue?: string | number;
   inputVatEligibility?: "NONE" | "FULL" | "PARTIAL";
   inputVatAmount?: string | number | null;
@@ -2715,6 +2718,7 @@ export type BookkeepingTaxParamsHealthResponseData = {
   sammelpostenDurationYears: number;
   degressiveMaxRate: number;
   degressiveLinearMultiplier: number;
+  degressiveAllowed: boolean;
   sonderafaMaxRate: number;
   sonderafaProfitLimit: number;
   digitalUsefulLifeMonths: number;

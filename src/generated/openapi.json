@@ -789,7 +789,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/app-info/ownPermissions": {
@@ -854,7 +854,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/oauth/token": {
@@ -1281,7 +1281,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/oauth/clients/list": {
@@ -1367,7 +1367,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/oauth/clients/revoke/:id": {
@@ -1445,7 +1445,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/oauth/clients/audit/:id": {
@@ -1541,7 +1541,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/oauth/clients/update/:id": {
@@ -1695,7 +1695,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/oauth/scopes": {
@@ -1770,7 +1770,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/accounts": {
@@ -1992,7 +1992,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/providers": {
@@ -2106,7 +2106,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/institutes": {
@@ -2233,7 +2233,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections": {
@@ -2568,7 +2568,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "banking_private_fints_create_connection",
@@ -2951,7 +2951,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/credentials": {
@@ -3318,7 +3318,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId": {
@@ -3407,7 +3407,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/unlock": {
@@ -3771,7 +3771,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/audit": {
@@ -3916,7 +3916,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/accounts": {
@@ -4093,7 +4093,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/accounts/:bankAccountId/binding": {
@@ -4213,7 +4213,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "banking_private_fints_unbind",
@@ -4310,7 +4310,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/accounts/:bankAccountId/ignore": {
@@ -4428,7 +4428,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/sync": {
@@ -4628,7 +4628,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/operations/:operationId": {
@@ -4805,7 +4805,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/operations/:operationId/continue": {
@@ -5007,7 +5007,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/operations/:operationId/cancel": {
@@ -5118,7 +5118,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/operations/:operationId/import": {
@@ -5260,7 +5260,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/private/fints/connections/:connectionId/operations/:operationId/discard": {
@@ -5379,7 +5379,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/accounts": {
@@ -5601,7 +5601,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/providers": {
@@ -5715,7 +5715,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/institutes": {
@@ -5842,7 +5842,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections": {
@@ -6177,7 +6177,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "banking_company_fints_create_connection",
@@ -6560,7 +6560,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/credentials": {
@@ -6927,7 +6927,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId": {
@@ -7016,7 +7016,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/unlock": {
@@ -7380,7 +7380,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/audit": {
@@ -7525,7 +7525,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/accounts": {
@@ -7702,7 +7702,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/accounts/:bankAccountId/binding": {
@@ -7822,7 +7822,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "banking_company_fints_unbind",
@@ -7919,7 +7919,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/accounts/:bankAccountId/ignore": {
@@ -8037,7 +8037,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/sync": {
@@ -8237,7 +8237,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId": {
@@ -8414,7 +8414,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId/continue": {
@@ -8616,7 +8616,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId/cancel": {
@@ -8727,7 +8727,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId/import": {
@@ -8869,7 +8869,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId/discard": {
@@ -8988,7 +8988,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/accounts/overview": {
@@ -9278,7 +9278,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/accounts/earmarks": {
@@ -9424,7 +9424,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_earmarks_create",
@@ -9642,7 +9642,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/accounts/earmarks/:id": {
@@ -9871,7 +9871,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "pf_earmarks_delete",
@@ -9948,7 +9948,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/accounts": {
@@ -10236,7 +10236,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_accounts_create",
@@ -10658,7 +10658,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/accounts/:id": {
@@ -10910,7 +10910,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "patch": {
         "operationId": "pf_accounts_update",
@@ -11348,7 +11348,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "pf_accounts_delete",
@@ -11426,7 +11426,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/accounts/:id/balance": {
@@ -11704,7 +11704,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/accounts/:id/promote": {
@@ -12022,7 +12022,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/categories": {
@@ -12171,7 +12171,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_categories_create",
@@ -12367,7 +12367,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/categories/seed-defaults": {
@@ -12505,7 +12505,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/categories/:id": {
@@ -12713,7 +12713,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "pf_categories_delete",
@@ -12791,7 +12791,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring/upcoming": {
@@ -13037,7 +13037,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring/cancellation-deadlines": {
@@ -13233,7 +13233,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring/monthly-load": {
@@ -13394,7 +13394,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring/refresh": {
@@ -13483,7 +13483,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring/standing-orders": {
@@ -13762,7 +13762,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring/standing-orders/run": {
@@ -13867,7 +13867,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring": {
@@ -14418,7 +14418,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_recurring_create",
@@ -15240,7 +15240,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring/:id": {
@@ -15715,7 +15715,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "patch": {
         "operationId": "pf_recurring_update",
@@ -16548,7 +16548,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "pf_recurring_delete",
@@ -16626,7 +16626,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/recurring/:id/cancel": {
@@ -17127,7 +17127,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/overview": {
@@ -17528,7 +17528,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts": {
@@ -17920,7 +17920,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_debts_create",
@@ -18536,7 +18536,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/plan": {
@@ -18670,7 +18670,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_debt_plans_create",
@@ -18867,7 +18867,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/plan/preview": {
@@ -19278,7 +19278,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/plan/progress": {
@@ -19535,7 +19535,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/plan/observe": {
@@ -19656,7 +19656,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/plan/:id": {
@@ -19861,7 +19861,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "pf_debt_plans_delete",
@@ -19938,7 +19938,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/plan/:id/activate": {
@@ -20094,7 +20094,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/:id/balances": {
@@ -20246,7 +20246,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_debts_balances_record",
@@ -20505,7 +20505,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/:id/periods": {
@@ -20802,7 +20802,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/:id/balances/:balanceId": {
@@ -20891,7 +20891,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/debts/:id": {
@@ -21259,7 +21259,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "patch": {
         "operationId": "pf_debts_update",
@@ -21890,7 +21890,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "pf_debts_delete",
@@ -21967,7 +21967,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/adapters": {
@@ -22093,7 +22093,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_statements_create_adapter",
@@ -22381,7 +22381,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/import/preview": {
@@ -22626,7 +22626,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/import": {
@@ -22814,7 +22814,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/imports": {
@@ -22976,7 +22976,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/imports/:id": {
@@ -23065,7 +23065,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/imports/:id/rematch": {
@@ -23154,7 +23154,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/transactions": {
@@ -23536,7 +23536,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/transactions/:id": {
@@ -23813,7 +23813,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/transactions/bulk-categorize": {
@@ -23928,7 +23928,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/transactions/detect-transfers": {
@@ -24017,7 +24017,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/statements/transactions/suggest-recurring": {
@@ -24176,7 +24176,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/overview/month": {
@@ -24715,7 +24715,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/overview/dashboard": {
@@ -25699,7 +25699,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights": {
@@ -25949,7 +25949,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/counts": {
@@ -26038,7 +26038,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/:id/accept": {
@@ -26127,7 +26127,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/:id/dismiss": {
@@ -26224,7 +26224,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/expectations": {
@@ -26439,7 +26439,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/reliability": {
@@ -26559,7 +26559,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/net-worth-series": {
@@ -26695,7 +26695,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/spending": {
@@ -26866,7 +26866,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/coverage": {
@@ -26982,7 +26982,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/forecast": {
@@ -27114,7 +27114,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/insights/run-daily": {
@@ -27310,7 +27310,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/allocation/plan": {
@@ -27746,7 +27746,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/allocation/projection": {
@@ -28042,7 +28042,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/allocation/rules": {
@@ -28255,7 +28255,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "pf_allocation_rules_create",
@@ -28590,7 +28590,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/personal-finance/allocation/rules/:id": {
@@ -28936,7 +28936,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "pf_allocation_rules_delete",
@@ -29013,7 +29013,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/customer-companies/employees/create": {
@@ -29188,7 +29188,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -29270,7 +29270,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -29448,7 +29448,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -29528,7 +29528,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -29652,7 +29652,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -29770,7 +29770,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -29891,7 +29891,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -29979,7 +29979,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -30067,7 +30067,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -30849,7 +30849,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -30930,7 +30930,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -31093,7 +31093,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -31172,7 +31172,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -31259,7 +31259,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -31447,7 +31447,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -31760,7 +31760,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -31905,7 +31905,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -31995,7 +31995,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -32421,7 +32421,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -32551,7 +32551,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -32714,7 +32714,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -32889,7 +32889,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -32978,7 +32978,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -33158,7 +33158,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -33302,7 +33302,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -33430,7 +33430,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -33796,7 +33796,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -33932,7 +33932,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -34308,7 +34308,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -34397,7 +34397,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -34543,7 +34543,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -34689,7 +34689,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -34838,7 +34838,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -35025,7 +35025,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -35104,7 +35104,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -35183,7 +35183,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -35310,7 +35310,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -35401,7 +35401,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -35453,7 +35453,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_access"
         ]
@@ -35561,7 +35561,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -35668,7 +35668,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -35749,7 +35749,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -35838,7 +35838,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -35936,7 +35936,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_admin"
         ]
@@ -36383,7 +36383,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/:invoiceId/versions/evidence": {
@@ -36557,7 +36557,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/:invoiceId/versions/:versionId/send": {
@@ -36711,7 +36711,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "documents_manage"
         ]
@@ -36836,7 +36836,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/issuer-corrections/preview": {
@@ -37050,7 +37050,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/issuer-corrections/runs": {
@@ -37207,7 +37207,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "get": {
         "operationId": "invoices_issuer_runs",
@@ -37313,7 +37313,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/issuer-corrections/runs/:runId": {
@@ -37541,7 +37541,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/issuer-corrections/runs/:runId/retry": {
@@ -37652,7 +37652,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/dunning/suggestions": {
@@ -37906,7 +37906,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -38152,7 +38152,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -38347,7 +38347,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -38793,7 +38793,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -38838,7 +38838,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -38883,7 +38883,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -38973,7 +38973,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -39200,7 +39200,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -39602,7 +39602,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -45793,7 +45793,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices": {
@@ -46040,7 +46040,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/summary": {
@@ -46480,7 +46480,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -46571,7 +46571,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -46662,7 +46662,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -46743,7 +46743,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -47137,7 +47137,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -47306,7 +47306,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -49216,7 +49216,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/:invoiceId/status-policy": {
@@ -49403,7 +49403,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/:invoiceId/payment-reconciliation": {
@@ -49555,7 +49555,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -49636,7 +49636,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "invoices_delete",
@@ -49714,7 +49714,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/:invoiceId/status": {
@@ -49829,7 +49829,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/invoices/:invoiceId/repair-pdf": {
@@ -49926,7 +49926,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/bookkeeping/revenues": {
@@ -50150,7 +50150,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -50415,7 +50415,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -50585,7 +50585,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -50667,7 +50667,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -50949,7 +50949,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -51031,7 +51031,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -51259,7 +51259,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -51412,7 +51412,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -51777,7 +51777,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -51859,7 +51859,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -51996,7 +51996,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -52096,7 +52096,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -52203,7 +52203,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -52305,7 +52305,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -52945,7 +52945,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -53214,6 +53214,7 @@
                           "equipment",
                           "vehicle",
                           "software",
+                          "digital_asset",
                           "furniture",
                           "leasehold_improvement",
                           "other"
@@ -53244,8 +53245,18 @@
                         "type": "string",
                         "enum": [
                           "linear",
+                          "degressive",
                           "immediate_gwg",
+                          "sammelposten",
+                          "digital_afa",
                           "none"
+                        ]
+                      },
+                      "degressiveRate": {
+                        "type": [
+                          "string",
+                          "number",
+                          "null"
                         ]
                       },
                       "residualValue": {
@@ -53336,7 +53347,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -53521,7 +53532,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -53718,7 +53729,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -54024,6 +54035,7 @@
                           "equipment",
                           "vehicle",
                           "software",
+                          "digital_asset",
                           "furniture",
                           "leasehold_improvement",
                           "other"
@@ -54054,8 +54066,18 @@
                         "type": "string",
                         "enum": [
                           "linear",
+                          "degressive",
                           "immediate_gwg",
+                          "sammelposten",
+                          "digital_afa",
                           "none"
+                        ]
+                      },
+                      "degressiveRate": {
+                        "type": [
+                          "string",
+                          "number",
+                          "null"
                         ]
                       },
                       "residualValue": {
@@ -54205,7 +54227,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -54469,7 +54491,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -54551,7 +54573,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -54831,7 +54853,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -54913,7 +54935,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -55075,7 +55097,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -55157,7 +55179,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -55294,7 +55316,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -55394,7 +55416,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -55497,7 +55519,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -55599,7 +55621,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -55749,6 +55771,7 @@
                       "equipment",
                       "vehicle",
                       "software",
+                      "digital_asset",
                       "furniture",
                       "leasehold_improvement",
                       "other"
@@ -55779,8 +55802,18 @@
                     "type": "string",
                     "enum": [
                       "linear",
+                      "degressive",
                       "immediate_gwg",
+                      "sammelposten",
+                      "digital_afa",
                       "none"
+                    ]
+                  },
+                  "degressiveRate": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
                     ]
                   },
                   "residualValue": {
@@ -55861,7 +55894,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -56089,7 +56122,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -56219,7 +56252,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -56300,7 +56333,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -56473,7 +56506,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -56617,7 +56650,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -56671,7 +56704,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -56753,7 +56786,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -56936,7 +56969,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -57095,7 +57128,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -57209,7 +57242,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -57496,7 +57529,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -57578,7 +57611,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -57669,7 +57702,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -57751,7 +57784,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -57842,7 +57875,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -57912,7 +57945,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -58033,7 +58066,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -58115,7 +58148,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -58197,7 +58230,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -58300,7 +58333,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -58403,7 +58436,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -58642,7 +58675,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -58904,7 +58937,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -58986,7 +59019,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -59246,7 +59279,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -59328,7 +59361,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -59466,7 +59499,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -59568,7 +59601,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -59671,7 +59704,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -59804,7 +59837,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -59884,7 +59917,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -59978,7 +60011,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -60321,7 +60354,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -60523,7 +60556,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -60723,7 +60756,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -60848,7 +60881,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -61156,7 +61189,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -61297,7 +61330,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -61422,7 +61455,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -61882,7 +61915,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -62052,7 +62085,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -62797,7 +62830,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -62913,7 +62946,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -62992,7 +63025,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -63140,7 +63173,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -63433,7 +63466,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -63535,7 +63568,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -63579,7 +63612,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -63659,7 +63692,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -63782,7 +63815,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -63917,7 +63950,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -64145,7 +64178,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -64304,7 +64337,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -64404,7 +64437,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -64524,7 +64557,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -64632,7 +64665,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -64746,7 +64779,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -64884,7 +64917,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -64987,7 +65020,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -65125,7 +65158,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -65207,7 +65240,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -65310,7 +65343,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -65413,7 +65446,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -65579,7 +65612,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -65671,7 +65704,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -65763,7 +65796,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -65856,7 +65889,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -66403,7 +66436,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -66642,7 +66675,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -66748,7 +66781,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -66871,7 +66904,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -66992,7 +67025,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -67074,7 +67107,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -67200,7 +67233,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -67322,7 +67355,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -67610,7 +67643,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -67911,7 +67944,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68008,7 +68041,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68105,7 +68138,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68207,7 +68240,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68306,7 +68339,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68408,7 +68441,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68490,7 +68523,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68593,7 +68626,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68675,7 +68708,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68785,7 +68818,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -68932,7 +68965,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -69035,7 +69068,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -69155,7 +69188,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -69225,7 +69258,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -69410,7 +69443,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -69591,7 +69624,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -69709,7 +69742,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -69816,7 +69849,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -69923,7 +69956,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -70864,7 +70897,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -70934,7 +70967,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -71246,7 +71279,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -71591,7 +71624,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -71699,7 +71732,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -71795,6 +71828,9 @@
                                         "degressiveLinearMultiplier": {
                                           "type": "number"
                                         },
+                                        "degressiveAllowed": {
+                                          "type": "boolean"
+                                        },
                                         "sonderafaMaxRate": {
                                           "type": "number"
                                         },
@@ -71824,6 +71860,7 @@
                                         "sammelpostenDurationYears",
                                         "degressiveMaxRate",
                                         "degressiveLinearMultiplier",
+                                        "degressiveAllowed",
                                         "sonderafaMaxRate",
                                         "sonderafaProfitLimit",
                                         "digitalUsefulLifeMonths",
@@ -71967,6 +72004,9 @@
                                         "degressiveLinearMultiplier": {
                                           "type": "number"
                                         },
+                                        "degressiveAllowed": {
+                                          "type": "boolean"
+                                        },
                                         "sonderafaMaxRate": {
                                           "type": "number"
                                         },
@@ -71996,6 +72036,7 @@
                                         "sammelpostenDurationYears",
                                         "degressiveMaxRate",
                                         "degressiveLinearMultiplier",
+                                        "degressiveAllowed",
                                         "sonderafaMaxRate",
                                         "sonderafaProfitLimit",
                                         "digitalUsefulLifeMonths",
@@ -72065,7 +72106,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -72158,7 +72199,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -72261,7 +72302,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -72397,7 +72438,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -72479,7 +72520,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -72607,7 +72648,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -72677,7 +72718,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -72834,7 +72875,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -72916,7 +72957,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -73112,7 +73153,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -73194,7 +73235,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -73397,7 +73438,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -73479,7 +73520,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -73561,7 +73602,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -73699,7 +73740,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -73845,7 +73886,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -73927,7 +73968,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74009,7 +74050,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74125,7 +74166,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74249,7 +74290,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74331,7 +74372,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74413,7 +74454,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74532,7 +74573,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74658,7 +74699,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74740,7 +74781,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74822,7 +74863,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -74938,7 +74979,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -75062,7 +75103,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -75144,7 +75185,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -75226,7 +75267,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -75308,7 +75349,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -75390,7 +75431,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -75927,7 +75968,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -76797,7 +76838,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -76908,7 +76949,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -77093,7 +77134,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -77306,7 +77347,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -77439,7 +77480,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -77705,7 +77746,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -77916,7 +77957,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78101,7 +78142,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78213,7 +78254,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78295,7 +78336,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78485,7 +78526,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78567,7 +78608,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78649,7 +78690,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78747,7 +78788,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78849,7 +78890,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -78951,7 +78992,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -79080,7 +79121,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -79147,7 +79188,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -79252,7 +79293,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -79477,7 +79518,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -79571,7 +79612,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -79641,7 +79682,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -79786,7 +79827,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -79935,7 +79976,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -80005,7 +80046,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -80164,7 +80205,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -80299,7 +80340,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -80440,7 +80481,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -80522,7 +80563,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -80625,7 +80666,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -80733,7 +80774,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -80911,7 +80952,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -81146,7 +81187,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -81311,7 +81352,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -81547,7 +81588,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -81629,7 +81670,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -81763,7 +81804,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/tax-years/reminders/acknowledgements": {
@@ -81869,7 +81910,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/tax-years/:year": {
@@ -82936,7 +82977,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/tax-years/:year/configuration": {
@@ -84126,7 +84167,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/tax-years/:year/reviews": {
@@ -85510,7 +85551,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/tax-years/:year/submissions": {
@@ -86627,7 +86668,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/tax-years/:year/evidence-pdf": {
@@ -86667,7 +86708,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/tax-years/:year/history": {
@@ -88221,7 +88262,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/overview/home": {
@@ -90116,7 +90157,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/overview/bookkeeping": {
@@ -91611,7 +91652,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/overview/tax": {
@@ -92726,7 +92767,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/overview/tasks": {
@@ -93296,7 +93337,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/overview/search": {
@@ -93496,7 +93537,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/exports/bookkeeping/datev/metadata": {
@@ -93680,7 +93721,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -93968,7 +94009,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -94063,7 +94104,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -94158,7 +94199,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -94265,7 +94306,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "put": {
         "operationId": "managing_companies_postal_account_save",
@@ -94394,7 +94435,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/postal-account/test": {
@@ -94491,7 +94532,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/postal-account/:companyId": {
@@ -94607,7 +94648,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "put": {
         "operationId": "managing_companies_postal_company_save",
@@ -94748,7 +94789,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/postal-account/:companyId/test": {
@@ -94857,7 +94898,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/datev-profiles/:managingCompanyId": {
@@ -95345,7 +95386,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "put": {
         "operationId": "managing_companies_datev_profiles_save",
@@ -96079,7 +96120,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/vat-entrepreneur-profiles/:managingCompanyId": {
@@ -96235,7 +96276,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "put": {
         "operationId": "managing_companies_vat_entrepreneur_profiles_save",
@@ -96437,7 +96478,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/vat-entrepreneur-profiles/:managingCompanyId/gesamtumsatz": {
@@ -96772,7 +96813,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-numbering/:managingCompanyId": {
@@ -97206,7 +97247,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "put": {
         "operationId": "managing_companies_invoice_numbering_save",
@@ -97821,7 +97862,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-numbering/:managingCompanyId/preview": {
@@ -98094,7 +98135,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/user-assignments/assign": {
@@ -98227,7 +98268,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -98324,7 +98365,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -98445,7 +98486,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -98561,7 +98602,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -98677,7 +98718,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -98795,7 +98836,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -98949,7 +98990,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99076,7 +99117,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99158,7 +99199,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99240,7 +99281,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99362,7 +99403,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99496,7 +99537,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99630,7 +99671,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99752,7 +99793,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99838,7 +99879,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -99994,7 +100035,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -100078,7 +100119,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -100196,7 +100237,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -100278,7 +100319,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/selected/current": {
@@ -100345,7 +100386,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/vat-settings/:companyId": {
@@ -100424,7 +100465,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "managing_companies_vat_settings_upsert",
@@ -100546,7 +100587,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/vat-settings/:companyId/history": {
@@ -100625,7 +100666,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/vat-settings/:companyId/decisions/:decisionKey": {
@@ -100752,7 +100793,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/vat-settings/:companyId/tax-alerts": {
@@ -100831,7 +100872,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invites/pending/company/:managingCompanyId": {
@@ -100938,7 +100979,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -101043,7 +101084,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -101143,7 +101184,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invites/pending/company/:managingCompanyId/preview": {
@@ -101304,7 +101345,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invites/accept/:token": {
@@ -101396,7 +101437,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invites/reject/:token": {
@@ -101476,7 +101517,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/api-keys/create": {
@@ -101602,7 +101643,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -101739,7 +101780,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -101823,7 +101864,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -101907,7 +101948,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -101989,7 +102030,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -102081,7 +102122,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -102175,7 +102216,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/logos/urls": {
@@ -102266,7 +102307,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/logos/mode": {
@@ -102366,7 +102407,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/logos/upload/:mode": {
@@ -102457,7 +102498,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/logos/delete/:mode": {
@@ -102539,7 +102580,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-layouts/catalog": {
@@ -102809,7 +102850,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-layouts/effective": {
@@ -103083,7 +103124,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-layouts/preview": {
@@ -103257,7 +103298,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-layouts/previews": {
@@ -103428,7 +103469,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/external/current": {
@@ -104305,7 +104346,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-transparency/:managingCompanyId/quote": {
@@ -105094,7 +105135,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-transparency/:managingCompanyId/item-type-configs": {
@@ -105365,7 +105406,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-transparency/:managingCompanyId/item-type-configs/:value": {
@@ -105576,7 +105617,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-transparency/:managingCompanyId/item-type-configs/:value/archive": {
@@ -105740,7 +105781,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-templates/:managingCompanyId/list": {
@@ -106160,7 +106201,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-templates/:managingCompanyId/:templateId": {
@@ -106500,7 +106541,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "put": {
         "operationId": "managing_companies_invoice_templates_update",
@@ -107072,7 +107113,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-templates/:managingCompanyId/create": {
@@ -107640,7 +107681,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-templates/:managingCompanyId/from-invoice": {
@@ -108008,7 +108049,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-templates/:managingCompanyId/:templateId/archive": {
@@ -108348,7 +108389,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/invoice-templates/:managingCompanyId/:templateId/duplicate": {
@@ -108709,7 +108750,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/profile-changes/:companyId": {
@@ -109110,7 +109151,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "post": {
         "operationId": "managing_companies_profile_change_create",
@@ -109643,7 +109684,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/profile-changes/:companyId/preview": {
@@ -110164,7 +110205,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies/profile-changes/:companyId/:changeId/cancel": {
@@ -110445,7 +110486,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/managing-companies": {
@@ -110721,7 +110762,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -110818,7 +110859,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -110899,7 +110940,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -111180,7 +111221,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -111261,7 +111302,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -113179,7 +113220,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -113317,7 +113358,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -113385,7 +113426,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "managing_company_admin"
         ]
@@ -113490,7 +113531,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "managing_company_admin"
         ]
@@ -113596,7 +113637,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "managing_company_admin"
         ]
@@ -113713,7 +113754,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "managing_company_admin"
         ]
@@ -113832,7 +113873,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "managing_company_admin"
         ]
@@ -113912,7 +113953,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "managing_company_admin"
         ]
@@ -114013,7 +114054,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -114123,7 +114164,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -114205,7 +114246,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -114275,7 +114316,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -114462,7 +114503,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -114542,7 +114583,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -114712,7 +114753,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -114888,7 +114929,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -114970,7 +115011,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_create"
         ]
@@ -115066,7 +115107,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_validate"
         ]
@@ -115166,7 +115207,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_validate"
         ]
@@ -115440,7 +115481,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_validate"
         ]
@@ -115613,7 +115654,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "work_validate"
         ]
@@ -116082,7 +116123,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -116631,7 +116672,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -117169,7 +117210,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "bookkeeping_access"
         ]
@@ -121239,7 +121280,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "put": {
         "operationId": "merchant_invoicing_company_configure",
@@ -121384,7 +121425,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/merchant-invoicing/invoices/:invoiceId/einvoice": {
@@ -128329,7 +128370,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "log_view"
         ]
@@ -128411,7 +128452,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "log_delete"
         ]
@@ -128493,7 +128534,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "log_delete"
         ]
@@ -128561,7 +128602,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/settings/update/:settingId/:key": {
@@ -128712,7 +128753,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "settings_edit"
         ]
@@ -128812,7 +128853,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_manage"
         ]
@@ -128892,7 +128933,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_manage"
         ]
@@ -128999,7 +129040,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_manage"
         ]
@@ -129079,7 +129120,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_manage"
         ]
@@ -129147,7 +129188,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_manage"
         ]
@@ -129242,7 +129283,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "permissions_manage"
         ]
@@ -129310,7 +129351,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "permissions_manage"
         ]
@@ -129378,7 +129419,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "permissions_manage"
         ]
@@ -129470,7 +129511,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "permissions_manage"
         ]
@@ -129562,7 +129603,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "permissions_manage"
         ]
@@ -129630,7 +129671,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "permissions_history_view"
         ]
@@ -129739,7 +129780,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_manage"
         ]
@@ -129832,7 +129873,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_manage"
         ]
@@ -129901,7 +129942,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_history_view"
         ]
@@ -129982,7 +130023,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "roles_manage"
         ]
@@ -130186,7 +130227,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/users/delete/external/:frontendUserId": {
@@ -130263,7 +130304,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/users/update/external/:frontendUserId": {
@@ -130434,7 +130475,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/users/update/external/:frontendUserId/image": {
@@ -130532,7 +130573,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "users_delete_external_image",
@@ -130607,7 +130648,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/users/update/external/:frontendUserId/sessions": {
@@ -130688,7 +130729,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/users/delete/:userId": {
@@ -130765,7 +130806,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "users_manage"
         ]
@@ -130833,7 +130874,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "users_view"
         ]
@@ -130913,7 +130954,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "users_view"
         ]
@@ -130993,7 +131034,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/users/getById/:userId": {
@@ -131071,7 +131112,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/users/search": {
@@ -131167,7 +131208,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "users_view"
         ]
@@ -131358,7 +131399,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "webhook_view"
         ]
@@ -131440,7 +131481,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "webhook_delete"
         ]
@@ -131522,7 +131563,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "webhook_delete"
         ]
@@ -131590,7 +131631,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "users_view"
         ]
@@ -131722,7 +131763,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
+        "x-transport": "either",
         "x-permissions": [
           "users_view"
         ]
@@ -133248,7 +133289,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/mfa/setup": {
@@ -133390,7 +133431,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/mfa/enable": {
@@ -133497,7 +133538,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/mfa/disable": {
@@ -133651,7 +133692,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/register": {
@@ -134314,7 +134355,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "auth_me_delete",
@@ -134435,7 +134476,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/me/profile": {
@@ -134620,7 +134661,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/me/image": {
@@ -134706,7 +134747,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "auth_me_image_delete",
@@ -134769,7 +134810,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/google/config": {
@@ -135092,7 +135133,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "auth_google_unlink",
@@ -135176,7 +135217,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/push-token": {
@@ -135286,7 +135327,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       },
       "delete": {
         "operationId": "auth_push_token_remove",
@@ -135379,7 +135420,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/verify-email/request": {
@@ -135456,7 +135497,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/verify-email/confirm": {
@@ -135854,7 +135895,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/password/change": {
@@ -135952,7 +135993,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/password/reset/request": {
@@ -136216,7 +136257,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/sessions/:sessionId": {
@@ -136293,7 +136334,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/auth/sessions/revoke-other": {
@@ -136378,7 +136419,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http"
+        "x-transport": "either"
       }
     },
     "/internal/users/provision": {
