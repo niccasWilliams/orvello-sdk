@@ -792,16 +792,6 @@ export type ManagingCompaniesVatSettingsTaxAlertsBody = undefined;
 export type ManagingCompaniesVatSettingsTaxAlertsResponseData = { activeCount: number; alerts: Array<{ key: string; severity: 'info'|'warning'|'critical'; title: string; message: string; active: boolean; triggerAmount?: number; requiredDecision: { decisionKey: string; currentValue: string; suggestedValue: string; endpoint: string } | null; metadata: Record<string, unknown> }> };
 export type ManagingCompaniesVatSettingsTaxAlertsResponse = import("../types").ApiEnvelope<ManagingCompaniesVatSettingsTaxAlertsResponseData>;
 
-export type ManagingCompaniesInvitesPendingUserParams = undefined;
-export type ManagingCompaniesInvitesPendingUserQuery = {
-  search?: string;
-  page?: number;
-  pageSize?: number;
-};
-export type ManagingCompaniesInvitesPendingUserBody = undefined;
-export type ManagingCompaniesInvitesPendingUserResponseData = PaginatedResult<CompanyUserInvite & { company: { id: number; companyName: string }; invitedByUser: { firstName: string | null; lastName: string | null; email: string | null } }>;
-export type ManagingCompaniesInvitesPendingUserResponse = import("../types").ApiEnvelope<ManagingCompaniesInvitesPendingUserResponseData>;
-
 export type ManagingCompaniesInvitesPendingCompanyParams = {
   managingCompanyId: number;
 };
@@ -813,6 +803,26 @@ export type ManagingCompaniesInvitesPendingCompanyQuery = {
 export type ManagingCompaniesInvitesPendingCompanyBody = undefined;
 export type ManagingCompaniesInvitesPendingCompanyResponseData = PaginatedResult<CompanyUserInvite>;
 export type ManagingCompaniesInvitesPendingCompanyResponse = import("../types").ApiEnvelope<ManagingCompaniesInvitesPendingCompanyResponseData>;
+
+export type ManagingCompaniesInvitesCancelParams = {
+  inviteId: number;
+};
+export type ManagingCompaniesInvitesCancelQuery = undefined;
+export type ManagingCompaniesInvitesCancelBody = {
+  companyId: number;
+};
+export type ManagingCompaniesInvitesCancelResponseData = null;
+export type ManagingCompaniesInvitesCancelResponse = import("../types").ApiEnvelope<ManagingCompaniesInvitesCancelResponseData>;
+
+export type ManagingCompaniesInvitesPendingUserParams = undefined;
+export type ManagingCompaniesInvitesPendingUserQuery = {
+  search?: string;
+  page?: number;
+  pageSize?: number;
+};
+export type ManagingCompaniesInvitesPendingUserBody = undefined;
+export type ManagingCompaniesInvitesPendingUserResponseData = PaginatedResult<CompanyUserInvite & { company: { id: number; companyName: string }; invitedByUser: { firstName: string | null; lastName: string | null; email: string | null } }>;
+export type ManagingCompaniesInvitesPendingUserResponse = import("../types").ApiEnvelope<ManagingCompaniesInvitesPendingUserResponseData>;
 
 export type ManagingCompaniesInvitesPendingCompanyPreviewParams = {
   managingCompanyId: number;
@@ -854,16 +864,6 @@ export type ManagingCompaniesInvitesRejectQuery = undefined;
 export type ManagingCompaniesInvitesRejectBody = undefined;
 export type ManagingCompaniesInvitesRejectResponseData = null;
 export type ManagingCompaniesInvitesRejectResponse = import("../types").ApiEnvelope<ManagingCompaniesInvitesRejectResponseData>;
-
-export type ManagingCompaniesInvitesCancelParams = {
-  inviteId: number;
-};
-export type ManagingCompaniesInvitesCancelQuery = undefined;
-export type ManagingCompaniesInvitesCancelBody = {
-  companyId: number;
-};
-export type ManagingCompaniesInvitesCancelResponseData = null;
-export type ManagingCompaniesInvitesCancelResponse = import("../types").ApiEnvelope<ManagingCompaniesInvitesCancelResponseData>;
 
 export type ManagingCompaniesApiKeysCreateParams = undefined;
 export type ManagingCompaniesApiKeysCreateQuery = undefined;
@@ -2943,25 +2943,6 @@ export const apiRoutes_managing_companies = {
     },
   },
   // Contract source: explicit
-  "managing_companies_invites_pending_user": {
-    method: "GET",
-    path: "/managing-companies/invites/pending/user",
-    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
-    meta: {
-      tags: ["managing-companies","invites"],
-      summary: "Eigene offene Einladungen",
-      description: "Listet offene Einladungen für den aktuell eingeloggten Benutzer (pagininiert). Erfordert `bookkeeping_access`.",
-      validated: {"params":false,"query":true,"body":false},
-    },
-    types: null as unknown as {
-      params: ManagingCompaniesInvitesPendingUserParams;
-      query: ManagingCompaniesInvitesPendingUserQuery;
-      body: ManagingCompaniesInvitesPendingUserBody;
-      response: ManagingCompaniesInvitesPendingUserResponse;
-      responseData: ManagingCompaniesInvitesPendingUserResponseData;
-    },
-  },
-  // Contract source: explicit
   "managing_companies_invites_pending_company": {
     method: "GET",
     path: "/managing-companies/invites/pending/company/:managingCompanyId",
@@ -2981,63 +2962,6 @@ export const apiRoutes_managing_companies = {
     },
   },
   // Contract source: explicit
-  "managing_companies_invites_pending_company_preview": {
-    method: "GET",
-    path: "/managing-companies/invites/pending/company/:managingCompanyId/preview",
-    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
-    meta: {
-      tags: ["managing-companies","invites"],
-      summary: "Invite-Preview (Unternehmensdaten)",
-      description: "Preview von Unternehmensdaten zu einem Invite-Token (z.B. zur Anzeige vor Annahme). Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
-      validated: {"params":true,"query":true,"body":false},
-    },
-    types: null as unknown as {
-      params: ManagingCompaniesInvitesPendingCompanyPreviewParams;
-      query: ManagingCompaniesInvitesPendingCompanyPreviewQuery;
-      body: ManagingCompaniesInvitesPendingCompanyPreviewBody;
-      response: ManagingCompaniesInvitesPendingCompanyPreviewResponse;
-      responseData: ManagingCompaniesInvitesPendingCompanyPreviewResponseData;
-    },
-  },
-  // Contract source: explicit
-  "managing_companies_invites_accept": {
-    method: "POST",
-    path: "/managing-companies/invites/accept/:token",
-    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
-    meta: {
-      tags: ["managing-companies","invites"],
-      summary: "Einladung annehmen",
-      description: "Nimmt eine Einladung per Token an und legt/aktiviert die Zuweisung. Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
-      validated: {"params":true,"query":false,"body":false},
-    },
-    types: null as unknown as {
-      params: ManagingCompaniesInvitesAcceptParams;
-      query: ManagingCompaniesInvitesAcceptQuery;
-      body: ManagingCompaniesInvitesAcceptBody;
-      response: ManagingCompaniesInvitesAcceptResponse;
-      responseData: ManagingCompaniesInvitesAcceptResponseData;
-    },
-  },
-  // Contract source: explicit
-  "managing_companies_invites_reject": {
-    method: "POST",
-    path: "/managing-companies/invites/reject/:token",
-    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
-    meta: {
-      tags: ["managing-companies","invites"],
-      summary: "Einladung ablehnen",
-      description: "Lehnt eine Einladung per Token ab. Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
-      validated: {"params":true,"query":false,"body":false},
-    },
-    types: null as unknown as {
-      params: ManagingCompaniesInvitesRejectParams;
-      query: ManagingCompaniesInvitesRejectQuery;
-      body: ManagingCompaniesInvitesRejectBody;
-      response: ManagingCompaniesInvitesRejectResponse;
-      responseData: ManagingCompaniesInvitesRejectResponseData;
-    },
-  },
-  // Contract source: explicit
   "managing_companies_invites_cancel": {
     method: "DELETE",
     path: "/managing-companies/invites/cancel/:inviteId",
@@ -3054,6 +2978,82 @@ export const apiRoutes_managing_companies = {
       body: ManagingCompaniesInvitesCancelBody;
       response: ManagingCompaniesInvitesCancelResponse;
       responseData: ManagingCompaniesInvitesCancelResponseData;
+    },
+  },
+  // Contract source: explicit
+  "managing_companies_invites_pending_user": {
+    method: "GET",
+    path: "/managing-companies/invites/pending/user",
+    auth: {"type":"frontend_bearer_http"},
+    meta: {
+      tags: ["managing-companies","invites"],
+      summary: "Eigene offene Einladungen",
+      description: "Listet offene Einladungen für den aktuell eingeloggten Benutzer (pagininiert). Nur Anmeldung, kein eigenes Bills-Abo (Entscheidung #111).",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: ManagingCompaniesInvitesPendingUserParams;
+      query: ManagingCompaniesInvitesPendingUserQuery;
+      body: ManagingCompaniesInvitesPendingUserBody;
+      response: ManagingCompaniesInvitesPendingUserResponse;
+      responseData: ManagingCompaniesInvitesPendingUserResponseData;
+    },
+  },
+  // Contract source: explicit
+  "managing_companies_invites_pending_company_preview": {
+    method: "GET",
+    path: "/managing-companies/invites/pending/company/:managingCompanyId/preview",
+    auth: {"type":"frontend_bearer_http"},
+    meta: {
+      tags: ["managing-companies","invites"],
+      summary: "Invite-Preview (Unternehmensdaten)",
+      description: "Preview von Unternehmensdaten zu einem Invite-Token (z.B. zur Anzeige vor Annahme). Nur Anmeldung, kein eigenes Bills-Abo (Entscheidung #111); die Einladung muss an die E-Mail der Sitzung gehen, sonst 403.",
+      validated: {"params":true,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: ManagingCompaniesInvitesPendingCompanyPreviewParams;
+      query: ManagingCompaniesInvitesPendingCompanyPreviewQuery;
+      body: ManagingCompaniesInvitesPendingCompanyPreviewBody;
+      response: ManagingCompaniesInvitesPendingCompanyPreviewResponse;
+      responseData: ManagingCompaniesInvitesPendingCompanyPreviewResponseData;
+    },
+  },
+  // Contract source: explicit
+  "managing_companies_invites_accept": {
+    method: "POST",
+    path: "/managing-companies/invites/accept/:token",
+    auth: {"type":"frontend_bearer_http"},
+    meta: {
+      tags: ["managing-companies","invites"],
+      summary: "Einladung annehmen",
+      description: "Nimmt eine Einladung per Token an und legt/aktiviert die Zuweisung. Nur Anmeldung, kein eigenes Bills-Abo (Entscheidung #111); die Einladung muss an die E-Mail der Sitzung gehen, sonst 403.",
+      validated: {"params":true,"query":false,"body":false},
+    },
+    types: null as unknown as {
+      params: ManagingCompaniesInvitesAcceptParams;
+      query: ManagingCompaniesInvitesAcceptQuery;
+      body: ManagingCompaniesInvitesAcceptBody;
+      response: ManagingCompaniesInvitesAcceptResponse;
+      responseData: ManagingCompaniesInvitesAcceptResponseData;
+    },
+  },
+  // Contract source: explicit
+  "managing_companies_invites_reject": {
+    method: "POST",
+    path: "/managing-companies/invites/reject/:token",
+    auth: {"type":"frontend_bearer_http"},
+    meta: {
+      tags: ["managing-companies","invites"],
+      summary: "Einladung ablehnen",
+      description: "Lehnt eine Einladung per Token ab. Nur Anmeldung, kein eigenes Bills-Abo (Entscheidung #111); die Einladung muss an die E-Mail der Sitzung gehen, sonst 403.",
+      validated: {"params":true,"query":false,"body":false},
+    },
+    types: null as unknown as {
+      params: ManagingCompaniesInvitesRejectParams;
+      query: ManagingCompaniesInvitesRejectQuery;
+      body: ManagingCompaniesInvitesRejectBody;
+      response: ManagingCompaniesInvitesRejectResponse;
+      responseData: ManagingCompaniesInvitesRejectResponseData;
     },
   },
   // Contract source: explicit

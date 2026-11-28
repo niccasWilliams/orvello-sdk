@@ -100834,106 +100834,6 @@
         "x-transport": "http"
       }
     },
-    "/managing-companies/invites/pending/user": {
-      "get": {
-        "operationId": "managing_companies_invites_pending_user",
-        "tags": [
-          "managing-companies",
-          "invites"
-        ],
-        "summary": "Eigene offene Einladungen",
-        "description": "Listet offene Einladungen für den aktuell eingeloggten Benutzer (pagininiert). Erfordert `bookkeeping_access`.",
-        "responses": {
-          "200": {
-            "description": "JSON response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "code": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "data": {
-                      "anyOf": [
-                        {},
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "success",
-                    "data"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "search",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            }
-          },
-          {
-            "name": "pageSize",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 200
-            }
-          }
-        ],
-        "security": [
-          {
-            "frontendBearer": []
-          }
-        ],
-        "x-transport": "http",
-        "x-permissions": [
-          "bookkeeping_access"
-        ]
-      }
-    },
     "/managing-companies/invites/pending/company/:managingCompanyId": {
       "get": {
         "operationId": "managing_companies_invites_pending_company",
@@ -101044,6 +100944,208 @@
         ]
       }
     },
+    "/managing-companies/invites/cancel/:inviteId": {
+      "delete": {
+        "operationId": "managing_companies_invites_cancel",
+        "tags": [
+          "managing-companies",
+          "invites"
+        ],
+        "summary": "Einladung stornieren",
+        "description": "Storniert eine ausstehende Einladung (i.d.R. durch Admin/Editor). Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "http",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
+    "/managing-companies/invites/pending/user": {
+      "get": {
+        "operationId": "managing_companies_invites_pending_user",
+        "tags": [
+          "managing-companies",
+          "invites"
+        ],
+        "summary": "Eigene offene Einladungen",
+        "description": "Listet offene Einladungen für den aktuell eingeloggten Benutzer (pagininiert). Nur Anmeldung, kein eigenes Bills-Abo (Entscheidung #111).",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {},
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "http"
+      }
+    },
     "/managing-companies/invites/pending/company/:managingCompanyId/preview": {
       "get": {
         "operationId": "managing_companies_invites_pending_company_preview",
@@ -101052,7 +101154,7 @@
           "invites"
         ],
         "summary": "Invite-Preview (Unternehmensdaten)",
-        "description": "Preview von Unternehmensdaten zu einem Invite-Token (z.B. zur Anzeige vor Annahme). Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
+        "description": "Preview von Unternehmensdaten zu einem Invite-Token (z.B. zur Anzeige vor Annahme). Nur Anmeldung, kein eigenes Bills-Abo (Entscheidung #111); die Einladung muss an die E-Mail der Sitzung gehen, sonst 403.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -101202,10 +101304,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
-        "x-permissions": [
-          "bookkeeping_access"
-        ]
+        "x-transport": "http"
       }
     },
     "/managing-companies/invites/accept/:token": {
@@ -101216,7 +101315,7 @@
           "invites"
         ],
         "summary": "Einladung annehmen",
-        "description": "Nimmt eine Einladung per Token an und legt/aktiviert die Zuweisung. Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
+        "description": "Nimmt eine Einladung per Token an und legt/aktiviert die Zuweisung. Nur Anmeldung, kein eigenes Bills-Abo (Entscheidung #111); die Einladung muss an die E-Mail der Sitzung gehen, sonst 403.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -101297,10 +101396,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
-        "x-permissions": [
-          "bookkeeping_access"
-        ]
+        "x-transport": "http"
       }
     },
     "/managing-companies/invites/reject/:token": {
@@ -101311,7 +101407,7 @@
           "invites"
         ],
         "summary": "Einladung ablehnen",
-        "description": "Lehnt eine Einladung per Token ab. Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
+        "description": "Lehnt eine Einladung per Token ab. Nur Anmeldung, kein eigenes Bills-Abo (Entscheidung #111); die Einladung muss an die E-Mail der Sitzung gehen, sonst 403.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -101380,115 +101476,7 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "http",
-        "x-permissions": [
-          "bookkeeping_access"
-        ]
-      }
-    },
-    "/managing-companies/invites/cancel/:inviteId": {
-      "delete": {
-        "operationId": "managing_companies_invites_cancel",
-        "tags": [
-          "managing-companies",
-          "invites"
-        ],
-        "summary": "Einladung stornieren",
-        "description": "Storniert eine ausstehende Einladung (i.d.R. durch Admin/Editor). Erfordert `bookkeeping_access` (Router-Wache von /managing-companies).",
-        "responses": {
-          "200": {
-            "description": "JSON response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "code": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "data": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "success",
-                    "data"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "inviteId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 9007199254740991
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "companyId": {
-                    "type": "integer",
-                    "exclusiveMinimum": 0,
-                    "maximum": 9007199254740991
-                  }
-                },
-                "required": [
-                  "companyId"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "frontendBearer": []
-          }
-        ],
-        "x-transport": "http",
-        "x-permissions": [
-          "bookkeeping_access"
-        ]
+        "x-transport": "http"
       }
     },
     "/managing-companies/api-keys/create": {
