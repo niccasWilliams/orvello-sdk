@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.57 - 2026-11-30
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: AppInfoModeParams, AppInfoModeQuery, AppInfoModeBody, AppInfoModeResponseData, AppInfoModeResponse, AppInfoModeReturnSubscribeParams, AppInfoModeReturnSubscribeQuery, AppInfoModeReturnSubscribeBody (+2)
+
 ## 0.7.56 - 2026-11-28
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).

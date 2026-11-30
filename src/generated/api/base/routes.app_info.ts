@@ -36,6 +36,12 @@ export type AppInfoManifestBody = undefined;
 export type AppInfoManifestResponseData = { appId: string; manifestVersion: string; [key: string]: unknown };
 export type AppInfoManifestResponse = import("../types").ApiEnvelope<AppInfoManifestResponseData>;
 
+export type AppInfoModeParams = undefined;
+export type AppInfoModeQuery = undefined;
+export type AppInfoModeBody = undefined;
+export type AppInfoModeResponseData = { mode: "live" | "coming-soon" | "migration" | "maintenance" | "disabled"; note: string | null; since: string | null; expectedReturnAt: string | null; announcements: Array<{ startsAt: string; expectedReturnAt: string | null; note: string | null }> };
+export type AppInfoModeResponse = import("../types").ApiEnvelope<AppInfoModeResponseData>;
+
 export type AppInfoCapabilitiesParams = undefined;
 export type AppInfoCapabilitiesQuery = {
 
@@ -51,6 +57,12 @@ export type AppInfoGetQuery = {
 export type AppInfoGetBody = undefined;
 export type AppInfoGetResponseData = { appId: string; plannerUser: NodeBillUser; userRoles: Role[]; subscriptionLimits?: { planCode: string; sourceRoles: string[]; limits: Record<string, number | null> }; subscriptionUsage?: { planCode: string; sourceRoles: string[]; metrics: Record<string, { used: number; limit: number | null; remaining: number | null; canUse: boolean }> }; subscriptionCredits?: { metrics: Record<string, { unit: string; label: string; remaining: number | null; pools: Array<{ type: string; total: number; remaining: number; expiresAt: string | null }>; behavior: "hard_block" | "pay_as_you_go" | "soft_warn" | null; payAsYouGoActive: boolean; maxOverageQuantity: number | null; overagePricePerUnit: number | null; syncedAt: string | null }> }; subscription?: { upgradeUrl: string | null; tier: { rank: number; of: number; highest: boolean } | null; metricImpact: Record<string, "commercial" | "operational"> }; capabilities: { mail: boolean; credits: boolean } };
 export type AppInfoGetResponse = import("../types").ApiEnvelope<AppInfoGetResponseData>;
+
+export type AppInfoModeReturnSubscribeParams = undefined;
+export type AppInfoModeReturnSubscribeQuery = undefined;
+export type AppInfoModeReturnSubscribeBody = undefined;
+export type AppInfoModeReturnSubscribeResponseData = { subscribed: boolean; reason: "subscribed" | "already" | "app_live" | "confirmation_sent" };
+export type AppInfoModeReturnSubscribeResponse = import("../types").ApiEnvelope<AppInfoModeReturnSubscribeResponseData>;
 
 export type AppInfoOwnPermissionsGetParams = undefined;
 export type AppInfoOwnPermissionsGetQuery = {
@@ -99,6 +111,24 @@ export const apiRoutes_app_info = {
     },
   },
   // Contract source: explicit
+  "app_info_mode": {
+    method: "GET",
+    path: "/app-info/mode",
+    auth: {"type":"public"},
+    meta: {
+      tags: ["app-info"],
+      summary: "Current app mode and upcoming announced windows (public, every mode)",
+      validated: {"params":false,"query":false,"body":false},
+    },
+    types: null as unknown as {
+      params: AppInfoModeParams;
+      query: AppInfoModeQuery;
+      body: AppInfoModeBody;
+      response: AppInfoModeResponse;
+      responseData: AppInfoModeResponseData;
+    },
+  },
+  // Contract source: explicit
   "app_info_capabilities": {
     method: "GET",
     path: "/app-info/capabilities",
@@ -132,6 +162,24 @@ export const apiRoutes_app_info = {
       body: AppInfoGetBody;
       response: AppInfoGetResponse;
       responseData: AppInfoGetResponseData;
+    },
+  },
+  // Contract source: explicit
+  "app_info_mode_return_subscribe": {
+    method: "POST",
+    path: "/app-info/mode/return-subscription",
+    auth: {"type":"frontend_bearer_http"},
+    meta: {
+      tags: ["app-info"],
+      summary: "Subscribe the signed-in user to one mail when the app is back (works in maintenance and migration)",
+      validated: {"params":false,"query":false,"body":false},
+    },
+    types: null as unknown as {
+      params: AppInfoModeReturnSubscribeParams;
+      query: AppInfoModeReturnSubscribeQuery;
+      body: AppInfoModeReturnSubscribeBody;
+      response: AppInfoModeReturnSubscribeResponse;
+      responseData: AppInfoModeReturnSubscribeResponseData;
     },
   },
   // Contract source: explicit

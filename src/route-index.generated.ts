@@ -38,6 +38,8 @@ export const ROUTE_INDEX: Readonly<Record<string, RouteIndexEntry>> = {
   "app_info_get": ["GET", "/app-info", "b", "frontend_bearer_http", 2],
   "app_info_health": ["GET", "/app-info/health", "n", "public", 0],
   "app_info_manifest": ["GET", "/app-info/manifest", "n", "public", 0],
+  "app_info_mode": ["GET", "/app-info/mode", "n", "public", 0],
+  "app_info_mode_return_subscribe": ["POST", "/app-info/mode/return-subscription", "b", "frontend_bearer_http", 0],
   "app_info_own_permissions_get": ["GET", "/app-info/ownPermissions", "b", "frontend_bearer_http", 2],
   "auth_account_bridge_exchange": ["POST", "/auth/account-bridge/exchange", "n", "public", 4],
   "auth_account_config": ["GET", "/auth/account-config", "n", "public", 2],
