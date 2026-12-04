@@ -51540,8 +51540,8 @@
           "bookkeeping",
           "revenues"
         ],
-        "summary": "Beleg per OCR analysieren (Einnahme)",
-        "description": "Sendet ein Belegbild (Foto/Scan) an die OCR-Erkennung und gibt die extrahierten Daten zurück (Betrag, Datum, MwSt.). Nutze die Ergebnisse um eine Einnahme vorzubefüllen.",
+        "summary": "Beleg erkennen (Einnahme vorbefüllen)",
+        "description": "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -51578,50 +51578,358 @@
                         {
                           "type": "object",
                           "properties": {
-                            "extracted": {
+                            "state": {
+                              "type": "string",
+                              "const": "analyzed"
+                            },
+                            "fields": {
                               "type": "object",
                               "properties": {
-                                "vendor": {
-                                  "type": "string"
+                                "type": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "vendorInvoiceNumber": {
-                                  "type": "string"
+                                "supplier": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "revenueDate": {
-                                  "type": "string"
+                                "date": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "amount": {
-                                  "type": "string"
+                                "invoiceNumber": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "netAmount": {
-                                  "type": "string"
+                                "net": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "taxAmount": {
-                                  "type": "string"
+                                "tax": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "taxRate": {
-                                  "type": "number"
+                                "gross": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
                                 "currency": {
-                                  "type": "string"
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "category": {
-                                  "type": "string",
-                                  "enum": [
-                                    "customer_invoice",
-                                    "interest",
-                                    "refund",
-                                    "other",
-                                    "asset_disposal",
-                                    "pos_sale",
-                                    "saas_revenue_apple_iap",
-                                    "saas_revenue_google_iap"
-                                  ]
-                                },
-                                "description": {
-                                  "type": "string"
+                                "dueDate": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
+                              "required": [
+                                "type",
+                                "supplier",
+                                "date",
+                                "invoiceNumber",
+                                "net",
+                                "tax",
+                                "gross",
+                                "currency",
+                                "dueDate"
+                              ],
                               "additionalProperties": false
                             },
                             "confidence": {
@@ -51648,14 +51956,299 @@
                               ],
                               "additionalProperties": false
                             },
-                            "rawText": {
-                              "type": "string"
+                            "stage": {
+                              "type": "string",
+                              "enum": [
+                                "einvoice",
+                                "text",
+                                "ocr"
+                              ]
+                            },
+                            "einvoice": {
+                              "type": "boolean"
+                            },
+                            "review": {
+                              "type": "object",
+                              "properties": {
+                                "decision": {
+                                  "type": "string",
+                                  "enum": [
+                                    "auto",
+                                    "review"
+                                  ]
+                                },
+                                "reason": {
+                                  "type": "string",
+                                  "enum": [
+                                    "trusted_supplier_checks_passed",
+                                    "supplier_unknown",
+                                    "supplier_not_trusted",
+                                    "supplier_mismatch",
+                                    "fields_missing",
+                                    "check_failed"
+                                  ]
+                                },
+                                "detail": {
+                                  "type": "string"
+                                },
+                                "checks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "check": {
+                                        "type": "string",
+                                        "enum": [
+                                          "sum",
+                                          "vat_rate",
+                                          "iban",
+                                          "vat_id",
+                                          "date",
+                                          "supplier_bank"
+                                        ]
+                                      },
+                                      "status": {
+                                        "type": "string",
+                                        "enum": [
+                                          "pass",
+                                          "fail",
+                                          "not_applicable"
+                                        ]
+                                      },
+                                      "detail": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "check",
+                                      "status",
+                                      "detail"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "supplier": {
+                                  "type": "object",
+                                  "properties": {
+                                    "trust": {
+                                      "type": "string",
+                                      "enum": [
+                                        "unknown",
+                                        "known",
+                                        "trusted"
+                                      ]
+                                    },
+                                    "confirmations": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "trust",
+                                    "confirmations"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "decision",
+                                "reason",
+                                "detail",
+                                "checks",
+                                "supplier"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "receiptAnalysis": {
+                              "type": "object",
+                              "properties": {
+                                "supplierKeys": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "vatId": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 30
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "iban": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 34
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                },
+                                "suggested": {
+                                  "type": "object",
+                                  "properties": {
+                                    "supplier": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "date": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "invoiceNumber": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "net": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "tax": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "gross": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "currency": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "dueDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "supplierKeys",
+                                "suggested"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "extracted": {
+                              "type": "object",
+                              "properties": {
+                                "vendor": {
+                                  "type": "string"
+                                },
+                                "vendorInvoiceNumber": {
+                                  "type": "string"
+                                },
+                                "dueDate": {
+                                  "type": "string"
+                                },
+                                "amount": {
+                                  "type": "string"
+                                },
+                                "netAmount": {
+                                  "type": "string"
+                                },
+                                "taxAmount": {
+                                  "type": "string"
+                                },
+                                "taxRate": {
+                                  "type": "number"
+                                },
+                                "currency": {
+                                  "type": "string"
+                                },
+                                "revenueDate": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
                             }
                           },
                           "required": [
-                            "extracted",
+                            "state",
+                            "fields",
                             "confidence",
-                            "rawText"
+                            "stage",
+                            "einvoice",
+                            "review",
+                            "receiptAnalysis",
+                            "extracted"
                           ],
                           "additionalProperties": false
                         },
@@ -51668,6 +52261,60 @@
                   "required": [
                     "success",
                     "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "failed"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "retry"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "retryAfterSeconds": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error",
+                    "retryAfterSeconds"
                   ],
                   "additionalProperties": false
                 }
@@ -53596,6 +54243,149 @@
                       }
                     },
                     "additionalProperties": false
+                  },
+                  "receiptAnalysis": {
+                    "type": "object",
+                    "properties": {
+                      "supplierKeys": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "vatId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "iban": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 34
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "suggested": {
+                        "type": "object",
+                        "properties": {
+                          "supplier": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "date": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "invoiceNumber": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "net": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "tax": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "gross": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "currency": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dueDate": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "supplierKeys",
+                      "suggested"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -54480,6 +55270,149 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "receiptAnalysis": {
+                    "type": "object",
+                    "properties": {
+                      "supplierKeys": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "vatId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "iban": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 34
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "suggested": {
+                        "type": "object",
+                        "properties": {
+                          "supplier": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "date": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "invoiceNumber": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "net": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "tax": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "gross": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "currency": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dueDate": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "supplierKeys",
+                      "suggested"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -55216,8 +56149,8 @@
           "bookkeeping",
           "expenses"
         ],
-        "summary": "Beleg per OCR analysieren",
-        "description": "Sendet ein Belegbild (Foto/Scan) an die OCR-Erkennung und gibt die extrahierten Daten zurück (Betrag, Datum, Lieferant, MwSt.). Nutze die Ergebnisse um eine Ausgabe vorzubefüllen.",
+        "summary": "Beleg erkennen (Ausgabe vorbefüllen)",
+        "description": "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -55254,59 +56187,358 @@
                         {
                           "type": "object",
                           "properties": {
-                            "extracted": {
+                            "state": {
+                              "type": "string",
+                              "const": "analyzed"
+                            },
+                            "fields": {
                               "type": "object",
                               "properties": {
-                                "vendor": {
-                                  "type": "string"
+                                "type": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "vendorInvoiceNumber": {
-                                  "type": "string"
+                                "supplier": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "expenseDate": {
-                                  "type": "string"
+                                "date": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "amount": {
-                                  "type": "string"
+                                "invoiceNumber": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "netAmount": {
-                                  "type": "string"
+                                "net": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "taxAmount": {
-                                  "type": "string"
+                                "tax": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "taxRate": {
-                                  "type": "number"
+                                "gross": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
                                 "currency": {
-                                  "type": "string"
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 },
-                                "category": {
-                                  "type": "string",
-                                  "enum": [
-                                    "infrastructure",
-                                    "office",
-                                    "software",
-                                    "hardware",
-                                    "travel",
-                                    "marketing",
-                                    "legal",
-                                    "accounting",
-                                    "insurance",
-                                    "personnel",
-                                    "depreciation",
-                                    "interest_expense",
-                                    "rent",
-                                    "bank_fees",
-                                    "professional_services",
-                                    "other",
-                                    "ust_payment"
-                                  ]
-                                },
-                                "description": {
-                                  "type": "string"
+                                "dueDate": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "confidence": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "source": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "confidence",
+                                    "source"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
+                              "required": [
+                                "type",
+                                "supplier",
+                                "date",
+                                "invoiceNumber",
+                                "net",
+                                "tax",
+                                "gross",
+                                "currency",
+                                "dueDate"
+                              ],
                               "additionalProperties": false
                             },
                             "confidence": {
@@ -55333,14 +56565,299 @@
                               ],
                               "additionalProperties": false
                             },
-                            "rawText": {
-                              "type": "string"
+                            "stage": {
+                              "type": "string",
+                              "enum": [
+                                "einvoice",
+                                "text",
+                                "ocr"
+                              ]
+                            },
+                            "einvoice": {
+                              "type": "boolean"
+                            },
+                            "review": {
+                              "type": "object",
+                              "properties": {
+                                "decision": {
+                                  "type": "string",
+                                  "enum": [
+                                    "auto",
+                                    "review"
+                                  ]
+                                },
+                                "reason": {
+                                  "type": "string",
+                                  "enum": [
+                                    "trusted_supplier_checks_passed",
+                                    "supplier_unknown",
+                                    "supplier_not_trusted",
+                                    "supplier_mismatch",
+                                    "fields_missing",
+                                    "check_failed"
+                                  ]
+                                },
+                                "detail": {
+                                  "type": "string"
+                                },
+                                "checks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "check": {
+                                        "type": "string",
+                                        "enum": [
+                                          "sum",
+                                          "vat_rate",
+                                          "iban",
+                                          "vat_id",
+                                          "date",
+                                          "supplier_bank"
+                                        ]
+                                      },
+                                      "status": {
+                                        "type": "string",
+                                        "enum": [
+                                          "pass",
+                                          "fail",
+                                          "not_applicable"
+                                        ]
+                                      },
+                                      "detail": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "check",
+                                      "status",
+                                      "detail"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "supplier": {
+                                  "type": "object",
+                                  "properties": {
+                                    "trust": {
+                                      "type": "string",
+                                      "enum": [
+                                        "unknown",
+                                        "known",
+                                        "trusted"
+                                      ]
+                                    },
+                                    "confirmations": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "trust",
+                                    "confirmations"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "decision",
+                                "reason",
+                                "detail",
+                                "checks",
+                                "supplier"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "receiptAnalysis": {
+                              "type": "object",
+                              "properties": {
+                                "supplierKeys": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "vatId": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 30
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "iban": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 34
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                },
+                                "suggested": {
+                                  "type": "object",
+                                  "properties": {
+                                    "supplier": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "date": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "invoiceNumber": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "net": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "tax": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "gross": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "currency": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "dueDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "supplierKeys",
+                                "suggested"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "extracted": {
+                              "type": "object",
+                              "properties": {
+                                "vendor": {
+                                  "type": "string"
+                                },
+                                "vendorInvoiceNumber": {
+                                  "type": "string"
+                                },
+                                "dueDate": {
+                                  "type": "string"
+                                },
+                                "amount": {
+                                  "type": "string"
+                                },
+                                "netAmount": {
+                                  "type": "string"
+                                },
+                                "taxAmount": {
+                                  "type": "string"
+                                },
+                                "taxRate": {
+                                  "type": "number"
+                                },
+                                "currency": {
+                                  "type": "string"
+                                },
+                                "expenseDate": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
                             }
                           },
                           "required": [
-                            "extracted",
+                            "state",
+                            "fields",
                             "confidence",
-                            "rawText"
+                            "stage",
+                            "einvoice",
+                            "review",
+                            "receiptAnalysis",
+                            "extracted"
                           ],
                           "additionalProperties": false
                         },
@@ -55353,6 +56870,60 @@
                   "required": [
                     "success",
                     "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "failed"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "const": "retry"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "retryAfterSeconds": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "error",
+                    "retryAfterSeconds"
                   ],
                   "additionalProperties": false
                 }
@@ -120636,6 +122207,102 @@
                             "dueDate"
                           ],
                           "additionalProperties": false
+                        },
+                        "review": {
+                          "type": "object",
+                          "properties": {
+                            "decision": {
+                              "type": "string",
+                              "enum": [
+                                "auto",
+                                "review"
+                              ]
+                            },
+                            "reason": {
+                              "type": "string",
+                              "enum": [
+                                "trusted_supplier_checks_passed",
+                                "supplier_unknown",
+                                "supplier_not_trusted",
+                                "supplier_mismatch",
+                                "fields_missing",
+                                "check_failed"
+                              ]
+                            },
+                            "detail": {
+                              "type": "string"
+                            },
+                            "checks": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "check": {
+                                    "type": "string",
+                                    "enum": [
+                                      "sum",
+                                      "vat_rate",
+                                      "iban",
+                                      "vat_id",
+                                      "date",
+                                      "supplier_bank"
+                                    ]
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "enum": [
+                                      "pass",
+                                      "fail",
+                                      "not_applicable"
+                                    ]
+                                  },
+                                  "detail": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "check",
+                                  "status",
+                                  "detail"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "supplier": {
+                              "type": "object",
+                              "properties": {
+                                "trust": {
+                                  "type": "string",
+                                  "enum": [
+                                    "unknown",
+                                    "known",
+                                    "trusted"
+                                  ]
+                                },
+                                "confirmations": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "trust",
+                                "confirmations"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "decision",
+                            "reason",
+                            "detail",
+                            "checks",
+                            "supplier"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -120643,7 +122310,8 @@
                         "stage",
                         "einvoice",
                         "supplierKeys",
-                        "fields"
+                        "fields",
+                        "review"
                       ],
                       "additionalProperties": false
                     }
@@ -120838,11 +122506,15 @@
                           "items": {
                             "type": "string"
                           }
+                        },
+                        "reviewRestored": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
                         "learned",
-                        "corrected"
+                        "corrected",
+                        "reviewRestored"
                       ],
                       "additionalProperties": false
                     }
@@ -121046,6 +122718,21 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -121073,6 +122760,21 @@
                               {
                                 "type": "string",
                                 "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
                               },
                               {
                                 "type": "null"
@@ -121110,6 +122812,21 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -121137,6 +122854,21 @@
                               {
                                 "type": "string",
                                 "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
                               },
                               {
                                 "type": "null"
@@ -121174,6 +122906,21 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -121201,6 +122948,21 @@
                               {
                                 "type": "string",
                                 "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
                               },
                               {
                                 "type": "null"
@@ -121238,6 +123000,21 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -121270,6 +123047,21 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -121280,6 +123072,17 @@
                       }
                     },
                     "additionalProperties": false
+                  },
+                  "stage": {
+                    "type": "string",
+                    "enum": [
+                      "einvoice",
+                      "text",
+                      "ocr"
+                    ]
+                  },
+                  "revertedAutomatic": {
+                    "type": "boolean"
                   },
                   "billsTenantId": {
                     "type": "integer",
@@ -125064,6 +126867,26 @@
                                 "providers": {
                                   "type": "object",
                                   "properties": {
+                                    "localModel": {
+                                      "type": "object",
+                                      "properties": {
+                                        "extractions": {
+                                          "type": "number"
+                                        },
+                                        "tokens": {
+                                          "type": "number"
+                                        },
+                                        "costCents": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "extractions",
+                                        "tokens",
+                                        "costCents"
+                                      ],
+                                      "additionalProperties": false
+                                    },
                                     "ollama": {
                                       "type": "object",
                                       "properties": {
@@ -125106,6 +126929,7 @@
                                     }
                                   },
                                   "required": [
+                                    "localModel",
                                     "ollama",
                                     "claude"
                                   ],
@@ -125278,6 +127102,26 @@
                               "providers": {
                                 "type": "object",
                                 "properties": {
+                                  "localModel": {
+                                    "type": "object",
+                                    "properties": {
+                                      "extractions": {
+                                        "type": "number"
+                                      },
+                                      "tokens": {
+                                        "type": "number"
+                                      },
+                                      "costCents": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "extractions",
+                                      "tokens",
+                                      "costCents"
+                                    ],
+                                    "additionalProperties": false
+                                  },
                                   "ollama": {
                                     "type": "object",
                                     "properties": {
@@ -125320,6 +127164,7 @@
                                   }
                                 },
                                 "required": [
+                                  "localModel",
                                   "ollama",
                                   "claude"
                                 ],

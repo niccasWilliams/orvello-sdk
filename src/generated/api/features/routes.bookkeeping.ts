@@ -89,17 +89,53 @@ export type BookkeepingRevenuesAnalyzeReceiptParams = undefined;
 export type BookkeepingRevenuesAnalyzeReceiptQuery = undefined;
 export type BookkeepingRevenuesAnalyzeReceiptBody = undefined;
 export type BookkeepingRevenuesAnalyzeReceiptResponseData = {
-  extracted: {
-  vendor?: string;
-  vendorInvoiceNumber?: string;
-  revenueDate?: string;
-  amount?: string;
-  netAmount?: string;
-  taxAmount?: string;
-  taxRate?: number;
-  currency?: string;
-  category?: "customer_invoice" | "interest" | "refund" | "other" | "asset_disposal" | "pos_sale" | "saas_revenue_apple_iap" | "saas_revenue_google_iap";
-  description?: string;
+  state: "analyzed";
+  fields: {
+  type: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  supplier: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  date: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  invoiceNumber: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  net: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  tax: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  gross: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  currency: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  dueDate: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
 };
   confidence: {
   vendor: number;
@@ -107,7 +143,50 @@ export type BookkeepingRevenuesAnalyzeReceiptResponseData = {
   amount: number;
   overall: number;
 };
-  rawText: string;
+  stage: "einvoice" | "text" | "ocr";
+  einvoice: boolean;
+  review: {
+  decision: "auto" | "review";
+  reason: "trusted_supplier_checks_passed" | "supplier_unknown" | "supplier_not_trusted" | "supplier_mismatch" | "fields_missing" | "check_failed";
+  detail: string;
+  checks: Array<{
+  check: "sum" | "vat_rate" | "iban" | "vat_id" | "date" | "supplier_bank";
+  status: "pass" | "fail" | "not_applicable";
+  detail: string | null;
+}>;
+  supplier: {
+  trust: "unknown" | "known" | "trusted";
+  confirmations: number;
+};
+};
+  receiptAnalysis: {
+  supplierKeys: {
+  name?: string | null;
+  vatId?: string | null;
+  iban?: string | null;
+};
+  suggested: {
+  supplier?: string | null;
+  date?: string | null;
+  invoiceNumber?: string | null;
+  net?: string | null;
+  tax?: string | null;
+  gross?: string | null;
+  currency?: string | null;
+  dueDate?: string | null;
+};
+};
+  extracted: {
+  vendor?: string;
+  vendorInvoiceNumber?: string;
+  dueDate?: string;
+  amount?: string;
+  netAmount?: string;
+  taxAmount?: string;
+  taxRate?: number;
+  currency?: string;
+  revenueDate?: string;
+};
 };
 export type BookkeepingRevenuesAnalyzeReceiptResponse = import("../types").ApiEnvelope<BookkeepingRevenuesAnalyzeReceiptResponseData>;
 
@@ -453,6 +532,23 @@ export type BookkeepingExpensesCommitBody = {
   counterpartyName?: string;
 } | null;
 } | null;
+  receiptAnalysis?: {
+  supplierKeys: {
+  name?: string | null;
+  vatId?: string | null;
+  iban?: string | null;
+};
+  suggested: {
+  supplier?: string | null;
+  date?: string | null;
+  invoiceNumber?: string | null;
+  net?: string | null;
+  tax?: string | null;
+  gross?: string | null;
+  currency?: string | null;
+  dueDate?: string | null;
+};
+};
 };
 export type BookkeepingExpensesCommitResponseData = { replayed: boolean; steps: Array<"create" | "update" | "confirm" | "cashConfirm" | "cashPayment">; cashPaymentId: number | null; booking: BookkeepingExpense & { assetInfo: { hasLinkedAsset: boolean; linkedAssetId: number | null; linkedAssetIsActive: boolean | null; linkedAssetStatus: "none" | "active" | "disposed"; accountingTreatment: "immediate_expense" | "capitalized_asset"; reportingImpact: "expense" | "depreciation" }; paymentAllocations: ResolvedPaymentAllocation[]; allocationSummary?: { allocatedAmount: string; openAmount: string; allocationCount: number }; costCenterName?: string | null; supplierName?: string | null } & { receipt: { documentId: number; fileName: string; mediaType: string; sizeBytes: number } | null } };
 export type BookkeepingExpensesCommitResponse = import("../types").ApiEnvelope<BookkeepingExpensesCommitResponseData>;
@@ -501,17 +597,53 @@ export type BookkeepingExpensesAnalyzeReceiptParams = undefined;
 export type BookkeepingExpensesAnalyzeReceiptQuery = undefined;
 export type BookkeepingExpensesAnalyzeReceiptBody = undefined;
 export type BookkeepingExpensesAnalyzeReceiptResponseData = {
-  extracted: {
-  vendor?: string;
-  vendorInvoiceNumber?: string;
-  expenseDate?: string;
-  amount?: string;
-  netAmount?: string;
-  taxAmount?: string;
-  taxRate?: number;
-  currency?: string;
-  category?: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment";
-  description?: string;
+  state: "analyzed";
+  fields: {
+  type: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  supplier: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  date: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  invoiceNumber: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  net: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  tax: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  gross: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  currency: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
+  dueDate: {
+  value: string | null;
+  confidence: number;
+  source: "xml" | "template" | "rule" | null;
+};
 };
   confidence: {
   vendor: number;
@@ -519,7 +651,50 @@ export type BookkeepingExpensesAnalyzeReceiptResponseData = {
   amount: number;
   overall: number;
 };
-  rawText: string;
+  stage: "einvoice" | "text" | "ocr";
+  einvoice: boolean;
+  review: {
+  decision: "auto" | "review";
+  reason: "trusted_supplier_checks_passed" | "supplier_unknown" | "supplier_not_trusted" | "supplier_mismatch" | "fields_missing" | "check_failed";
+  detail: string;
+  checks: Array<{
+  check: "sum" | "vat_rate" | "iban" | "vat_id" | "date" | "supplier_bank";
+  status: "pass" | "fail" | "not_applicable";
+  detail: string | null;
+}>;
+  supplier: {
+  trust: "unknown" | "known" | "trusted";
+  confirmations: number;
+};
+};
+  receiptAnalysis: {
+  supplierKeys: {
+  name?: string | null;
+  vatId?: string | null;
+  iban?: string | null;
+};
+  suggested: {
+  supplier?: string | null;
+  date?: string | null;
+  invoiceNumber?: string | null;
+  net?: string | null;
+  tax?: string | null;
+  gross?: string | null;
+  currency?: string | null;
+  dueDate?: string | null;
+};
+};
+  extracted: {
+  vendor?: string;
+  vendorInvoiceNumber?: string;
+  dueDate?: string;
+  amount?: string;
+  netAmount?: string;
+  taxAmount?: string;
+  taxRate?: number;
+  currency?: string;
+  expenseDate?: string;
+};
 };
 export type BookkeepingExpensesAnalyzeReceiptResponse = import("../types").ApiEnvelope<BookkeepingExpensesAnalyzeReceiptResponseData>;
 
@@ -570,6 +745,23 @@ export type BookkeepingExpensesCreateBody = {
   costCenterId?: number | null;
   documentId?: number | null;
   inheritExpenseDocument?: boolean;
+};
+  receiptAnalysis?: {
+  supplierKeys: {
+  name?: string | null;
+  vatId?: string | null;
+  iban?: string | null;
+};
+  suggested: {
+  supplier?: string | null;
+  date?: string | null;
+  invoiceNumber?: string | null;
+  net?: string | null;
+  tax?: string | null;
+  gross?: string | null;
+  currency?: string | null;
+  dueDate?: string | null;
+};
 };
 };
 export type BookkeepingExpensesCreateResponseData = BookkeepingExpense & { assetInfo: { hasLinkedAsset: boolean; linkedAssetId: number | null; linkedAssetIsActive: boolean | null; linkedAssetStatus: "none" | "active" | "disposed"; accountingTreatment: "immediate_expense" | "capitalized_asset"; reportingImpact: "expense" | "depreciation" }; paymentAllocations: ResolvedPaymentAllocation[]; allocationSummary?: { allocatedAmount: string; openAmount: string; allocationCount: number }; costCenterName?: string | null; supplierName?: string | null };
@@ -3976,8 +4168,8 @@ export const apiRoutes_bookkeeping = {
     auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["bookkeeping","revenues"],
-      summary: "Beleg per OCR analysieren (Einnahme)",
-      description: "Sendet ein Belegbild (Foto/Scan) an die OCR-Erkennung und gibt die extrahierten Daten zurück (Betrag, Datum, MwSt.). Nutze die Ergebnisse um eine Einnahme vorzubefüllen.",
+      summary: "Beleg erkennen (Einnahme vorbefüllen)",
+      description: "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
       bodyContentType: "multipart/form-data",
     },
     types: null as unknown as {
@@ -4322,8 +4514,8 @@ export const apiRoutes_bookkeeping = {
     auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["bookkeeping","expenses"],
-      summary: "Beleg per OCR analysieren",
-      description: "Sendet ein Belegbild (Foto/Scan) an die OCR-Erkennung und gibt die extrahierten Daten zurück (Betrag, Datum, Lieferant, MwSt.). Nutze die Ergebnisse um eine Ausgabe vorzubefüllen.",
+      summary: "Beleg erkennen (Ausgabe vorbefüllen)",
+      description: "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
       bodyContentType: "multipart/form-data",
     },
     types: null as unknown as {

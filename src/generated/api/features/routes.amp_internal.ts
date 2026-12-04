@@ -66,6 +66,20 @@ export type InternalAmpReceiptAnalysisAnalyzeResponseData = {
   source: "xml" | "template" | "rule" | null;
 };
 };
+  review: {
+  decision: "auto" | "review";
+  reason: "trusted_supplier_checks_passed" | "supplier_unknown" | "supplier_not_trusted" | "supplier_mismatch" | "fields_missing" | "check_failed";
+  detail: string;
+  checks: Array<{
+  check: "sum" | "vat_rate" | "iban" | "vat_id" | "date" | "supplier_bank";
+  status: "pass" | "fail" | "not_applicable";
+  detail: string | null;
+}>;
+  supplier: {
+  trust: "unknown" | "known" | "trusted";
+  confirmations: number;
+};
+};
 };
 };
 export type InternalAmpReceiptAnalysisAnalyzeResponse = InternalAmpReceiptAnalysisAnalyzeResponseData;
@@ -82,36 +96,46 @@ export type InternalAmpReceiptAnalysisFeedbackBody = {
   supplier?: {
   suggested: string | null;
   final: string | null;
+  source?: "xml" | "template" | "rule" | null;
 };
   date?: {
   suggested: string | null;
   final: string | null;
+  source?: "xml" | "template" | "rule" | null;
 };
   invoiceNumber?: {
   suggested: string | null;
   final: string | null;
+  source?: "xml" | "template" | "rule" | null;
 };
   net?: {
   suggested: string | null;
   final: string | null;
+  source?: "xml" | "template" | "rule" | null;
 };
   tax?: {
   suggested: string | null;
   final: string | null;
+  source?: "xml" | "template" | "rule" | null;
 };
   gross?: {
   suggested: string | null;
   final: string | null;
+  source?: "xml" | "template" | "rule" | null;
 };
   currency?: {
   suggested: string | null;
   final: string | null;
+  source?: "xml" | "template" | "rule" | null;
 };
   dueDate?: {
   suggested: string | null;
   final: string | null;
+  source?: "xml" | "template" | "rule" | null;
 };
 };
+  stage?: "einvoice" | "text" | "ocr";
+  revertedAutomatic?: boolean;
   billsTenantId: number;
   sandbox?: boolean;
 };
@@ -120,6 +144,7 @@ export type InternalAmpReceiptAnalysisFeedbackResponseData = {
   result: {
   learned: boolean;
   corrected: Array<string>;
+  reviewRestored: boolean;
 };
 };
 export type InternalAmpReceiptAnalysisFeedbackResponse = InternalAmpReceiptAnalysisFeedbackResponseData;

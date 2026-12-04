@@ -500,6 +500,11 @@ export type EInvoicingExtractionUsageCurrentResponseData = {
   totalTokensUsed: number;
   totalCostCents: number;
   providers: {
+  localModel: {
+  extractions: number;
+  tokens: number;
+  costCents: number;
+};
   ollama: {
   extractions: number;
   tokens: number;
@@ -534,6 +539,11 @@ export type EInvoicingExtractionUsageHistoryResponseData = Array<{
   totalTokensUsed: number;
   totalCostCents: number;
   providers: {
+  localModel: {
+  extractions: number;
+  tokens: number;
+  costCents: number;
+};
   ollama: {
   extractions: number;
   tokens: number;
