@@ -40,6 +40,7 @@ export const apiMountPrefixes = {
   "/e-invoicing",
   "/exports",
   "/internal/amp/v1",
+  "/internal/boss/v1",
   "/internal/fakturion/v1",
   "/invoices",
   "/managing-companies",
@@ -137,6 +138,10 @@ export const apiGroups = {
   {
     "key": "bookkeeping",
     "module": "./features/routes.bookkeeping"
+  },
+  {
+    "key": "boss_internal",
+    "module": "./features/routes.boss_internal"
   },
   {
     "key": "currency_rates",
@@ -255,6 +260,10 @@ export const apiGroups = {
   {
     "key": "bookkeeping",
     "module": "./features/routes.bookkeeping"
+  },
+  {
+    "key": "boss_internal",
+    "module": "./features/routes.boss_internal"
   },
   {
     "key": "currency_rates",

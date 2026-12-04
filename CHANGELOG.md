@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.60 - 2026-12-04
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: InternalBossReceiptCorpusListParams, InternalBossReceiptCorpusListQuery, InternalBossReceiptCorpusListBody, InternalBossReceiptCorpusListResponseData, InternalBossReceiptCorpusListResponse, InternalBossReceiptCorpusFileParams, InternalBossReceiptCorpusFileQuery, InternalBossReceiptCorpusFileBody (+3)
+
 ## 0.7.59 - 2026-12-04
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).

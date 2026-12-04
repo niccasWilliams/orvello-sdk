@@ -2664,12 +2664,13 @@ export type PaymentAccount = {
   /** ISO-date for incremental sync start */
   paypalSyncCursor: string | null;
   /**
-   * PayPal hat den Zugang abgelehnt (401 invalid_client oder fehlende Berechtigung).
-   * Der Stundenjob laesst das Konto dann aus, bis neue Zugangsdaten gespeichert sind
-   * oder ein manueller Abruf wieder klappt. Sonst meldet er denselben Zustand stuendlich.
+   * PayPal lehnt den Zugang ab: der Stundenjob laesst das Konto aus. Seit wann ohne erfolgreichen Abgleich
+   * gesperrt (reauth_since) und ob nach 24 h gemeldet (reported_at), haelt #6476 fest; Ende nur durch Abgleich.
    */
   paypalReauthRequired: boolean;
   paypalLastError: string | null;
+  paypalReauthSince: Date | null;
+  paypalReauthReportedAt: Date | null;
   /**
    * opening balance — Anfangssaldo ab Tracking-Start (Enterprise-Buchhaltung)
    * numeric string, e.g. "12345.67"
@@ -2723,12 +2724,13 @@ export type PaymentAccountInsert = {
   /** ISO-date for incremental sync start */
   paypalSyncCursor?: string | null;
   /**
-   * PayPal hat den Zugang abgelehnt (401 invalid_client oder fehlende Berechtigung).
-   * Der Stundenjob laesst das Konto dann aus, bis neue Zugangsdaten gespeichert sind
-   * oder ein manueller Abruf wieder klappt. Sonst meldet er denselben Zustand stuendlich.
+   * PayPal lehnt den Zugang ab: der Stundenjob laesst das Konto aus. Seit wann ohne erfolgreichen Abgleich
+   * gesperrt (reauth_since) und ob nach 24 h gemeldet (reported_at), haelt #6476 fest; Ende nur durch Abgleich.
    */
   paypalReauthRequired?: boolean;
   paypalLastError?: string | null;
+  paypalReauthSince?: Date | null;
+  paypalReauthReportedAt?: Date | null;
   /**
    * opening balance — Anfangssaldo ab Tracking-Start (Enterprise-Buchhaltung)
    * numeric string, e.g. "12345.67"
@@ -2769,6 +2771,10 @@ export type PaymentProviderConnection = {
   lastSyncAt: Date | null;
   reauthRequired: boolean;
   lastError: string | null;
+  /** wie payment_accounts.paypal_reauth_since (#6476) */
+  reauthSince: Date | null;
+  /** wie payment_accounts.paypal_reauth_reported_at (#6476) */
+  reauthReportedAt: Date | null;
   connectedAt: Date | null;
   disconnectedAt: Date | null;
   /**
@@ -2847,6 +2853,10 @@ export type PaymentProviderConnectionInsert = {
   lastSyncAt?: Date | null;
   reauthRequired?: boolean;
   lastError?: string | null;
+  /** wie payment_accounts.paypal_reauth_since (#6476) */
+  reauthSince?: Date | null;
+  /** wie payment_accounts.paypal_reauth_reported_at (#6476) */
+  reauthReportedAt?: Date | null;
   connectedAt?: Date | null;
   disconnectedAt?: Date | null;
   /**

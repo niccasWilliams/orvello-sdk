@@ -348,6 +348,8 @@ export const ROUTE_INDEX: Readonly<Record<string, RouteIndexEntry>> = {
   "exports_datev_preview": ["GET", "/exports/bookkeeping/datev/preview", "b", "frontend_permission_http", 2],
   "internal_amp_receipt_analysis_analyze": ["POST", "/internal/amp/v1/receipt-analysis", "b", "amp_service_identity", 4],
   "internal_amp_receipt_analysis_feedback": ["POST", "/internal/amp/v1/receipt-analysis/feedback", "b", "amp_service_identity", 4],
+  "internal_boss_receipt_corpus_file": ["GET", "/internal/boss/v1/receipt-corpus/companies/:companyId/receipts/:expenseId/file", "b", "amp_service_identity", 1],
+  "internal_boss_receipt_corpus_list": ["GET", "/internal/boss/v1/receipt-corpus/companies/:companyId/receipts", "b", "amp_service_identity", 3],
   "internal_fakturion_documents_source_pdf": ["GET", "/internal/fakturion/v1/documents/:billsDocumentId", "b", "amp_service_identity", 3],
   "internal_fakturion_results_record": ["POST", "/internal/fakturion/v1/results", "b", "amp_service_identity", 4],
   "internal_users_delete": ["DELETE", "/internal/users/:externalUserId", "k", "x_api_key_https", 1],
