@@ -51985,7 +51985,9 @@
                                     "supplier_not_trusted",
                                     "supplier_mismatch",
                                     "fields_missing",
-                                    "check_failed"
+                                    "check_failed",
+                                    "duplicate_receipt",
+                                    "duplicate_check_unavailable"
                                   ]
                                 },
                                 "detail": {
@@ -52190,6 +52192,140 @@
                                         {
                                           "type": "string",
                                           "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                },
+                                "stage": {
+                                  "type": "string",
+                                  "enum": [
+                                    "einvoice",
+                                    "text",
+                                    "ocr"
+                                  ]
+                                },
+                                "sources": {
+                                  "type": "object",
+                                  "properties": {
+                                    "supplier": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "date": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "invoiceNumber": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "net": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "tax": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "gross": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "currency": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "dueDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
                                         },
                                         {
                                           "type": "null"
@@ -54379,6 +54515,140 @@
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "stage": {
+                        "type": "string",
+                        "enum": [
+                          "einvoice",
+                          "text",
+                          "ocr"
+                        ]
+                      },
+                      "sources": {
+                        "type": "object",
+                        "properties": {
+                          "supplier": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "date": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "invoiceNumber": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "net": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "tax": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "gross": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "currency": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dueDate": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -55406,6 +55676,140 @@
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "stage": {
+                        "type": "string",
+                        "enum": [
+                          "einvoice",
+                          "text",
+                          "ocr"
+                        ]
+                      },
+                      "sources": {
+                        "type": "object",
+                        "properties": {
+                          "supplier": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "date": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "invoiceNumber": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "net": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "tax": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "gross": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "currency": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dueDate": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "xml",
+                                  "template",
+                                  "rule"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -56150,7 +56554,7 @@
           "expenses"
         ],
         "summary": "Beleg erkennen (Ausgabe vorbefüllen)",
-        "description": "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
+        "description": "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert samt Stufe (stage) und je Feld Quelle (sources) als Lernpaar an Fakturion. review.decision auto gilt nur, wenn die Firma keine aktive Ausgabe mit gleichem Lieferanten und gleicher Rechnungsnummer hat; sonst review mit reason duplicate_receipt (nicht pruefbar: duplicate_check_unavailable). Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -56594,7 +56998,9 @@
                                     "supplier_not_trusted",
                                     "supplier_mismatch",
                                     "fields_missing",
-                                    "check_failed"
+                                    "check_failed",
+                                    "duplicate_receipt",
+                                    "duplicate_check_unavailable"
                                   ]
                                 },
                                 "detail": {
@@ -56799,6 +57205,140 @@
                                         {
                                           "type": "string",
                                           "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                },
+                                "stage": {
+                                  "type": "string",
+                                  "enum": [
+                                    "einvoice",
+                                    "text",
+                                    "ocr"
+                                  ]
+                                },
+                                "sources": {
+                                  "type": "object",
+                                  "properties": {
+                                    "supplier": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "date": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "invoiceNumber": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "net": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "tax": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "gross": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "currency": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "dueDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "xml",
+                                            "template",
+                                            "rule"
+                                          ]
                                         },
                                         {
                                           "type": "null"

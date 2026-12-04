@@ -147,7 +147,7 @@ export type BookkeepingRevenuesAnalyzeReceiptResponseData = {
   einvoice: boolean;
   review: {
   decision: "auto" | "review";
-  reason: "trusted_supplier_checks_passed" | "supplier_unknown" | "supplier_not_trusted" | "supplier_mismatch" | "fields_missing" | "check_failed";
+  reason: "trusted_supplier_checks_passed" | "supplier_unknown" | "supplier_not_trusted" | "supplier_mismatch" | "fields_missing" | "check_failed" | "duplicate_receipt" | "duplicate_check_unavailable";
   detail: string;
   checks: Array<{
   check: "sum" | "vat_rate" | "iban" | "vat_id" | "date" | "supplier_bank";
@@ -174,6 +174,17 @@ export type BookkeepingRevenuesAnalyzeReceiptResponseData = {
   gross?: string | null;
   currency?: string | null;
   dueDate?: string | null;
+};
+  stage?: "einvoice" | "text" | "ocr";
+  sources?: {
+  supplier?: "xml" | "template" | "rule" | null;
+  date?: "xml" | "template" | "rule" | null;
+  invoiceNumber?: "xml" | "template" | "rule" | null;
+  net?: "xml" | "template" | "rule" | null;
+  tax?: "xml" | "template" | "rule" | null;
+  gross?: "xml" | "template" | "rule" | null;
+  currency?: "xml" | "template" | "rule" | null;
+  dueDate?: "xml" | "template" | "rule" | null;
 };
 };
   extracted: {
@@ -548,6 +559,17 @@ export type BookkeepingExpensesCommitBody = {
   currency?: string | null;
   dueDate?: string | null;
 };
+  stage?: "einvoice" | "text" | "ocr";
+  sources?: {
+  supplier?: "xml" | "template" | "rule" | null;
+  date?: "xml" | "template" | "rule" | null;
+  invoiceNumber?: "xml" | "template" | "rule" | null;
+  net?: "xml" | "template" | "rule" | null;
+  tax?: "xml" | "template" | "rule" | null;
+  gross?: "xml" | "template" | "rule" | null;
+  currency?: "xml" | "template" | "rule" | null;
+  dueDate?: "xml" | "template" | "rule" | null;
+};
 };
 };
 export type BookkeepingExpensesCommitResponseData = { replayed: boolean; steps: Array<"create" | "update" | "confirm" | "cashConfirm" | "cashPayment">; cashPaymentId: number | null; booking: BookkeepingExpense & { assetInfo: { hasLinkedAsset: boolean; linkedAssetId: number | null; linkedAssetIsActive: boolean | null; linkedAssetStatus: "none" | "active" | "disposed"; accountingTreatment: "immediate_expense" | "capitalized_asset"; reportingImpact: "expense" | "depreciation" }; paymentAllocations: ResolvedPaymentAllocation[]; allocationSummary?: { allocatedAmount: string; openAmount: string; allocationCount: number }; costCenterName?: string | null; supplierName?: string | null } & { receipt: { documentId: number; fileName: string; mediaType: string; sizeBytes: number } | null } };
@@ -655,7 +677,7 @@ export type BookkeepingExpensesAnalyzeReceiptResponseData = {
   einvoice: boolean;
   review: {
   decision: "auto" | "review";
-  reason: "trusted_supplier_checks_passed" | "supplier_unknown" | "supplier_not_trusted" | "supplier_mismatch" | "fields_missing" | "check_failed";
+  reason: "trusted_supplier_checks_passed" | "supplier_unknown" | "supplier_not_trusted" | "supplier_mismatch" | "fields_missing" | "check_failed" | "duplicate_receipt" | "duplicate_check_unavailable";
   detail: string;
   checks: Array<{
   check: "sum" | "vat_rate" | "iban" | "vat_id" | "date" | "supplier_bank";
@@ -682,6 +704,17 @@ export type BookkeepingExpensesAnalyzeReceiptResponseData = {
   gross?: string | null;
   currency?: string | null;
   dueDate?: string | null;
+};
+  stage?: "einvoice" | "text" | "ocr";
+  sources?: {
+  supplier?: "xml" | "template" | "rule" | null;
+  date?: "xml" | "template" | "rule" | null;
+  invoiceNumber?: "xml" | "template" | "rule" | null;
+  net?: "xml" | "template" | "rule" | null;
+  tax?: "xml" | "template" | "rule" | null;
+  gross?: "xml" | "template" | "rule" | null;
+  currency?: "xml" | "template" | "rule" | null;
+  dueDate?: "xml" | "template" | "rule" | null;
 };
 };
   extracted: {
@@ -761,6 +794,17 @@ export type BookkeepingExpensesCreateBody = {
   gross?: string | null;
   currency?: string | null;
   dueDate?: string | null;
+};
+  stage?: "einvoice" | "text" | "ocr";
+  sources?: {
+  supplier?: "xml" | "template" | "rule" | null;
+  date?: "xml" | "template" | "rule" | null;
+  invoiceNumber?: "xml" | "template" | "rule" | null;
+  net?: "xml" | "template" | "rule" | null;
+  tax?: "xml" | "template" | "rule" | null;
+  gross?: "xml" | "template" | "rule" | null;
+  currency?: "xml" | "template" | "rule" | null;
+  dueDate?: "xml" | "template" | "rule" | null;
 };
 };
 };
@@ -4515,7 +4559,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","expenses"],
       summary: "Beleg erkennen (Ausgabe vorbefüllen)",
-      description: "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
+      description: "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert samt Stufe (stage) und je Feld Quelle (sources) als Lernpaar an Fakturion. review.decision auto gilt nur, wenn die Firma keine aktive Ausgabe mit gleichem Lieferanten und gleicher Rechnungsnummer hat; sonst review mit reason duplicate_receipt (nicht pruefbar: duplicate_check_unavailable). Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
       bodyContentType: "multipart/form-data",
     },
     types: null as unknown as {
