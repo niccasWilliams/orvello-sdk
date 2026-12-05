@@ -127757,26 +127757,6 @@
                                       ],
                                       "additionalProperties": false
                                     },
-                                    "ollama": {
-                                      "type": "object",
-                                      "properties": {
-                                        "extractions": {
-                                          "type": "number"
-                                        },
-                                        "tokens": {
-                                          "type": "number"
-                                        },
-                                        "costCents": {
-                                          "type": "number"
-                                        }
-                                      },
-                                      "required": [
-                                        "extractions",
-                                        "tokens",
-                                        "costCents"
-                                      ],
-                                      "additionalProperties": false
-                                    },
                                     "claude": {
                                       "type": "object",
                                       "properties": {
@@ -127800,7 +127780,6 @@
                                   },
                                   "required": [
                                     "localModel",
-                                    "ollama",
                                     "claude"
                                   ],
                                   "additionalProperties": false
@@ -127992,26 +127971,6 @@
                                     ],
                                     "additionalProperties": false
                                   },
-                                  "ollama": {
-                                    "type": "object",
-                                    "properties": {
-                                      "extractions": {
-                                        "type": "number"
-                                      },
-                                      "tokens": {
-                                        "type": "number"
-                                      },
-                                      "costCents": {
-                                        "type": "number"
-                                      }
-                                    },
-                                    "required": [
-                                      "extractions",
-                                      "tokens",
-                                      "costCents"
-                                    ],
-                                    "additionalProperties": false
-                                  },
                                   "claude": {
                                     "type": "object",
                                     "properties": {
@@ -128035,7 +127994,6 @@
                                 },
                                 "required": [
                                   "localModel",
-                                  "ollama",
                                   "claude"
                                 ],
                                 "additionalProperties": false
