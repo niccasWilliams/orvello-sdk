@@ -1117,6 +1117,8 @@ export type BookkeepingExpensesCreateExternalBody = {
   costCenterId?: number | null;
   vatTreatment?: "REVERSE_CHARGE_13B" | "DE_STANDARD_19" | "DE_REDUCED_7" | "EXEMPT_4" | "KLEINUNTERNEHMER_0";
   supplierId?: number;
+  paidAt?: string;
+  paymentMethod?: "card" | "paypal" | "sepa_debit" | "bank_transfer" | "cash" | "other";
 };
 export type BookkeepingExpensesCreateExternalResponseData = BookkeepingExpense & { assetInfo: { hasLinkedAsset: boolean; linkedAssetId: number | null; linkedAssetIsActive: boolean | null; linkedAssetStatus: "none" | "active" | "disposed"; accountingTreatment: "immediate_expense" | "capitalized_asset"; reportingImpact: "expense" | "depreciation" }; paymentAllocations: ResolvedPaymentAllocation[] };
 export type BookkeepingExpensesCreateExternalResponse = import("../types").ApiEnvelope<BookkeepingExpensesCreateExternalResponseData>;
@@ -4940,7 +4942,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","expenses-external"],
       summary: "Ausgabe von externer App anlegen",
-      description: "Erstellt eine Ausgabe über eine externe Anwendung mittels OAuth2 oder API-Key (kein User-Session). Gedacht für automatisierte Integrationen (z.B. Rechnungseingänge aus drittseitiger Software). Scope: expenses:write. Ein Beleg kann als multipart-Datei oder als base64 im JSON-Body mitgeschickt werden. Der `Idempotency-Key`-Header ist Pflicht und verhindert Doppelbuchungen bei Wiederholungen.",
+      description: "Erstellt eine Ausgabe über eine externe Anwendung mittels OAuth2 oder API-Key (kein User-Session). Gedacht für automatisierte Integrationen (z.B. Rechnungseingänge aus drittseitiger Software). Scope: expenses:write. Ein Beleg kann als multipart-Datei oder als base64 im JSON-Body mitgeschickt werden. Der `Idempotency-Key`-Header ist Pflicht und verhindert Doppelbuchungen bei Wiederholungen. Belegt der mitgeschickte Beleg die Zahlung (Quittung), setzt `paidAt` (und optional `paymentMethod`) den Zahlungsstand gleich auf bezahlt mit diesem Abflussdatum; die Ausgabe bleibt unbestätigt. Ohne `paidAt` ist sie offen und wird über den Bankabgleich bezahlt.",
       bodyContentType: "application/json",
       validated: {"params":false,"query":false,"body":true},
     },
