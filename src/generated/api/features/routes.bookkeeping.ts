@@ -1119,6 +1119,8 @@ export type BookkeepingExpensesCreateExternalBody = {
   supplierId?: number;
   paidAt?: string;
   paymentMethod?: "card" | "paypal" | "sepa_debit" | "bank_transfer" | "cash" | "other";
+  skipIfDuplicate?: boolean;
+  duplicateReferences?: Array<string> | string;
 };
 export type BookkeepingExpensesCreateExternalResponseData = BookkeepingExpense & { assetInfo: { hasLinkedAsset: boolean; linkedAssetId: number | null; linkedAssetIsActive: boolean | null; linkedAssetStatus: "none" | "active" | "disposed"; accountingTreatment: "immediate_expense" | "capitalized_asset"; reportingImpact: "expense" | "depreciation" }; paymentAllocations: ResolvedPaymentAllocation[] };
 export type BookkeepingExpensesCreateExternalResponse = import("../types").ApiEnvelope<BookkeepingExpensesCreateExternalResponseData>;

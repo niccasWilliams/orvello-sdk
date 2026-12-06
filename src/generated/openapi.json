@@ -59826,6 +59826,26 @@
                       "cash",
                       "other"
                     ]
+                  },
+                  "skipIfDuplicate": {
+                    "type": "boolean"
+                  },
+                  "duplicateReferences": {
+                    "anyOf": [
+                      {
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 500
+                      }
+                    ]
                   }
                 },
                 "required": [
