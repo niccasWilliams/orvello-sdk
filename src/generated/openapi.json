@@ -69783,7 +69783,7 @@
           "payments"
         ],
         "summary": "Neues Zahlungskonto anlegen",
-        "description": "Erstellt ein neues Zahlungskonto (Bankkonto oder Kasse) mit Name, IBAN und optionalem Eröffnungsbetrag.",
+        "description": "Erstellt ein neues Zahlungskonto (Bankkonto oder Kasse) mit Name, IBAN und optionalem Eröffnungsbetrag. PayPal-Zugangsdaten werden vor dem Speichern live bei PayPal geprüft (422 PROVIDER_CREDENTIALS_REJECTED, nichts gespeichert).",
         "responses": {
           "201": {
             "description": "JSON response",
@@ -70071,7 +70071,7 @@
           "payments"
         ],
         "summary": "Zahlungskonto aktualisieren",
-        "description": "Aktualisiert ein bestehendes Zahlungskonto (Name, IBAN, Typ, PayPal-Credentials).",
+        "description": "Aktualisiert ein bestehendes Zahlungskonto (Name, IBAN, Typ, PayPal-Credentials). Neue PayPal-Zugangsdaten (paypalClientId, paypalClientSecret, paypalEnvironment) werden vor dem Speichern live bei PayPal geprüft: abgelehnt gibt 422 PROVIDER_CREDENTIALS_REJECTED und speichert nichts; angenommen setzt paypalReauthRequired=false, leert paypalLastError und stößt den Abgleich ab dem Cursor sofort an (paypalConnection.sync='started').",
         "responses": {
           "200": {
             "description": "JSON response",

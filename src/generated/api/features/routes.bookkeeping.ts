@@ -2392,7 +2392,7 @@ export type PaymentsCreateAccountBody = {
   day: number;
 } | null;
 };
-export type PaymentsCreateAccountResponseData = PaymentAccount & { paypalApiConfigured: boolean; sumupConnected: boolean; sumupMerchantCode: string | null; sumupMerchantLabel: string | null; sumupLastSyncAt: Date | null; sumupSyncEnabled: boolean; sumupReauthRequired: boolean; feeVatTreatment: string | null; feeVatRate: string | null; allowCsvImport: boolean; openingBalanceLocked: boolean; canEditOpeningBalance: boolean; openingBalanceLockReason: string | null; canCreateBalanceSnapshot: boolean; balanceCorrectionMode: 'opening_balance' | 'snapshot_only' };
+export type PaymentsCreateAccountResponseData = PaymentAccount & { paypalApiConfigured: boolean; sumupConnected: boolean; sumupMerchantCode: string | null; sumupMerchantLabel: string | null; sumupLastSyncAt: Date | null; sumupSyncEnabled: boolean; sumupReauthRequired: boolean; feeVatTreatment: string | null; feeVatRate: string | null; allowCsvImport: boolean; openingBalanceLocked: boolean; canEditOpeningBalance: boolean; openingBalanceLockReason: string | null; canCreateBalanceSnapshot: boolean; balanceCorrectionMode: 'opening_balance' | 'snapshot_only' } & { paypalConnection: { status: 'connected'; sync: 'started' | 'disabled' } | null };
 export type PaymentsCreateAccountResponse = import("../types").ApiEnvelope<PaymentsCreateAccountResponseData>;
 
 export type PaymentsUpdateAccountParams = {
@@ -2425,7 +2425,7 @@ export type PaymentsUpdateAccountBody = {
   isArchived?: boolean;
   allowCsvImport?: boolean;
 };
-export type PaymentsUpdateAccountResponseData = PaymentAccount & { paypalApiConfigured: boolean; sumupConnected: boolean; sumupMerchantCode: string | null; sumupMerchantLabel: string | null; sumupLastSyncAt: Date | null; sumupSyncEnabled: boolean; sumupReauthRequired: boolean; feeVatTreatment: string | null; feeVatRate: string | null; allowCsvImport: boolean; openingBalanceLocked: boolean; canEditOpeningBalance: boolean; openingBalanceLockReason: string | null; canCreateBalanceSnapshot: boolean; balanceCorrectionMode: 'opening_balance' | 'snapshot_only' };
+export type PaymentsUpdateAccountResponseData = PaymentAccount & { paypalApiConfigured: boolean; sumupConnected: boolean; sumupMerchantCode: string | null; sumupMerchantLabel: string | null; sumupLastSyncAt: Date | null; sumupSyncEnabled: boolean; sumupReauthRequired: boolean; feeVatTreatment: string | null; feeVatRate: string | null; allowCsvImport: boolean; openingBalanceLocked: boolean; canEditOpeningBalance: boolean; openingBalanceLockReason: string | null; canCreateBalanceSnapshot: boolean; balanceCorrectionMode: 'opening_balance' | 'snapshot_only' } & { paypalConnection: { status: 'connected'; sync: 'started' | 'disabled' } | null };
 export type PaymentsUpdateAccountResponse = import("../types").ApiEnvelope<PaymentsUpdateAccountResponseData>;
 
 export type PaymentsArchiveAccountParams = {
@@ -6176,7 +6176,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","payments"],
       summary: "Neues Zahlungskonto anlegen",
-      description: "Erstellt ein neues Zahlungskonto (Bankkonto oder Kasse) mit Name, IBAN und optionalem Eröffnungsbetrag.",
+      description: "Erstellt ein neues Zahlungskonto (Bankkonto oder Kasse) mit Name, IBAN und optionalem Eröffnungsbetrag. PayPal-Zugangsdaten werden vor dem Speichern live bei PayPal geprüft (422 PROVIDER_CREDENTIALS_REJECTED, nichts gespeichert).",
       validated: {"params":false,"query":false,"body":true},
     },
     types: null as unknown as {
@@ -6195,7 +6195,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","payments"],
       summary: "Zahlungskonto aktualisieren",
-      description: "Aktualisiert ein bestehendes Zahlungskonto (Name, IBAN, Typ, PayPal-Credentials).",
+      description: "Aktualisiert ein bestehendes Zahlungskonto (Name, IBAN, Typ, PayPal-Credentials). Neue PayPal-Zugangsdaten (paypalClientId, paypalClientSecret, paypalEnvironment) werden vor dem Speichern live bei PayPal geprüft: abgelehnt gibt 422 PROVIDER_CREDENTIALS_REJECTED und speichert nichts; angenommen setzt paypalReauthRequired=false, leert paypalLastError und stößt den Abgleich ab dem Cursor sofort an (paypalConnection.sync='started').",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
