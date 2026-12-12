@@ -166,6 +166,7 @@ export const ROUTE_INDEX: Readonly<Record<string, RouteIndexEntry>> = {
   "bookkeeping_expenses_history": ["GET", "/bookkeeping/expenses/:id/history", "b", "frontend_permission_http", 3],
   "bookkeeping_expenses_mark_as_asset": ["POST", "/bookkeeping/expenses/:id/mark-as-asset", "b", "frontend_permission_http", 5],
   "bookkeeping_expenses_restore": ["POST", "/bookkeeping/expenses/:id/restore", "b", "frontend_permission_http", 1],
+  "bookkeeping_expenses_reverse_external": ["POST", "/bookkeeping/expenses/external/:id/reverse", "b", "unified_bearer", 5, ["expenses:write"]],
   "bookkeeping_expenses_revoke_cash_confirm": ["POST", "/bookkeeping/expenses/:id/revoke-cash-confirm", "b", "frontend_permission_http", 5],
   "bookkeeping_expenses_search": ["GET", "/bookkeeping/expenses", "b", "frontend_permission_http", 2],
   "bookkeeping_expenses_update": ["PUT", "/bookkeeping/expenses/:id", "b", "frontend_permission_http", 5],

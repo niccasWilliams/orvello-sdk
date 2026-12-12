@@ -1125,6 +1125,16 @@ export type BookkeepingExpensesCreateExternalBody = {
 export type BookkeepingExpensesCreateExternalResponseData = BookkeepingExpense & { assetInfo: { hasLinkedAsset: boolean; linkedAssetId: number | null; linkedAssetIsActive: boolean | null; linkedAssetStatus: "none" | "active" | "disposed"; accountingTreatment: "immediate_expense" | "capitalized_asset"; reportingImpact: "expense" | "depreciation" }; paymentAllocations: ResolvedPaymentAllocation[] };
 export type BookkeepingExpensesCreateExternalResponse = import("../types").ApiEnvelope<BookkeepingExpensesCreateExternalResponseData>;
 
+export type BookkeepingExpensesReverseExternalParams = {
+  id: number;
+};
+export type BookkeepingExpensesReverseExternalQuery = undefined;
+export type BookkeepingExpensesReverseExternalBody = {
+  reason: string;
+};
+export type BookkeepingExpensesReverseExternalResponseData = BookkeepingExpense & { alreadyReversed: boolean };
+export type BookkeepingExpensesReverseExternalResponse = import("../types").ApiEnvelope<BookkeepingExpensesReverseExternalResponseData>;
+
 export type BookkeepingAssetsListSammelpostenPoolsParams = undefined;
 export type BookkeepingAssetsListSammelpostenPoolsQuery = undefined;
 export type BookkeepingAssetsListSammelpostenPoolsBody = undefined;
@@ -4954,6 +4964,25 @@ export const apiRoutes_bookkeeping = {
       body: BookkeepingExpensesCreateExternalBody;
       response: BookkeepingExpensesCreateExternalResponse;
       responseData: BookkeepingExpensesCreateExternalResponseData;
+    },
+  },
+  // Contract source: explicit
+  "bookkeeping_expenses_reverse_external": {
+    method: "POST",
+    path: "/bookkeeping/expenses/external/:id/reverse",
+    auth: {"type":"unified_bearer","allowUserSession":false,"allowOAuth2":true,"allowApiKey":true,"requireRole":"editor","scopes":["expenses:write"]},
+    meta: {
+      tags: ["bookkeeping","expenses-external"],
+      summary: "Ausgabe von externer App stornieren (GoBD)",
+      description: "Storniert eine Ausgabe, die diese App über POST /bookkeeping/expenses/external angelegt hat, etwa wenn eine automatische Übergabe zurückgenommen wird. Scope: expenses:write. GoBD: nichts wird gelöscht, der Beleg bleibt; die Ausgabe trägt danach isReversed=true und reversedAt, das Protokoll führt expense_reverse mit dem Grund. Erlaubt nur, solange die Ausgabe unbestätigt ist und keiner Bankzahlung zugeordnet ist; sie zählt dann in keiner EÜR, UStVA und keinem DATEV-Export, eine Gegenbuchung ist nicht nötig. Danach lässt sie sich nicht mehr ändern, bestätigen, bezahlen oder zuordnen. Wiederholung ist sicher: eine schon stornierte Ausgabe kommt mit 200 und alreadyReversed=true zurück, ohne zweiten Protokolleintrag. Fehler: 404 EXPENSE_NOT_FOUND (fremde Firma oder Kostenstelle), 403 EXPENSE_NOT_EXTERNAL (von Hand erfasst), 409 EXPENSE_CONFIRMED (bestätigt, Storno mit Gegenbuchung macht die Buchhaltung), 409 EXPENSE_PAYMENT_ALLOCATED (Bankzuordnung zuerst lösen), 409 EXPENSE_DELETED, 409 EXPENSE_IS_REVERSAL, 422 BOOKKEEPING_PERIOD_LOCKED (strikte Periodensperre am Ausgabedatum).",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: BookkeepingExpensesReverseExternalParams;
+      query: BookkeepingExpensesReverseExternalQuery;
+      body: BookkeepingExpensesReverseExternalBody;
+      response: BookkeepingExpensesReverseExternalResponse;
+      responseData: BookkeepingExpensesReverseExternalResponseData;
     },
   },
   // Contract source: explicit
