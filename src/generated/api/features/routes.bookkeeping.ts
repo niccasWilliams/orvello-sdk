@@ -1135,6 +1135,19 @@ export type BookkeepingExpensesReverseExternalBody = {
 export type BookkeepingExpensesReverseExternalResponseData = BookkeepingExpense & { alreadyReversed: boolean };
 export type BookkeepingExpensesReverseExternalResponse = import("../types").ApiEnvelope<BookkeepingExpensesReverseExternalResponseData>;
 
+export type BookkeepingExpensesReplaceReceiptExternalParams = {
+  id: number;
+};
+export type BookkeepingExpensesReplaceReceiptExternalQuery = undefined;
+export type BookkeepingExpensesReplaceReceiptExternalBody = {
+  base64String?: string;
+  fileName?: string;
+  mimeType?: string;
+  size?: number;
+};
+export type BookkeepingExpensesReplaceReceiptExternalResponseData = BookkeepingExpense & { alreadyReplaced: boolean; attachmentDocumentId: number | null };
+export type BookkeepingExpensesReplaceReceiptExternalResponse = import("../types").ApiEnvelope<BookkeepingExpensesReplaceReceiptExternalResponseData>;
+
 export type BookkeepingAssetsListSammelpostenPoolsParams = undefined;
 export type BookkeepingAssetsListSammelpostenPoolsQuery = undefined;
 export type BookkeepingAssetsListSammelpostenPoolsBody = undefined;
@@ -4983,6 +4996,26 @@ export const apiRoutes_bookkeeping = {
       body: BookkeepingExpensesReverseExternalBody;
       response: BookkeepingExpensesReverseExternalResponse;
       responseData: BookkeepingExpensesReverseExternalResponseData;
+    },
+  },
+  // Contract source: explicit
+  "bookkeeping_expenses_replace_receipt_external": {
+    method: "POST",
+    path: "/bookkeeping/expenses/external/:id/replace-receipt",
+    auth: {"type":"unified_bearer","allowUserSession":false,"allowOAuth2":true,"allowApiKey":true,"requireRole":"editor","scopes":["expenses:write"]},
+    meta: {
+      tags: ["bookkeeping","expenses-external"],
+      summary: "Beleg einer Ausgabe von externer App gegen die E-Rechnung tauschen",
+      description: "Setzt die E-Rechnung als Beleg einer Ausgabe, die über POST /bookkeeping/expenses/external angelegt wurde, etwa wenn erst die Höflichkeits-PDF übergeben wurde und die E-Rechnung danach kommt. Scope: expenses:write. Die Datei ist eine PDF mit eingebetteter CII- oder UBL-XML (ZUGFeRD, Factur-X oder eine lesbare Ansicht mit angehängter XRechnung), als multipart-Feld `file` oder als base64String, fileName und mimeType im JSON-Body, höchstens 25 MB. Der bisherige Beleg wird nicht gelöscht: er bleibt als Anhang der Ausgabe zugeordnet (attachmentDocumentId, null wenn es keinen gab). Beträge, Zahlungsstand und Bankzuordnung ändern sich nicht. Das Protokoll führt expense_update mit beiden Dokumenten. Wiederholung ist sicher: ist dieselbe Datei schon durch diese Route der Beleg, kommt 200 mit alreadyReplaced=true, ohne zweites Dokument. Fehler: 400 (Datei fehlt oder ist keine PDF), 404 EXPENSE_NOT_FOUND (fremde Firma oder Kostenstelle), 403 EXPENSE_NOT_EXTERNAL (von Hand erfasst), 409 EXPENSE_CONFIRMED (bestätigt), 409 EXPENSE_DELETED, 409 EXPENSE_RECEIPT_CHANGED (diese Datei war schon Beleg und wurde seitdem ersetzt), 422 EXPENSE_REVERSED (storniert), 422 EXPENSE_RECEIPT_NOT_EINVOICE (keine lesbare E-Rechnung in der PDF), 422 BOOKKEEPING_PERIOD_LOCKED (strikte Periodensperre am Ausgabedatum).",
+      bodyContentType: "application/json",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: BookkeepingExpensesReplaceReceiptExternalParams;
+      query: BookkeepingExpensesReplaceReceiptExternalQuery;
+      body: BookkeepingExpensesReplaceReceiptExternalBody;
+      response: BookkeepingExpensesReplaceReceiptExternalResponse;
+      responseData: BookkeepingExpensesReplaceReceiptExternalResponseData;
     },
   },
   // Contract source: explicit

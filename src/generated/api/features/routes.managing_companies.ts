@@ -24,6 +24,7 @@ export type ManagingCompaniesDatevProfilesGetResponseData = {
   clientNumber: string;
   accountLength: number;
   cashAccount: number | null;
+  clearingAccount?: number | null;
   moneyAccounts: Array<{
   paymentAccountId: number;
   account: number;
@@ -88,6 +89,7 @@ export type ManagingCompaniesDatevProfilesSaveBody = {
   clientNumber: string;
   accountLength: number;
   cashAccount: number | null;
+  clearingAccount?: number | null;
   moneyAccounts: Array<{
   paymentAccountId: number;
   account: number;
@@ -125,6 +127,7 @@ export type ManagingCompaniesDatevProfilesSaveResponseData = {
   clientNumber: string;
   accountLength: number;
   cashAccount: number | null;
+  clearingAccount?: number | null;
   moneyAccounts: Array<{
   paymentAccountId: number;
   account: number;
@@ -2188,6 +2191,7 @@ export type ManagingCompaniesOverviewResponseData = {
   clientNumber: string;
   accountLength: number;
   cashAccount: number | null;
+  clearingAccount?: number | null;
   moneyAccounts: Array<{
   paymentAccountId: number;
   account: number;
