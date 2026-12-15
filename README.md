@@ -385,6 +385,29 @@ const expense = await orvello.bookkeeping.expenses.create(
 );
 ```
 
+When bookkeeping revokes the receipt payment of such an expense (`revoke-cash-confirm`) and later
+matches it to a bank debit, the creating app can read that correction back (scope `expenses:read`).
+Only expenses this app created with an idempotency key appear; pages are ordered by `bankMatchedAt`,
+then `expenseId`, and `nextCursor` is `null` on the last page.
+
+```typescript
+let cursor: string | undefined;
+do {
+  const page = await orvello.bookkeeping.expenses.listPaymentCorrections({
+    since: "2026-12-01T00:00:00.000Z", // bankMatchedAt >= since
+    cursor,
+    limit: 100, // 1..500
+  });
+  for (const correction of page.items) {
+    // correction.idempotencyKey, supplierId, revokedAt, bankMatchedAt, paymentAccountType, paymentStatus, ...
+  }
+  cursor = page.nextCursor ?? undefined;
+} while (cursor);
+```
+
+An invalid cursor throws `OrvelloApiError` with status 400 and `body.code`
+`PAYMENT_CORRECTIONS_CURSOR_INVALID`.
+
 ---
 
 ### 3. Payment Accounts & Default Bank Account
