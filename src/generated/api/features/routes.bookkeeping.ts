@@ -1125,6 +1125,16 @@ export type BookkeepingExpensesCreateExternalBody = {
 export type BookkeepingExpensesCreateExternalResponseData = BookkeepingExpense & { assetInfo: { hasLinkedAsset: boolean; linkedAssetId: number | null; linkedAssetIsActive: boolean | null; linkedAssetStatus: "none" | "active" | "disposed"; accountingTreatment: "immediate_expense" | "capitalized_asset"; reportingImpact: "expense" | "depreciation" }; paymentAllocations: ResolvedPaymentAllocation[] };
 export type BookkeepingExpensesCreateExternalResponse = import("../types").ApiEnvelope<BookkeepingExpensesCreateExternalResponseData>;
 
+export type BookkeepingExpensesPaymentCorrectionsExternalParams = undefined;
+export type BookkeepingExpensesPaymentCorrectionsExternalQuery = {
+  since?: string;
+  cursor?: string;
+  limit?: number;
+};
+export type BookkeepingExpensesPaymentCorrectionsExternalBody = undefined;
+export type BookkeepingExpensesPaymentCorrectionsExternalResponseData = { items: { expenseId: number; idempotencyKey: string; supplierId: number | null; supplierName: string | null; supplierVatId: string | null; vendorInvoiceNumber: string | null; amount: string; currency: string; revokedAt: string; revokeReason: string | null; bankMatchedAt: string; paymentId: number; paymentBookedAt: string; paymentAccountType: string; paymentStatus: string }[]; nextCursor: string | null };
+export type BookkeepingExpensesPaymentCorrectionsExternalResponse = import("../types").ApiEnvelope<BookkeepingExpensesPaymentCorrectionsExternalResponseData>;
+
 export type BookkeepingExpensesReverseExternalParams = {
   id: number;
 };
@@ -4977,6 +4987,25 @@ export const apiRoutes_bookkeeping = {
       body: BookkeepingExpensesCreateExternalBody;
       response: BookkeepingExpensesCreateExternalResponse;
       responseData: BookkeepingExpensesCreateExternalResponseData;
+    },
+  },
+  // Contract source: explicit
+  "bookkeeping_expenses_payment_corrections_external": {
+    method: "GET",
+    path: "/bookkeeping/expenses/external/payment-corrections",
+    auth: {"type":"unified_bearer","allowUserSession":false,"allowOAuth2":true,"allowApiKey":true,"requireRole":"viewer","scopes":["expenses:read"]},
+    meta: {
+      tags: ["bookkeeping","expenses-external"],
+      summary: "Zahlungskorrekturen extern angelegter Ausgaben lesen",
+      description: "Listet Ausgaben, die diese App über POST /bookkeeping/expenses/external mit Idempotency-Key angelegt hat und deren Quittungszahlung (paidAt, cash_confirmed) die Buchhaltung widerrufen (revoke-cash-confirm) und danach einer Abbuchung zugeordnet hat. Scope: expenses:read. Je Ausgabe: expenseId, idempotencyKey, Lieferant (supplierId, supplierName, supplierVatId), revokedAt (jüngster Widerruf, aus dem Buchungsprotokoll) mit revokeReason, bankMatchedAt (erste aktive Zuordnung nach dem Widerruf), paymentId, paymentBookedAt und paymentAccountType der Abbuchung sowie der heutige paymentStatus. Eine Quittung, an die eine Abbuchung ohne Widerruf gebunden wurde, erscheint nicht; eine wieder gelöste Zuordnung ebenfalls nicht. Nur der Mandant des Tokens, nur nicht gelöschte Ausgaben; Ausgaben einer Kostenstelle ohne Zugriff werden ausgelassen. Sortiert nach bankMatchedAt, dann expenseId. `since` (ISO-Zeitpunkt) filtert auf bankMatchedAt >= since; `cursor` ist nextCursor der vorigen Seite, `limit` 1 bis 500 (Standard 100). nextCursor ist null auf der letzten Seite. Fehler: 400 PAYMENT_CORRECTIONS_CURSOR_INVALID.",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: BookkeepingExpensesPaymentCorrectionsExternalParams;
+      query: BookkeepingExpensesPaymentCorrectionsExternalQuery;
+      body: BookkeepingExpensesPaymentCorrectionsExternalBody;
+      response: BookkeepingExpensesPaymentCorrectionsExternalResponse;
+      responseData: BookkeepingExpensesPaymentCorrectionsExternalResponseData;
     },
   },
   // Contract source: explicit
