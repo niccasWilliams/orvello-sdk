@@ -92,6 +92,8 @@ import type {
   BookkeepingRevenuesInvoiceAdjustmentExternalResponseData,
   BookkeepingExpensesCreateExternalBody,
   BookkeepingExpensesCreateExternalResponseData,
+  BookkeepingExpensesPaymentCorrectionsExternalQuery,
+  BookkeepingExpensesPaymentCorrectionsExternalResponseData,
   BookkeepingPaymentsListAccountsExternalQuery,
   BookkeepingPaymentsListAccountsExternalResponseData,
   BookkeepingPaymentsCreateManualExternalBody,
@@ -1559,6 +1561,30 @@ export class OrvelloClient {
           ...reqOpts,
         });
       },
+
+      /**
+       * Zahlungskorrekturen der Ausgaben, die diese App ueber `create` (mit Idempotency-Key)
+       * angelegt hat: die Buchhaltung hat die Quittungszahlung widerrufen und die Ausgabe danach
+       * einer Abbuchung zugeordnet (`GET /bookkeeping/expenses/external/payment-corrections`,
+       * Scope `expenses:read`). Sortiert nach `bankMatchedAt`, dann `expenseId`.
+       *
+       * `since` (ISO-Zeitpunkt) filtert auf `bankMatchedAt >= since`; `cursor` ist `nextCursor`
+       * der vorigen Seite, `limit` 1 bis 500 (Standard 100). `nextCursor` ist `null` auf der
+       * letzten Seite. Ein ungueltiger Cursor wirft `OrvelloApiError` mit Status 400 und
+       * `body.code` `PAYMENT_CORRECTIONS_CURSOR_INVALID`, nie eine leere Seite.
+       */
+      listPaymentCorrections: (
+        query?: BookkeepingExpensesPaymentCorrectionsExternalQuery,
+        options?: RequestOptions
+      ) =>
+        this.request<BookkeepingExpensesPaymentCorrectionsExternalResponseData>(
+          "/bookkeeping/expenses/external/payment-corrections",
+          {
+            method: "GET",
+            query: query as Record<string, unknown>,
+            ...options,
+          }
+        ),
     },
 
     payments: {
