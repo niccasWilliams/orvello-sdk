@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.1 - 2026-12-16
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: FakturionPeppolEventRow, FakturionPeppolStateRow, InternalFakturionPeppolEventsRecordParams, InternalFakturionPeppolEventsRecordQuery, InternalFakturionPeppolEventsRecordBody, InternalFakturionPeppolEventsRecordResponseData, InternalFakturionPeppolEventsRecordResponse, EInvoicingPeppolStatusParams (+4)
+
 ## 0.8.0 - 2026-12-15
 
 - Neu: `bookkeeping.expenses.listPaymentCorrections(query?, options?)` fuer `GET /bookkeeping/expenses/external/payment-corrections` (operationId `bookkeeping_expenses_payment_corrections_external`, Scope `expenses:read`). Query `since` (ISO, `bankMatchedAt >= since`), `cursor` (`nextCursor` der vorigen Seite), `limit` (1 bis 500); Antwort `{ items, nextCursor }` mit den Feldern aus node-bill (`expenseId`, `idempotencyKey`, `supplierId`, `supplierName`, `supplierVatId`, `vendorInvoiceNumber`, `amount`, `currency`, `revokedAt`, `revokeReason`, `bankMatchedAt`, `paymentId`, `paymentBookedAt`, `paymentAccountType`, `paymentStatus`). Ein ungueltiger Cursor wirft `OrvelloApiError` 400 mit `body.code` `PAYMENT_CORRECTIONS_CURSOR_INVALID` (TSK-000605 #7632).

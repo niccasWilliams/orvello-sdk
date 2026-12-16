@@ -976,6 +976,25 @@ export type EInvoicingExtractionUsageJobResponseData = {
 };
 export type EInvoicingExtractionUsageJobResponse = import("../types").ApiEnvelope<EInvoicingExtractionUsageJobResponseData>;
 
+export type EInvoicingPeppolStatusParams = undefined;
+export type EInvoicingPeppolStatusQuery = {
+
+};
+export type EInvoicingPeppolStatusBody = undefined;
+export type EInvoicingPeppolStatusResponseData = {
+  available: boolean;
+  participants: Array<{
+  id: string;
+  participantId: string;
+  status: "pending" | "submitted" | "registered" | "deregistering" | "deregistered" | "failed";
+  approvalUrl: string | null;
+  reason: string | null;
+  createdAt: string;
+  updatedAt: string;
+}>;
+};
+export type EInvoicingPeppolStatusResponse = import("../types").ApiEnvelope<EInvoicingPeppolStatusResponseData>;
+
 export const apiRoutes_e_invoicing = {
   // Contract source: explicit
   "e_invoicing_validate": {
@@ -1250,6 +1269,25 @@ export const apiRoutes_e_invoicing = {
       body: EInvoicingExtractionUsageJobBody;
       response: EInvoicingExtractionUsageJobResponse;
       responseData: EInvoicingExtractionUsageJobResponseData;
+    },
+  },
+  // Contract source: explicit
+  "e_invoicing_peppol_status": {
+    method: "GET",
+    path: "/e-invoicing/peppol",
+    auth: {"type":"unified_bearer","allowUserSession":false,"allowOAuth2":true,"allowApiKey":true,"requireRole":"viewer","scopes":["invoices:read"]},
+    meta: {
+      tags: ["e-invoicing"],
+      summary: "Peppol des eigenen Mandanten: verfuegbar und Teilnehmer",
+      description: "available false, solange der E-Rechnungsdienst Peppol nicht anbietet; dann nichts anzeigen.",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: EInvoicingPeppolStatusParams;
+      query: EInvoicingPeppolStatusQuery;
+      body: EInvoicingPeppolStatusBody;
+      response: EInvoicingPeppolStatusResponse;
+      responseData: EInvoicingPeppolStatusResponseData;
     },
   },
 } as const;

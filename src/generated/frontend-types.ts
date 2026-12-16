@@ -6446,6 +6446,44 @@ export type FakturionArtifactImportRow = {
 };
 
 
+
+// Quelle: src/routes/internal/fakturion/fakturion-peppol.schema.ts
+
+export type FakturionPeppolEventRow = {
+  id: number;
+  eventId: string;
+  event: "document.received" | "delivery.updated" | "participant.updated";
+  managingCompanyId: number;
+  sandbox: boolean;
+  occurredAt: Date;
+  payloadHash: string;
+  payload: any | null;
+  caller: string;
+  tokenId: string;
+  /** Nur bei document.received: der abgelegte Beleg. */
+  documentId: number | null;
+  lastErrorCode: string | null;
+  processedAt: Date | null;
+  receivedAt: Date;
+};
+
+export type FakturionPeppolStateRow = {
+  id: number;
+  managingCompanyId: number;
+  sandbox: boolean;
+  kind: "participant" | "delivery";
+  /** id des Teilnehmers oder der Zustellung bei Fakturion. */
+  objectId: string;
+  /** Teilnehmer: ISO-6523-Kennung; Zustellung: Absender. */
+  participantId: string | null;
+  status: string;
+  payload: any | null;
+  occurredAt: Date;
+  eventId: string;
+  updatedAt: Date;
+};
+
+
 // ============================================================================
 // OAUTH2 TYPES
 // ============================================================================
