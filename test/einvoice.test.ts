@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createOrvelloClient, resolveOperation } from "../src/index";
+import { ROUTE_INDEX } from "../src/route-index.generated";
 
 const BILLS = "https://bill.example.test";
 
@@ -121,11 +122,39 @@ describe("e-invoicing product via Bills (/e-invoicing)", () => {
       call: (c) => c.eInvoicing.usage.setBudget({ monthlyBudgetCents: null }), body: { monthlyBudgetCents: null } },
   ];
 
-  it("covers every e_invoicing operation of the contract exactly once", async () => {
-    const { ROUTE_INDEX } = await import("../src/route-index.generated");
-    const contractOps = Object.keys(ROUTE_INDEX).filter((op) => op.startsWith("e_invoicing_")).sort();
-    expect(cases.map((c) => c.operationId).sort()).toEqual(contractOps);
-    expect(contractOps).toHaveLength(15);
+  // Die e_invoicing-Operationen kommen aus dem Vertrag, nicht aus einer festen Zaehlung:
+  // eine neue Route von node-bill darf den Selbst-Release nicht rot machen (#7696).
+  // Sie ist ueber `client.call` sofort erreichbar; das prueft der Test unten fuer jede.
+  const contractOps = Object.entries(ROUTE_INDEX)
+    .filter(([op]) => op.startsWith("e_invoicing_"))
+    .map(([operationId, [method, path]]) => ({ operationId, method, path }))
+    .sort((a, b) => a.operationId.localeCompare(b.operationId));
+
+  it("maps every typed method to its own e_invoicing operation of the contract", () => {
+    const known = new Set(contractOps.map((op) => op.operationId));
+    const typed = cases.map((c) => c.operationId);
+    expect(new Set(typed).size, "a typed method is listed twice").toBe(typed.length);
+    expect(typed.filter((op) => !known.has(op)), "typed methods whose operation left the contract").toEqual([]);
+    expect(typed.length).toBeGreaterThan(0);
+  });
+
+  it.each(contractOps)("$operationId is callable through client.call at the Bills address with the bearer credential", async ({ operationId, method, path }) => {
+    const fetcher = vi.fn(async () => jsonResponse({ success: true, data: {} }));
+    const client = createOrvelloClient({ baseUrl: BILLS, auth: { apiKey: "test-key" }, fetch: fetcher });
+    const params = Object.fromEntries(
+      path.split("/").filter((segment) => segment.startsWith(":")).map((segment) => [segment.slice(1), ID])
+    );
+
+    await client.call(operationId, { params });
+
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    const [url, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit];
+    const target = new URL(url);
+    expect(target.origin).toBe(BILLS);
+    expect(target.pathname).toBe(path.replace(/:[^/]+/g, ID));
+    expect(init.method).toBe(method);
+    expect(new Headers(init.headers).get("Authorization")).toBe("Bearer test-key");
+    expect(resolveOperation(method, target.pathname)?.operationId).toBe(operationId);
   });
 
   it.each(cases)("$operationId calls only the Bills address with the bearer credential", async ({ operationId, method, path, call, body }) => {
