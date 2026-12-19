@@ -69,6 +69,8 @@ export type ExportsDatevPreviewResponseData = {
 }>;
   clearingAccountBookings: Array<{
   expenseId: number;
+  vendor: string | null;
+  vendorInvoiceNumber: string | null;
   paymentMethod: string | null;
   paymentDate: string;
   amount: number;
@@ -135,7 +137,7 @@ export const apiRoutes_exports = {
     meta: {
       tags: ["exports","datev"],
       summary: "DATEV-Stapel prüfen",
-      description: "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. Fachliche Sperren kommen als 422 wie beim Download.",
+      description: "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto mit Lieferant und Belegnummer (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. Fachliche Sperren kommen als 422 wie beim Download.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {

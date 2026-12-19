@@ -53768,7 +53768,7 @@
           "expenses"
         ],
         "summary": "Ausgaben suchen",
-        "description": "Paginierte Suche über alle Ausgaben mit Filteroptionen (Zeitraum, Status, Kategorie, Suchbegriff, hasReceipt=false für Ausgaben ohne Nachweis). summary.withoutReceiptCount zählt die Ausgaben ohne Nachweis in der gefilterten Menge. sortBy auch vendor, category und paymentStatus. Gibt eine paginierte Liste von BookkeepingExpense-Objekten zurück.",
+        "description": "Paginierte Suche über alle Ausgaben mit Filteroptionen (Zeitraum, Status, Kategorie, Suchbegriff, hasReceipt=false für Ausgaben ohne Nachweis). summary.withoutReceiptCount zählt die Ausgaben ohne Nachweis in der gefilterten Menge. sortBy auch vendor, category und paymentStatus. Gibt eine paginierte Liste von BookkeepingExpense-Objekten zurück. receiptPayment je Zeile wie bei bookkeeping_expenses_get_by_id.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -56110,7 +56110,7 @@
           "expenses"
         ],
         "summary": "Ausgabe nach ID laden",
-        "description": "Lädt eine einzelne Ausgabe anhand ihrer ID mit allen Details (Betrag, Datum, Kategorie, Status, Beleg-Anhang) plus `assetInfo`, damit das Frontend sofort erkennen kann, ob die Ausgabe bereits als Anlage erfasst wurde und ob sie fachlich als Sofortaufwand oder über AfA läuft. `receipt` nennt die Metadaten des Belegs (null ohne Dokument); die Download-Adresse ist signiert und kommt aus documents_download_url.",
+        "description": "Lädt eine einzelne Ausgabe anhand ihrer ID mit allen Details (Betrag, Datum, Kategorie, Status, Beleg-Anhang) plus `assetInfo`, damit das Frontend sofort erkennen kann, ob die Ausgabe bereits als Anlage erfasst wurde und ob sie fachlich als Sofortaufwand oder über AfA läuft. `receipt` nennt die Metadaten des Belegs (null ohne Dokument); die Download-Adresse ist signiert und kommt aus documents_download_url. `receiptPayment` nennt die Zahlung laut Quittung (paidAt als Kalendertag, paymentMethod oder null ohne Angabe), solange niemand sie als Barzahlung bestätigt oder widerrufen hat, sonst null: mit paymentStatus cash_confirmed ist die Ausgabe dann laut Quittung bezahlt und die Abbuchung noch nicht vollständig zugeordnet, keine von einem Menschen bestätigte Barzahlung; mit fully_matched ist die Abbuchung zugeordnet.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -96827,7 +96827,7 @@
           "datev"
         ],
         "summary": "DATEV-Stapel prüfen",
-        "description": "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. Fachliche Sperren kommen als 422 wie beim Download.",
+        "description": "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto mit Lieferant und Belegnummer (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. Fachliche Sperren kommen als 422 wie beim Download.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -96989,6 +96989,18 @@
                                   "expenseId": {
                                     "type": "number"
                                   },
+                                  "vendor": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "vendorInvoiceNumber": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
                                   "paymentMethod": {
                                     "type": [
                                       "string",
@@ -97004,6 +97016,8 @@
                                 },
                                 "required": [
                                   "expenseId",
+                                  "vendor",
+                                  "vendorInvoiceNumber",
                                   "paymentMethod",
                                   "paymentDate",
                                   "amount"
