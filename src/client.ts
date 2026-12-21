@@ -56,6 +56,7 @@ import type {
   EInvoicingExtractionUsageJobResponseData,
   EInvoicingExtractionUsageSetBudgetBody,
   EInvoicingExtractionUsageSetBudgetResponseData,
+  EInvoicingPeppolStatusResponseData,
 } from "./generated/api/features/routes.e_invoicing.js";
 
 import type {
@@ -1662,7 +1663,7 @@ export class OrvelloClient {
 
   // ── E-Rechnung: Pruefung, Belegerkennung, Verbrauch ──────────────────────
   /**
-   * Validierung, Belegerkennung und Verbrauch des E-Rechnungsdienstes (`/e-invoicing`).
+   * Validierung, Belegerkennung, Verbrauch und Peppol-Stand des E-Rechnungsdienstes (`/e-invoicing`).
    *
    * Jeder Aufruf geht nur an orvello mit dem ueblichen Credential; die Fachlogik laeuft
    * serverseitig. Es gibt keine weitere Adresse und keinen weiteren Schluessel.
@@ -1810,6 +1811,18 @@ export class OrvelloClient {
           ...options,
           method: "PATCH",
           body: JSON.stringify(body),
+        }),
+    },
+
+    peppol: {
+      /**
+       * Peppol des eigenen Mandanten: ob der E-Rechnungsdienst Peppol anbietet und welche
+       * Teilnehmer registriert sind. Bei `available: false` nichts zu Peppol anzeigen.
+       */
+      status: (options?: RequestOptions) =>
+        this.request<EInvoicingPeppolStatusResponseData>("/e-invoicing/peppol", {
+          ...options,
+          method: "GET",
         }),
     },
   };
