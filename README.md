@@ -174,7 +174,17 @@ report.sideEffects;  // "none" — always; a preflight never writes
 report.authChannel;  // "api_key"
 report.steps;        // operation → path-parameters → request-shape →
                      // reachable → contract → credential-configured → credential-accepted
+                     // (→ credential-scopes on the bearer channel)
+report.scopeCheck;   // OAuth2 client only: { requested, granted, missing }
 ```
+
+On the bearer channel with an OAuth2 client, `credential-scopes` compares the scopes
+you requested (`auth.scope`) with the `scope` field of the token response. A service
+may grant fewer than requested and still issue a token; a missing scope then fails the
+step with `Fehlende Scopes: …` and lands in `problems`, before a business call fails
+with 403. A token response without `scope` counts as fully granted (RFC 6749 5.1,
+`granted: null`). With a ready-made token there is no exchange to compare, so the step
+is reported as skipped.
 
 Every step carries its reason in plain words, and a skipped step is reported as
 skipped — never as passed. What a green report proves is **entitlement**, not
