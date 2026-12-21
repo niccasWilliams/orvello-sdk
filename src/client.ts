@@ -144,6 +144,9 @@ import {
 import { orvelloCapabilities, type OrvelloCapabilities } from "./capabilities.js";
 import {
   preflightOrvello,
+  compareTokenScopes,
+  type CredentialProbeResult,
+  type PreflightScopeCheck,
   HEALTH_PATH,
   type PreflightHost,
   type PreflightOptions,
@@ -501,7 +504,12 @@ export class OrvelloClient {
   private readonly timeoutMs: number;
   private readonly maxRetries: number;
   private readonly retryBaseDelayMs: number;
-  private cachedOAuthToken: { token: string; expiresAt: number } | null = null;
+  /**
+   * Der zuletzt getauschte OAuth2-Token. `scopeCheck` haelt fest, was dieser Tausch
+   * gegenueber der Anforderung gewaehrt hat (`scope` der Token-Antwort), damit die
+   * Probe es auch beim Wiederverwenden des Tokens nennen kann.
+   */
+  private cachedOAuthToken: { token: string; expiresAt: number; scopeCheck: PreflightScopeCheck } | null = null;
 
   private readonly breakerThreshold: number;
   private readonly breakerCooldownMs: number;
@@ -646,6 +654,10 @@ export class OrvelloClient {
     return key ? key : undefined;
   }
 
+  private isOAuthClient(): boolean {
+    return typeof this.auth === "object" && "clientId" in this.auth && "clientSecret" in this.auth;
+  }
+
   private async getAuthHeader(): Promise<string | null> {
     if (!this.auth) return null;
 
@@ -712,11 +724,12 @@ export class OrvelloClient {
         );
       }
 
-    const data = (await resp.json()) as { access_token: string; expires_in?: number };
+    const data = (await resp.json()) as { access_token: string; expires_in?: number; scope?: unknown };
     const expiresIn = data.expires_in || 3600;
     this.cachedOAuthToken = {
       token: data.access_token,
       expiresAt: now + expiresIn * 1000,
+      scopeCheck: compareTokenScopes(this.auth.scope, data.scope),
     };
 
       return `Bearer ${data.access_token}`;
@@ -1163,12 +1176,14 @@ export class OrvelloClient {
    * Je Bahn die guenstigste Frage, die ohne Nebenwirkung beantwortet, ob das
    * Credential angenommen wird:
    * - `api_key` → die Auflistung der Zugaenge mit `pageSize=1`
-   * - `bearer`  → das Holen des Tokens (der Dienst prueft dabei Kennung und Geheimnis)
+   * - `bearer`  → das Holen des Tokens (der Dienst prueft dabei Kennung und Geheimnis);
+   *   bei einem OAuth2-Client kommt der Vergleich angeforderter gegen gewaehrte Scopes
+   *   dieses Tauschs mit (`scopeCheck`, Schritt `credential-scopes` im Probelauf)
    */
   private async probeCredential(
     channel: OrvelloAuthChannel,
     signal?: AbortSignal
-  ): Promise<{ ok: boolean; detail: string }> {
+  ): Promise<CredentialProbeResult> {
     if (channel === "none") return { ok: true, detail: "Oeffentliche Route, kein Credential noetig." };
 
     if (channel === "api_key") {
@@ -1195,9 +1210,16 @@ export class OrvelloClient {
 
     try {
       const header = await this.getAuthHeader();
-      return header
-        ? { ok: true, detail: "Das Bearer-Credential wird angenommen (Token wurde ausgestellt)." }
-        : { ok: false, detail: "Es konnte kein Bearer-Credential ermittelt werden." };
+      if (!header) return { ok: false, detail: "Es konnte kein Bearer-Credential ermittelt werden." };
+      // Nur ein OAuth2-Client tauscht; ein fertiger Token hat keinen Tausch und damit
+      // keine gewaehrten Scopes. `cachedOAuthToken` ist nach getAuthHeader der Token,
+      // der gerade vorgezeigt wuerde.
+      const scopeCheck = this.isOAuthClient() ? this.cachedOAuthToken?.scopeCheck : undefined;
+      return {
+        ok: true,
+        detail: "Das Bearer-Credential wird angenommen (Token wurde ausgestellt).",
+        ...(scopeCheck ? { scopeCheck } : {}),
+      };
     } catch (error) {
       return { ok: false, detail: `Token konnte nicht geholt werden: ${describeTokenFailure(error)}` };
     }

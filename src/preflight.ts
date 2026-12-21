@@ -36,7 +36,8 @@ export type PreflightStepName =
   | "reachable"
   | "contract"
   | "credential-configured"
-  | "credential-accepted";
+  | "credential-accepted"
+  | "credential-scopes";
 
 export type PreflightStep = {
   name: PreflightStepName;
@@ -68,6 +69,55 @@ export type PreflightReport = {
   steps: PreflightStep[];
   problems: string[];
   checkedAt: string;
+  /**
+   * Angeforderte gegen gewaehrte Scopes des OAuth2-Tauschs, sofern die Bearer-Bahn
+   * mit einem OAuth2-Client geprueft wurde. Fehlt, wenn kein Tausch zum Credential
+   * gehoert (fertiger Token, Verwaltungs-Schluessel, oeffentliche Route) oder der
+   * Credential-Schritt gar nicht lief bzw. scheiterte.
+   */
+  scopeCheck?: PreflightScopeCheck;
+};
+
+/**
+ * Was der Client-Credentials-Tausch an Scopes gewaehrt hat, gemessen an der Anforderung.
+ *
+ * `granted: null` heisst: die Token-Antwort nennt kein `scope`. Nach RFC 6749 5.1 ist
+ * das Feld nur Pflicht, wenn der Dienst abweicht; ohne Feld gilt die Anforderung als
+ * voll gewaehrt, `missing` ist dann leer. Wer zwischen "genannt" und "angenommen"
+ * unterscheiden will, liest `granted === null`.
+ */
+export type PreflightScopeCheck = {
+  /** Die angeforderten Scopes (Konfiguration `auth.scope`), leer ohne Anforderung. */
+  requested: string[];
+  /** Die laut Token-Antwort gewaehrten Scopes, `null` ohne `scope`-Feld. */
+  granted: string[] | null;
+  /** Angefordert, aber nicht gewaehrt. */
+  missing: string[];
+};
+
+/**
+ * Vergleicht die angeforderten Scopes mit dem `scope`-Feld einer Token-Antwort
+ * (RFC 6749 3.3 und 5.1: leerzeichengetrennt). Kein String im Feld heisst
+ * "nicht genannt" und damit voll gewaehrt.
+ */
+export function compareTokenScopes(requested: string | undefined, grantedScope: unknown): PreflightScopeCheck {
+  const wanted = splitScopes(requested);
+  if (typeof grantedScope !== "string") return { requested: wanted, granted: null, missing: [] };
+  const granted = splitScopes(grantedScope);
+  const have = new Set(granted);
+  return { requested: wanted, granted, missing: wanted.filter((scope) => !have.has(scope)) };
+}
+
+function splitScopes(value: string | undefined): string[] {
+  return [...new Set((value ?? "").split(/\s+/).filter(Boolean))];
+}
+
+/** Das Ergebnis der Credential-Probe einer Bahn. */
+export type CredentialProbeResult = {
+  ok: boolean;
+  detail: string;
+  /** Nur bei einem OAuth2-Client mit erfolgreichem Tausch. */
+  scopeCheck?: PreflightScopeCheck;
 };
 
 /**
@@ -83,7 +133,7 @@ export type PreflightHost = {
    * Ein echter, ausschliesslich lesender Aufruf auf derselben Bahn.
    * Beweist, dass das Credential nicht nur da ist, sondern auch angenommen wird.
    */
-  probeCredential(channel: OrvelloAuthChannel, signal?: AbortSignal): Promise<{ ok: boolean; detail: string }>;
+  probeCredential(channel: OrvelloAuthChannel, signal?: AbortSignal): Promise<CredentialProbeResult>;
 };
 
 export type PreflightOptions = {
@@ -270,9 +320,72 @@ export async function preflightOrvello(
 
   const accepted = await host.probeCredential(operation.channel, options.signal);
   steps.push(step("credential-accepted", accepted.ok, accepted.detail));
-  if (!accepted.ok) problems.push(accepted.detail);
+  if (!accepted.ok) {
+    problems.push(accepted.detail);
+    return report({ method: operation.method, path, baseUrl, authChannel: operation.channel });
+  }
 
-  return report({ method: operation.method, path, baseUrl, authChannel: operation.channel });
+  // 8 — Hat der Tausch alle angeforderten Scopes gewaehrt? Ein Dienst darf weniger
+  // geben als verlangt (RFC 6749 3.3), der Token kommt trotzdem. Ohne diesen Schritt
+  // faellt das erst auf, wenn ein Fachaufruf mit 403 an genau dem Scope scheitert.
+  if (operation.channel === "bearer") {
+    const scopes = scopeStep(accepted.scopeCheck);
+    steps.push(scopes.step);
+    if (scopes.problem) problems.push(scopes.problem);
+  }
+
+  return report({
+    method: operation.method,
+    path,
+    baseUrl,
+    authChannel: operation.channel,
+    ...(accepted.scopeCheck ? { scopeCheck: accepted.scopeCheck } : {}),
+  });
+}
+
+function scopeStep(check: PreflightScopeCheck | undefined): { step: PreflightStep; problem?: string } {
+  if (!check) {
+    return {
+      step: step(
+        "credential-scopes",
+        false,
+        "Nicht geprueft: das Credential ist ein fertiger Token ohne Tausch, es gibt keine gewaehrten Scopes zu vergleichen.",
+        true
+      ),
+    };
+  }
+  if (check.missing.length > 0) {
+    const problem = `Fehlende Scopes: ${check.missing.join(", ")}.`;
+    return {
+      step: step(
+        "credential-scopes",
+        false,
+        `${problem} Angefordert war "${check.requested.join(" ")}", gewaehrt hat der Dienst nur "${(check.granted ?? []).join(" ")}". `
+          + "Aufrufe, die einen fehlenden Scope brauchen, scheitern mit 403; nachzuziehen ist die Registrierung des Clients beim Dienst."
+      ),
+      problem,
+    };
+  }
+  if (check.requested.length === 0) {
+    return {
+      step: step(
+        "credential-scopes",
+        true,
+        check.granted === null
+          ? "Keine Scopes angefordert; die Token-Antwort nennt keine."
+          : `Keine Scopes angefordert; gewaehrt hat der Dienst "${check.granted.join(" ")}".`
+      ),
+    };
+  }
+  return {
+    step: step(
+      "credential-scopes",
+      true,
+      check.granted === null
+        ? `Die Token-Antwort nennt kein scope; nach RFC 6749 5.1 gilt die Anforderung "${check.requested.join(" ")}" als voll gewaehrt.`
+        : `Alle angeforderten Scopes gewaehrt (${check.requested.join(", ")}).`
+    ),
+  };
 }
 
 async function probeReachable(
