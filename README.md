@@ -369,7 +369,7 @@ const peppol = await orvello.eInvoicing.peppol.status();
 ```
 Reads need `invoices:read`, writes `invoices:write`. Uploads start a paid recognition and are
 not retried automatically (pass `{ maxRetries }` to opt in). Every call goes to orvello only.
-Available from SDK 0.7.36, `peppol.status` from the release after 0.8.3.
+Available from SDK 0.7.36, `peppol.status` from SDK 0.8.4.
 
 ---
 

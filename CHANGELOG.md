@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.4 - 2026-12-21
+
+- Neu: Schritt `credential-scopes` im Preflight auf dem Bearer-Kanal mit OAuth2-Client. Er vergleicht die angeforderten Scopes (`auth.scope`) mit dem `scope`-Feld der Token-Antwort; fehlt ein Scope, scheitert der Schritt mit `Fehlende Scopes: …` und steht in `problems`. Eine Token-Antwort ohne `scope` gilt als voll gewaehrt (RFC 6749 5.1, `granted: null`). Mit fertigem Token wird der Schritt als uebersprungen gemeldet (TSK-000472 #7733).
+- Neu: `PreflightReport.scopeCheck` (`{ requested, granted, missing }`, nur OAuth2-Client) und die exportierte Funktion `compareTokenScopes(requested, grantedScope)` (TSK-000472 #7733).
+- Neu: `eInvoicing.peppol.status(options?)` fuer `GET /e-invoicing/peppol` (Peppol-Stand des eigenen Mandanten; bei `available: false` nichts zu Peppol anzeigen) (TSK-000472 #7709).
+
 ## 0.8.3 - 2026-12-21
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
