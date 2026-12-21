@@ -25,12 +25,12 @@ const INSTALL = "npm install --no-package-lock --no-audit --no-fund";
 const CHECK = "npm run check";
 const TAG_CHECK = "node scripts/verify-tag-version.mjs";
 
-/** Read the workflow's inline commands and indented literal/folded run blocks. */
+/** Read inline commands and literal/folded blocks; reject multiline inline scalars. */
 function runCommands(text: string): string[] {
   const lines = text.split(/\r?\n/);
   const commands: string[] = [];
   for (let i = 0; i < lines.length; i++) {
-    const match = /^(\s*)(?:-\s+)?run:\s*(.*)$/.exec(lines[i]);
+    const match = /^(\s*)(?:-\s+)?run\s*:\s*(.*)$/.exec(lines[i]);
     if (!match) {
       // This deliberately small reader must not silently skip alternate YAML keys.
       if (!lines[i].trimStart().startsWith("#") && /(?:["']run["']\s*:|[,{]\s*run\s*:)/.test(lines[i])) {
@@ -39,15 +39,20 @@ function runCommands(text: string): string[] {
       continue;
     }
     const value = match[2].trim();
+    const block: string[] = [];
+    const firstContinuationLine = i + 2;
+    const indent = match[1].length + (lines[i].trimStart().startsWith("-") ? 2 : 0);
+    while (i + 1 < lines.length && (!lines[i + 1].trim() || lines[i + 1].search(/\S/) > indent)) {
+      block.push(lines[++i]);
+    }
     if (/^[|>][-+]?$/.test(value)) {
-      const block: string[] = [];
-      const indent = match[1].length + (lines[i].trimStart().startsWith("-") ? 2 : 0);
-      while (i + 1 < lines.length && (!lines[i + 1].trim() || lines[i + 1].search(/\S/) > indent)) {
-        block.push(lines[++i]);
-      }
       const contentIndent = Math.min(...block.filter((line) => line.trim()).map((line) => line.search(/\S/)));
       commands.push(block.map((line) => line.slice(contentIndent)).join(value.startsWith(">") ? " " : "\n").trim());
     } else {
+      const continuation = block.findIndex((line) => line.trim());
+      if (continuation !== -1) {
+        throw new Error(`Unsupported multiline inline run at line ${firstContinuationLine + continuation}: ${block[continuation].trim()}`);
+      }
       commands.push(value.replace(/^(['"])(.*)\1$/, "$2"));
     }
   }
@@ -70,6 +75,22 @@ describe("publish workflow gate", () => {
 
   it.each(["run: npx tsup", "run: |\n  npx tsup", "run: >\n  npx tsup", "- run: npx tsup"])(
     "rejects an additional unknown command (%s)", (step) => {
+      expect(uncoveredCommands(`${workflow}\n${step}\n`)).toEqual(["npx tsup"]);
+    },
+  );
+
+  it.each([INSTALL, CHECK, TAG_CHECK, "npm publish --access public --dry-run", "npm publish --access public"])(
+    "rejects an unread inline continuation after %s", (command) => {
+      for (const key of ["run:", "run :"]) {
+        const fixture = `steps:\n  - ${key} ${command}\n      && npx tsup\n`;
+        expect(() => uncoveredCommands(fixture)).toThrow("Unsupported multiline inline run at line 3: && npx tsup");
+        expect(uncoveredCommands(`steps:\n  - ${key} ${command}\n`)).toEqual([]);
+      }
+    },
+  );
+
+  it.each(["run : npx tsup", "- run : npx tsup", "run : |\n  npx tsup"])(
+    "captures a run key with whitespace before the colon (%s)", (step) => {
       expect(uncoveredCommands(`${workflow}\n${step}\n`)).toEqual(["npx tsup"]);
     },
   );
