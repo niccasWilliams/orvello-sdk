@@ -23,47 +23,47 @@ export type InternalAmpReceiptAnalysisAnalyzeResponseData = {
   type: {
   value: "invoice" | "credit_note" | "receipt" | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   supplier: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   date: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   invoiceNumber: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   net: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   tax: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   gross: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   currency: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   dueDate: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
 };
   review: {
@@ -96,42 +96,42 @@ export type InternalAmpReceiptAnalysisFeedbackBody = {
   supplier?: {
   suggested: string | null;
   final: string | null;
-  source?: "xml" | "template" | "rule" | null;
+  source?: "xml" | "template" | "rule" | "model" | null;
 };
   date?: {
   suggested: string | null;
   final: string | null;
-  source?: "xml" | "template" | "rule" | null;
+  source?: "xml" | "template" | "rule" | "model" | null;
 };
   invoiceNumber?: {
   suggested: string | null;
   final: string | null;
-  source?: "xml" | "template" | "rule" | null;
+  source?: "xml" | "template" | "rule" | "model" | null;
 };
   net?: {
   suggested: string | null;
   final: string | null;
-  source?: "xml" | "template" | "rule" | null;
+  source?: "xml" | "template" | "rule" | "model" | null;
 };
   tax?: {
   suggested: string | null;
   final: string | null;
-  source?: "xml" | "template" | "rule" | null;
+  source?: "xml" | "template" | "rule" | "model" | null;
 };
   gross?: {
   suggested: string | null;
   final: string | null;
-  source?: "xml" | "template" | "rule" | null;
+  source?: "xml" | "template" | "rule" | "model" | null;
 };
   currency?: {
   suggested: string | null;
   final: string | null;
-  source?: "xml" | "template" | "rule" | null;
+  source?: "xml" | "template" | "rule" | "model" | null;
 };
   dueDate?: {
   suggested: string | null;
   final: string | null;
-  source?: "xml" | "template" | "rule" | null;
+  source?: "xml" | "template" | "rule" | "model" | null;
 };
 };
   stage?: "einvoice" | "text" | "ocr";

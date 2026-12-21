@@ -94,47 +94,47 @@ export type BookkeepingRevenuesAnalyzeReceiptResponseData = {
   type: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   supplier: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   date: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   invoiceNumber: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   net: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   tax: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   gross: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   currency: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   dueDate: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
 };
   confidence: {
@@ -177,14 +177,14 @@ export type BookkeepingRevenuesAnalyzeReceiptResponseData = {
 };
   stage?: "einvoice" | "text" | "ocr";
   sources?: {
-  supplier?: "xml" | "template" | "rule" | null;
-  date?: "xml" | "template" | "rule" | null;
-  invoiceNumber?: "xml" | "template" | "rule" | null;
-  net?: "xml" | "template" | "rule" | null;
-  tax?: "xml" | "template" | "rule" | null;
-  gross?: "xml" | "template" | "rule" | null;
-  currency?: "xml" | "template" | "rule" | null;
-  dueDate?: "xml" | "template" | "rule" | null;
+  supplier?: "xml" | "template" | "rule" | "model" | null;
+  date?: "xml" | "template" | "rule" | "model" | null;
+  invoiceNumber?: "xml" | "template" | "rule" | "model" | null;
+  net?: "xml" | "template" | "rule" | "model" | null;
+  tax?: "xml" | "template" | "rule" | "model" | null;
+  gross?: "xml" | "template" | "rule" | "model" | null;
+  currency?: "xml" | "template" | "rule" | "model" | null;
+  dueDate?: "xml" | "template" | "rule" | "model" | null;
 };
 };
   extracted: {
@@ -561,14 +561,14 @@ export type BookkeepingExpensesCommitBody = {
 };
   stage?: "einvoice" | "text" | "ocr";
   sources?: {
-  supplier?: "xml" | "template" | "rule" | null;
-  date?: "xml" | "template" | "rule" | null;
-  invoiceNumber?: "xml" | "template" | "rule" | null;
-  net?: "xml" | "template" | "rule" | null;
-  tax?: "xml" | "template" | "rule" | null;
-  gross?: "xml" | "template" | "rule" | null;
-  currency?: "xml" | "template" | "rule" | null;
-  dueDate?: "xml" | "template" | "rule" | null;
+  supplier?: "xml" | "template" | "rule" | "model" | null;
+  date?: "xml" | "template" | "rule" | "model" | null;
+  invoiceNumber?: "xml" | "template" | "rule" | "model" | null;
+  net?: "xml" | "template" | "rule" | "model" | null;
+  tax?: "xml" | "template" | "rule" | "model" | null;
+  gross?: "xml" | "template" | "rule" | "model" | null;
+  currency?: "xml" | "template" | "rule" | "model" | null;
+  dueDate?: "xml" | "template" | "rule" | "model" | null;
 };
 };
 };
@@ -624,47 +624,47 @@ export type BookkeepingExpensesAnalyzeReceiptResponseData = {
   type: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   supplier: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   date: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   invoiceNumber: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   net: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   tax: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   gross: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   currency: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
   dueDate: {
   value: string | null;
   confidence: number;
-  source: "xml" | "template" | "rule" | null;
+  source: "xml" | "template" | "rule" | "model" | null;
 };
 };
   confidence: {
@@ -707,14 +707,14 @@ export type BookkeepingExpensesAnalyzeReceiptResponseData = {
 };
   stage?: "einvoice" | "text" | "ocr";
   sources?: {
-  supplier?: "xml" | "template" | "rule" | null;
-  date?: "xml" | "template" | "rule" | null;
-  invoiceNumber?: "xml" | "template" | "rule" | null;
-  net?: "xml" | "template" | "rule" | null;
-  tax?: "xml" | "template" | "rule" | null;
-  gross?: "xml" | "template" | "rule" | null;
-  currency?: "xml" | "template" | "rule" | null;
-  dueDate?: "xml" | "template" | "rule" | null;
+  supplier?: "xml" | "template" | "rule" | "model" | null;
+  date?: "xml" | "template" | "rule" | "model" | null;
+  invoiceNumber?: "xml" | "template" | "rule" | "model" | null;
+  net?: "xml" | "template" | "rule" | "model" | null;
+  tax?: "xml" | "template" | "rule" | "model" | null;
+  gross?: "xml" | "template" | "rule" | "model" | null;
+  currency?: "xml" | "template" | "rule" | "model" | null;
+  dueDate?: "xml" | "template" | "rule" | "model" | null;
 };
 };
   extracted: {
@@ -797,14 +797,14 @@ export type BookkeepingExpensesCreateBody = {
 };
   stage?: "einvoice" | "text" | "ocr";
   sources?: {
-  supplier?: "xml" | "template" | "rule" | null;
-  date?: "xml" | "template" | "rule" | null;
-  invoiceNumber?: "xml" | "template" | "rule" | null;
-  net?: "xml" | "template" | "rule" | null;
-  tax?: "xml" | "template" | "rule" | null;
-  gross?: "xml" | "template" | "rule" | null;
-  currency?: "xml" | "template" | "rule" | null;
-  dueDate?: "xml" | "template" | "rule" | null;
+  supplier?: "xml" | "template" | "rule" | "model" | null;
+  date?: "xml" | "template" | "rule" | "model" | null;
+  invoiceNumber?: "xml" | "template" | "rule" | "model" | null;
+  net?: "xml" | "template" | "rule" | "model" | null;
+  tax?: "xml" | "template" | "rule" | "model" | null;
+  gross?: "xml" | "template" | "rule" | "model" | null;
+  currency?: "xml" | "template" | "rule" | "model" | null;
+  dueDate?: "xml" | "template" | "rule" | "model" | null;
 };
 };
 };
@@ -4250,7 +4250,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","revenues"],
       summary: "Beleg erkennen (Einnahme vorbefüllen)",
-      description: "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
+      description: "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule, model; model heisst vom Erkennungsmodell gelesen), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
       bodyContentType: "multipart/form-data",
     },
     types: null as unknown as {
@@ -4596,7 +4596,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","expenses"],
       summary: "Beleg erkennen (Ausgabe vorbefüllen)",
-      description: "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert samt Stufe (stage) und je Feld Quelle (sources) als Lernpaar an Fakturion. review.decision auto gilt nur, wenn die Firma keine aktive Ausgabe mit gleichem Lieferanten und gleicher Rechnungsnummer hat; sonst review mit reason duplicate_receipt (nicht pruefbar: duplicate_check_unavailable). Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
+      description: "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule, model; model heisst vom Erkennungsmodell gelesen), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert samt Stufe (stage) und je Feld Quelle (sources) als Lernpaar an Fakturion. review.decision auto gilt nur, wenn die Firma keine aktive Ausgabe mit gleichem Lieferanten und gleicher Rechnungsnummer hat; sonst review mit reason duplicate_receipt (nicht pruefbar: duplicate_check_unavailable). Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
       bodyContentType: "multipart/form-data",
     },
     types: null as unknown as {

@@ -51541,7 +51541,7 @@
           "revenues"
         ],
         "summary": "Beleg erkennen (Einnahme vorbefüllen)",
-        "description": "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
+        "description": "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule, model; model heisst vom Erkennungsmodell gelesen), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert als Lernpaar an Fakturion. Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -51606,7 +51606,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -51643,7 +51644,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -51680,7 +51682,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -51717,7 +51720,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -51754,7 +51758,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -51791,7 +51796,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -51828,7 +51834,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -51865,7 +51872,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -51902,7 +51910,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -52219,7 +52228,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -52234,7 +52244,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -52249,7 +52260,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -52264,7 +52276,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -52279,7 +52292,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -52294,7 +52308,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -52309,7 +52324,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -52324,7 +52340,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -54534,7 +54551,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -54549,7 +54567,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -54564,7 +54583,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -54579,7 +54599,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -54594,7 +54615,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -54609,7 +54631,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -54624,7 +54647,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -54639,7 +54663,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -55695,7 +55720,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -55710,7 +55736,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -55725,7 +55752,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -55740,7 +55768,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -55755,7 +55784,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -55770,7 +55800,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -55785,7 +55816,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -55800,7 +55832,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -56554,7 +56587,7 @@
           "expenses"
         ],
         "summary": "Beleg erkennen (Ausgabe vorbefüllen)",
-        "description": "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert samt Stufe (stage) und je Feld Quelle (sources) als Lernpaar an Fakturion. review.decision auto gilt nur, wenn die Firma keine aktive Ausgabe mit gleichem Lieferanten und gleicher Rechnungsnummer hat; sonst review mit reason duplicate_receipt (nicht pruefbar: duplicate_check_unavailable). Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
+        "description": "Erkennt einen Beleg (PDF, E-Rechnung, Foto/Scan) über Fakturion, dieselbe Erkennung wie für AMP-Dokumente, und speichert nichts. extracted enthält die Werte zum Vorbefüllen, fields je Feld value, confidence (0..1) und source (xml, template, rule, model; model heisst vom Erkennungsmodell gelesen), confidence die Zusammenfassung. receiptAnalysis beim Anlegen einer Ausgabe unverändert mitschicken (bookkeeping_expenses_create, bookkeeping_expenses_commit): Bills meldet dann Vorschlag und gespeicherten Wert samt Stufe (stage) und je Feld Quelle (sources) als Lernpaar an Fakturion. review.decision auto gilt nur, wenn die Firma keine aktive Ausgabe mit gleichem Lieferanten und gleicher Rechnungsnummer hat; sonst review mit reason duplicate_receipt (nicht pruefbar: duplicate_check_unavailable). Ist Fakturion nicht erreichbar, kommt 503 mit state retry, Retry-After und retryAfterSeconds; später erneut versuchen, das Anlegen geht ohne Erkennung. Eine endgültige Ablehnung (z.B. Datei zu groß) kommt als 4xx mit state failed.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -56619,7 +56652,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -56656,7 +56690,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -56693,7 +56728,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -56730,7 +56766,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -56767,7 +56804,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -56804,7 +56842,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -56841,7 +56880,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -56878,7 +56918,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -56915,7 +56956,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -57232,7 +57274,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -57247,7 +57290,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -57262,7 +57306,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -57277,7 +57322,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -57292,7 +57338,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -57307,7 +57354,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -57322,7 +57370,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -57337,7 +57386,8 @@
                                           "enum": [
                                             "xml",
                                             "template",
-                                            "rule"
+                                            "rule",
+                                            "model"
                                           ]
                                         },
                                         {
@@ -123807,7 +123857,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -123844,7 +123895,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -123881,7 +123933,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -123918,7 +123971,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -123955,7 +124009,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -123992,7 +124047,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -124029,7 +124085,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -124066,7 +124123,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -124103,7 +124161,8 @@
                                       "enum": [
                                         "xml",
                                         "template",
-                                        "rule"
+                                        "rule",
+                                        "model"
                                       ]
                                     },
                                     {
@@ -124651,7 +124710,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -124698,7 +124758,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -124745,7 +124806,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -124792,7 +124854,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -124839,7 +124902,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -124886,7 +124950,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -124933,7 +124998,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
@@ -124980,7 +125046,8 @@
                                 "enum": [
                                   "xml",
                                   "template",
-                                  "rule"
+                                  "rule",
+                                  "model"
                                 ]
                               },
                               {
