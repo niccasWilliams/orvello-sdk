@@ -120,6 +120,8 @@ describe("e-invoicing product via Bills (/e-invoicing)", () => {
       call: (c) => c.eInvoicing.usage.job(ID) },
     { operationId: "e_invoicing_extraction_usage_set_budget", method: "PATCH", path: "/e-invoicing/usage/extractions/budget",
       call: (c) => c.eInvoicing.usage.setBudget({ monthlyBudgetCents: null }), body: { monthlyBudgetCents: null } },
+    { operationId: "e_invoicing_peppol_status", method: "GET", path: "/e-invoicing/peppol",
+      call: (c) => c.eInvoicing.peppol.status() },
   ];
 
   // Die e_invoicing-Operationen kommen aus dem Vertrag, nicht aus einer festen Zaehlung:
@@ -136,6 +138,22 @@ describe("e-invoicing product via Bills (/e-invoicing)", () => {
     expect(new Set(typed).size, "a typed method is listed twice").toBe(typed.length);
     expect(typed.filter((op) => !known.has(op)), "typed methods whose operation left the contract").toEqual([]);
     expect(typed.length).toBeGreaterThan(0);
+  });
+
+  it("has exactly one case per typed method under client.eInvoicing", () => {
+    // Gegenrichtung zum Vertragsabgleich: eine getippte Methode ohne Fall faellt auf (Signal #20710).
+    const client = createOrvelloClient({ baseUrl: BILLS, auth: "t", fetch: async () => jsonResponse({}) });
+    const leaves = (node: Record<string, unknown>): number =>
+      Object.values(node).reduce<number>(
+        (sum, value) => sum + (typeof value === "function" ? 1 : leaves(value as Record<string, unknown>)), 0);
+    expect(leaves(client.eInvoicing as unknown as Record<string, unknown>)).toBe(cases.length);
+  });
+
+  it("returns the Peppol state of the own tenant unchanged", async () => {
+    const state = { available: true, participants: [{ id: ID, participantId: "0204:991-1234", status: "registered" as const,
+      approvalUrl: null, reason: null, createdAt: "2026-12-16T08:00:00.000Z", updatedAt: "2026-12-16T08:00:00.000Z" }] };
+    const client = createOrvelloClient({ baseUrl: BILLS, auth: "t", fetch: async () => jsonResponse({ success: true, data: state }) });
+    await expect(client.eInvoicing.peppol.status()).resolves.toEqual(state);
   });
 
   it.each(contractOps)("$operationId is callable through client.call at the Bills address with the bearer credential", async ({ operationId, method, path }) => {

@@ -353,10 +353,13 @@ const usage = await orvello.eInvoicing.usage.current();      // this month
 await orvello.eInvoicing.usage.history({ months: 6 });
 await orvello.eInvoicing.usage.job(job.id);
 await orvello.eInvoicing.usage.setBudget({ monthlyBudgetCents: 5000 }); // admin only, null lifts the limit
+
+// Peppol of the own tenant; show nothing while `available` is false.
+const peppol = await orvello.eInvoicing.peppol.status();
 ```
 Reads need `invoices:read`, writes `invoices:write`. Uploads start a paid recognition and are
 not retried automatically (pass `{ maxRetries }` to opt in). Every call goes to orvello only.
-Available from SDK 0.7.36.
+Available from SDK 0.7.36, `peppol.status` from the release after 0.8.3.
 
 ---
 
