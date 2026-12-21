@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.5 - 2026-12-21
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- Vertragsinhalt geaendert, Oberflaeche gleich geblieben
+
 ## 0.8.4 - 2026-12-21
 
 - Neu: Schritt `credential-scopes` im Preflight auf dem Bearer-Kanal mit OAuth2-Client. Er vergleicht die angeforderten Scopes (`auth.scope`) mit dem `scope`-Feld der Token-Antwort; fehlt ein Scope, scheitert der Schritt mit `Fehlende Scopes: …` und steht in `problems`. Eine Token-Antwort ohne `scope` gilt als voll gewaehrt (RFC 6749 5.1, `granted: null`). Mit fertigem Token wird der Schritt als uebersprungen gemeldet (TSK-000472 #7733).
