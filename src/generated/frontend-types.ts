@@ -95,7 +95,7 @@ export type PfInsightKind = 'amount_changed' | 'recurring_gone' | 'charge_overdu
 export type PfInsightStatus = 'open' | 'accepted' | 'dismissed' | 'resolved';
 export type PfInsightSeverity = 'info' | 'warn' | 'critical';
 export type PfAllocationKind = 'percent' | 'fixed' | 'remainder';
-export type ExpenseVatTreatmentSource = 'receipt' | 'supplier_profile' | 'platform_rule';
+export type ExpenseVatTreatmentSource = 'receipt' | 'supplier_profile' | 'platform_rule' | 'platform_assumption';
 
 // ============================================================================
 // BASE APP TYPES (schema.ts)
@@ -7348,6 +7348,8 @@ export type FeeTreatmentTargetDto = | { kind: "provider"; paymentAccountId: numb
 
 export type FeeTreatmentSourceDto = | { kind: "entry"; entryId: number; scopeKey: string; validFrom: string }
   | { kind: "platform_default"; rule: string }
+  /** Annahme der Plattform (vorsichtige Variante, nicht bestaetigt); `rule` ist die Fassung. */
+  | { kind: "platform_assumption"; rule: string }
   | { kind: "none" };
 
 export type FeeTreatmentEntryDto = {
@@ -7402,8 +7404,14 @@ export type FeeTreatmentAccountDto = {
 export type FeeTreatmentRecommendationDto = {
   provider: PaymentProvider | null;
   recommendedTreatment: FeeVatTreatment | null;
-  status: "unconfirmed" | "confirmed";
+  /**
+   * confirmed: amtlich belegt. assumption: Rechtslage nicht belegt, die Plattform rechnet die
+   * vorsichtige Variante und kennzeichnet den Beleg. unconfirmed: keine Aussage.
+   */
+  status: "unconfirmed" | "assumption" | "confirmed";
   note: string;
+  /** Nur bei einer Annahme: die andere vertretbare Behandlung. */
+  counterPosition: { treatment: FeeVatTreatment; note: string } | null;
 };
 
 export type FeeTreatmentOverviewDto = {
@@ -7419,6 +7427,8 @@ export type FeeTreatmentOverviewDto = {
     openPoints: string[];
     items: FeeTreatmentRecommendationDto[];
   };
+  /** Schalter der Firma (fee.platform_assumption): auto bucht die Annahme, suggest laesst warten. */
+  assumptionMode: "auto" | "suggest";
   accountFeeDefault: { feeVatTreatment: FeeVatTreatment; feeVatRate: string; rule: string; basis: string };
   /** Firmenvorgabe Kontogebuehren (Konten ohne Anbieter ohne eigenen Eintrag). */
   companyAccountFee: FeeTreatmentRowDto;
@@ -7826,11 +7836,21 @@ export type SupplierRuleBasisDto = {
 export type ExpenseTreatmentBasisDto = {
   expenseId: number;
   vatTreatment: VatTreatment | null;
-  /** receipt: am Beleg gesetzt; supplier_profile: aus dem Profil; platform_rule: Regel zum Sitz; null: ohne Herkunft (Altbestand oder offen). */
-  source: "receipt" | "supplier_profile" | "platform_rule" | null;
+  /**
+   * receipt: am Beleg gesetzt; supplier_profile: aus dem Profil; platform_rule: Regel zum Sitz;
+   * platform_assumption: Gebuehrenbeleg, mit der Annahme der Plattform gebucht (nicht bestaetigt);
+   * null: ohne Herkunft (Altbestand, Vorgabe der Firma fuer Gebuehren, oder offen).
+   */
+  source: "receipt" | "supplier_profile" | "platform_rule" | "platform_assumption" | null;
   supplier: { id: number; name: string; country: string | null; location: SupplierLocationDto } | null;
   /** Bei platform_rule: Fassung, Begruendung und Quellen. Die Regel ist amtlich belegt (confirmed), keine Annahme. */
   rule: (SupplierRuleBasisDto & { status: "confirmed" }) | null;
+  /**
+   * Bei platform_assumption: die Annahme mit Fassung, Begruendung, Gegenposition und Quellen der
+   * offenen Rechtsfrage. Eine Annahme ist nie bestaetigt; umgestellt wird sie ueber einen Eintrag der
+   * Gebuehrenbehandlung mit Gueltig-ab (payments/fee-treatments).
+   */
+  assumption: (SupplierRuleBasisDto & { status: "assumption"; counterPosition: { treatment: FeeVatTreatment; note: string } | null }) | null;
   /** Beleg ohne Behandlung, den die Regel abdeckt: der Vorschlag (annehmen ueber das Nachziehen des Lieferanten oder am Beleg). */
   suggestion: SupplierRuleBasisDto | null;
   /**

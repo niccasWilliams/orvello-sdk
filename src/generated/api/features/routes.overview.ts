@@ -880,6 +880,82 @@ export type OverviewTasksResponseData = {
 };
 export type OverviewTasksResponse = import("../types").ApiEnvelope<OverviewTasksResponseData>;
 
+export type OverviewOpenCasesParams = undefined;
+export type OverviewOpenCasesQuery = {
+
+};
+export type OverviewOpenCasesBody = undefined;
+export type OverviewOpenCasesResponseData = {
+  companyId: number;
+  asOf: string;
+  cases: Array<{
+  key: string;
+  source: "fee_assumption" | "supplier_untreated" | "gesamtumsatz_assumption" | "iap_import_skipped";
+  status: "assumption" | "open";
+  question: string;
+  treatment: string | null;
+  reason: string;
+  counterPosition: string | null;
+  ruleVersionId: string | null;
+  sources: Array<{
+  norm: string;
+  url: string;
+  retrievedAt: string;
+  covers: string;
+}>;
+  documents: {
+  count: number;
+  refs: Array<{
+  type: "expense" | "revenue" | "invoice" | "iap_import";
+  id: number;
+}>;
+  refsComplete: boolean;
+  earliestDate: string | null;
+  latestDate: string | null;
+};
+  amount: {
+  currency: string;
+  amount: string;
+} | null;
+  worstCase: {
+  currency: string;
+  amount: string;
+  note: string;
+} | null;
+}>;
+  totals: {
+  assumptions: number;
+  open: number;
+  documents: number;
+  worstCase: Array<{
+  currency: string;
+  amount: string;
+}>;
+};
+  rulePoints: Array<{
+  rule: string;
+  title: string;
+  ruleVersionId: string;
+  validFrom: string;
+  validTo: string | null;
+  point: string;
+  sources: Array<{
+  norm: string;
+  url: string;
+  retrievedAt: string;
+  covers: string;
+}>;
+}>;
+  unavailable: Array<{
+  source: string;
+  reason: {
+  code: string;
+  message: string;
+};
+}>;
+};
+export type OverviewOpenCasesResponse = import("../types").ApiEnvelope<OverviewOpenCasesResponseData>;
+
 export type OverviewSearchParams = undefined;
 export type OverviewSearchQuery = {
   q: string;
@@ -981,6 +1057,25 @@ export const apiRoutes_overview = {
       body: OverviewTasksBody;
       response: OverviewTasksResponse;
       responseData: OverviewTasksResponseData;
+    },
+  },
+  // Contract source: explicit
+  "overview_open_cases": {
+    method: "GET",
+    path: "/overview/open-cases",
+    auth: {"type":"frontend_bearer_http"},
+    meta: {
+      tags: ["overview"],
+      summary: "Annahmen und offene Fälle",
+      description: "Worauf die Zahlen der aktiven Firma heute beruhen, ohne dass es amtlich belegt ist: Annahmen (die Plattform hat eine vorsichtige Behandlung gewählt, etwa Gebühren von Zahlungsanbietern oder Einnahmen im Gesamtumsatz nach § 19 Abs. 2 UStG) und offene Fälle (Belege ohne Steuerbehandlung, nicht gebuchte App-Store-Auszahlungen). Je Eintrag: Frage in Klartext, gewählte Behandlung, Grund, Gegenposition, Quelle, betroffene Belege mit Anzahl und der Betrag im schlimmsten Fall. rulePoints nennt die offenen Punkte der geltenden Steuerregeln; sie gelten für jede Firma. Quellen, die nicht gelesen werden konnten, stehen mit Grund in unavailable. Die Liste erzeugt keine Aufgabe. Ohne Firmenauswahl 409 NO_COMPANY_SELECTED.",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: OverviewOpenCasesParams;
+      query: OverviewOpenCasesQuery;
+      body: OverviewOpenCasesBody;
+      response: OverviewOpenCasesResponse;
+      responseData: OverviewOpenCasesResponseData;
     },
   },
   // Contract source: explicit

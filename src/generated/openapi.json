@@ -97879,6 +97879,440 @@
         "x-transport": "either"
       }
     },
+    "/overview/open-cases": {
+      "get": {
+        "operationId": "overview_open_cases",
+        "tags": [
+          "overview"
+        ],
+        "summary": "Annahmen und offene Fälle",
+        "description": "Worauf die Zahlen der aktiven Firma heute beruhen, ohne dass es amtlich belegt ist: Annahmen (die Plattform hat eine vorsichtige Behandlung gewählt, etwa Gebühren von Zahlungsanbietern oder Einnahmen im Gesamtumsatz nach § 19 Abs. 2 UStG) und offene Fälle (Belege ohne Steuerbehandlung, nicht gebuchte App-Store-Auszahlungen). Je Eintrag: Frage in Klartext, gewählte Behandlung, Grund, Gegenposition, Quelle, betroffene Belege mit Anzahl und der Betrag im schlimmsten Fall. rulePoints nennt die offenen Punkte der geltenden Steuerregeln; sie gelten für jede Firma. Quellen, die nicht gelesen werden konnten, stehen mit Grund in unavailable. Die Liste erzeugt keine Aufgabe. Ohne Firmenauswahl 409 NO_COMPANY_SELECTED.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "companyId": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "asOf": {
+                              "type": "string"
+                            },
+                            "cases": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "string",
+                                    "enum": [
+                                      "fee_assumption",
+                                      "supplier_untreated",
+                                      "gesamtumsatz_assumption",
+                                      "iap_import_skipped"
+                                    ]
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "enum": [
+                                      "assumption",
+                                      "open"
+                                    ]
+                                  },
+                                  "question": {
+                                    "type": "string"
+                                  },
+                                  "treatment": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "reason": {
+                                    "type": "string"
+                                  },
+                                  "counterPosition": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "ruleVersionId": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "sources": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "norm": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string"
+                                        },
+                                        "retrievedAt": {
+                                          "type": "string"
+                                        },
+                                        "covers": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "norm",
+                                        "url",
+                                        "retrievedAt",
+                                        "covers"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "documents": {
+                                    "type": "object",
+                                    "properties": {
+                                      "count": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "refs": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "expense",
+                                                "revenue",
+                                                "invoice",
+                                                "iap_import"
+                                              ]
+                                            },
+                                            "id": {
+                                              "type": "integer",
+                                              "minimum": -9007199254740991,
+                                              "maximum": 9007199254740991
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "id"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "refsComplete": {
+                                        "type": "boolean"
+                                      },
+                                      "earliestDate": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "latestDate": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "count",
+                                      "refs",
+                                      "refsComplete",
+                                      "earliestDate",
+                                      "latestDate"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "amount": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "currency": {
+                                            "type": "string"
+                                          },
+                                          "amount": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "currency",
+                                          "amount"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "worstCase": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "currency": {
+                                            "type": "string"
+                                          },
+                                          "amount": {
+                                            "type": "string"
+                                          },
+                                          "note": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "currency",
+                                          "amount",
+                                          "note"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "source",
+                                  "status",
+                                  "question",
+                                  "treatment",
+                                  "reason",
+                                  "counterPosition",
+                                  "ruleVersionId",
+                                  "sources",
+                                  "documents",
+                                  "amount",
+                                  "worstCase"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "totals": {
+                              "type": "object",
+                              "properties": {
+                                "assumptions": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "open": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "documents": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "worstCase": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "currency": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "currency",
+                                      "amount"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "assumptions",
+                                "open",
+                                "documents",
+                                "worstCase"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "rulePoints": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "rule": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "ruleVersionId": {
+                                    "type": "string"
+                                  },
+                                  "validFrom": {
+                                    "type": "string"
+                                  },
+                                  "validTo": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "point": {
+                                    "type": "string"
+                                  },
+                                  "sources": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "norm": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string"
+                                        },
+                                        "retrievedAt": {
+                                          "type": "string"
+                                        },
+                                        "covers": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "norm",
+                                        "url",
+                                        "retrievedAt",
+                                        "covers"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "rule",
+                                  "title",
+                                  "ruleVersionId",
+                                  "validFrom",
+                                  "validTo",
+                                  "point",
+                                  "sources"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "unavailable": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "type": "object",
+                                    "properties": {
+                                      "code": {
+                                        "type": "string"
+                                      },
+                                      "message": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "code",
+                                      "message"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "source",
+                                  "reason"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "companyId",
+                            "asOf",
+                            "cases",
+                            "totals",
+                            "rulePoints",
+                            "unavailable"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either"
+      }
+    },
     "/overview/search": {
       "get": {
         "operationId": "overview_search",
@@ -106548,7 +106982,7 @@
               "minLength": 2,
               "maxLength": 80,
               "pattern": "^[a-z0-9._-]+$",
-              "description": "Eindeutiger Entscheidungsschluessel. Erlaubte Keys (Allowlist): 'vat.regime' (Werte: 'kleinunternehmer' | 'regelbesteuert'), 'vat.regime.auto_switch_consent' (Wert: { enabled: boolean } – opt-in fuer automatische Regime-Umstellung bei Grenzwert-Ueberschreitung), 'supplier.platform_rule' (Wert: { mode: 'auto' | 'suggest' } – bestaetigte Lieferantenregel von selbst anwenden oder nur vorschlagen; ohne Entscheidung gilt 'auto'), 'vat.kleinunternehmer_13b_return.hint' (Wert: { mode: 'on' | 'off' } – Hinweis auf die Voranmeldung nach § 18 Abs. 4a in der Aufgabenliste), 'vat.eu_b2c_threshold.mode' (Wert: { mode: 'threshold' | 'destination' } – EU-weite 10 000-EUR-Schwelle fuer Privatkunden in anderen EU-Laendern; ohne Entscheidung gilt 'threshold'). Andere Keys werden mit 400 abgelehnt. Provider-Fee-Einstellungen: PUT /accounts/:id/fee-vat-treatment."
+              "description": "Eindeutiger Entscheidungsschluessel. Erlaubte Keys (Allowlist): 'vat.regime' (Werte: 'kleinunternehmer' | 'regelbesteuert'), 'vat.regime.auto_switch_consent' (Wert: { enabled: boolean } – opt-in fuer automatische Regime-Umstellung bei Grenzwert-Ueberschreitung), 'supplier.platform_rule' (Wert: { mode: 'auto' | 'suggest' } – bestaetigte Lieferantenregel von selbst anwenden oder nur vorschlagen; ohne Entscheidung gilt 'auto'), 'vat.kleinunternehmer_13b_return.hint' (Wert: { mode: 'on' | 'off' } – Hinweis auf die Voranmeldung nach § 18 Abs. 4a in der Aufgabenliste), 'vat.eu_b2c_threshold.mode' (Wert: { mode: 'threshold' | 'destination' } – EU-weite 10 000-EUR-Schwelle fuer Privatkunden in anderen EU-Laendern; ohne Entscheidung gilt 'threshold'), 'fee.platform_assumption' (Wert: { mode: 'auto' | 'suggest' } – Anbietergebuehren ohne eigene Vorgabe mit der Annahme der Plattform buchen oder warten lassen; ohne Entscheidung gilt 'auto'). Andere Keys werden mit 400 abgelehnt. Provider-Fee-Einstellungen: PUT /accounts/:id/fee-vat-treatment."
             }
           }
         ],
@@ -106560,7 +106994,7 @@
                 "type": "object",
                 "properties": {
                   "value": {
-                    "description": "Der Entscheidungswert. Haengt vom decisionKey ab: vat.regime → { regime: 'kleinunternehmer' | 'regelbesteuert' } | vat.regime.auto_switch_consent → { enabled: true | false } (true = System darf bei §19-Grenzwert-Ueberschreitung automatisch umstellen) | supplier.platform_rule → { mode: 'auto' | 'suggest' } (auto = Belege ohne eigene Behandlung und ohne Lieferantenprofil bekommen die bestaetigte Regel zum Sitz des Lieferanten, suggest = sie bleiben offen und die Regel steht als Vorschlag im Nachziehen) | vat.kleinunternehmer_13b_return.hint → { mode: 'on' | 'off' } | vat.eu_b2c_threshold.mode → { mode: 'threshold' | 'destination' } (threshold = unter 10 000 EUR im Vorjahr und im laufenden Jahr deutsche Behandlung; destination = Verzicht erklaert oder in mehreren EU-Laendern ansaessig, Rechnungen an EU-Privatkunden bleiben gesperrt)."
+                    "description": "Der Entscheidungswert. Haengt vom decisionKey ab: vat.regime → { regime: 'kleinunternehmer' | 'regelbesteuert' } | vat.regime.auto_switch_consent → { enabled: true | false } (true = System darf bei §19-Grenzwert-Ueberschreitung automatisch umstellen) | supplier.platform_rule → { mode: 'auto' | 'suggest' } (auto = Belege ohne eigene Behandlung und ohne Lieferantenprofil bekommen die bestaetigte Regel zum Sitz des Lieferanten, suggest = sie bleiben offen und die Regel steht als Vorschlag im Nachziehen) | vat.kleinunternehmer_13b_return.hint → { mode: 'on' | 'off' } | vat.eu_b2c_threshold.mode → { mode: 'threshold' | 'destination' } (threshold = unter 10 000 EUR im Vorjahr und im laufenden Jahr deutsche Behandlung; destination = Verzicht erklaert oder in mehreren EU-Laendern ansaessig, Rechnungen an EU-Privatkunden bleiben gesperrt) | fee.platform_assumption → { mode: 'auto' | 'suggest' } (auto = eine Anbietergebuehr ohne Vorgabe der Firma wird mit der vorsichtigen Annahme der Plattform gebucht und am Beleg als Annahme gekennzeichnet, suggest = sie wartet auf die Vorgabe der Firma)."
                   },
                   "note": {
                     "description": "Optionale Begruendung/Notiz zur Entscheidung (z.B. 'Steuerberater-Empfehlung vom 01.01.2025'). Wird im Audit-Log gespeichert.",

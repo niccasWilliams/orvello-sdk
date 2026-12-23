@@ -528,6 +528,7 @@ export const ROUTE_INDEX: Readonly<Record<string, RouteIndexEntry>> = {
   "oauth2_token": ["POST", "/oauth/token", "n", "public", 0],
   "overview_bookkeeping": ["GET", "/overview/bookkeeping", "b", "frontend_bearer_http", 2],
   "overview_home": ["GET", "/overview/home", "b", "frontend_bearer_http", 2],
+  "overview_open_cases": ["GET", "/overview/open-cases", "b", "frontend_bearer_http", 2],
   "overview_search": ["GET", "/overview/search", "b", "frontend_bearer_http", 2],
   "overview_tasks": ["GET", "/overview/tasks", "b", "frontend_bearer_http", 2],
   "overview_tax": ["GET", "/overview/tax", "b", "frontend_bearer_http", 2],
