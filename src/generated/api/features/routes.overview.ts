@@ -1010,7 +1010,7 @@ export const apiRoutes_overview = {
     meta: {
       tags: ["overview"],
       summary: "Buchhaltungs-Übersicht in einem Aufruf",
-      description: "Ergebnis mit den größten Einnahme- und Ausgabekategorien, Monatsverlauf, größte Lieferanten, Kennzahlen des Anlagenspiegels, Buchungssperre, Abschluss-Bereitschaft, die Zahl offener Gebührenvorschläge, die Umsatzsteuerlage (vat, wie in GET /overview/home) und der Zahlungsabgleich der Firma (reconciliation; closing.readiness.unallocatedPaymentsCount gilt dagegen nur für den Sperrzeitraum). Die aktive Firma des Benutzers gilt; ohne Auswahl 409 NO_COMPANY_SELECTED. Jeder Teil kommt als { data, reason }: fehlt das Recht (PERMISSION_DENIED, restricted_cost_centers) oder fällt ein Teil aus, ist data null und reason nennt den Grund, der Rest wird geliefert. Beträge im Format ihrer Quelle, je Währung getrennt.",
+      description: "Ergebnis mit den größten Einnahme- und Ausgabekategorien, Monatsverlauf, größte Lieferanten, Kennzahlen des Anlagenspiegels, Buchungssperre, Abschluss-Bereitschaft, die Zahl offener Gebührenvorschläge, die Umsatzsteuerlage (vat, wie in GET /overview/home) und der Zahlungsabgleich der Firma (reconciliation; closing.readiness.unallocatedPaymentsCount zählt dieselben offenen Zahlungen ohne Zeitraum). Die aktive Firma des Benutzers gilt; ohne Auswahl 409 NO_COMPANY_SELECTED. Jeder Teil kommt als { data, reason }: fehlt das Recht (PERMISSION_DENIED, restricted_cost_centers) oder fällt ein Teil aus, ist data null und reason nennt den Grund, der Rest wird geliefert. Beträge im Format ihrer Quelle, je Währung getrennt.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
