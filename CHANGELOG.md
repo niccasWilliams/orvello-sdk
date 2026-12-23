@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.6 - 2026-12-23
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: SupplierRuleBasisDto, ExpenseTreatmentBasisDto, BookkeepingReportsVatKleinunternehmerReturnsParams, BookkeepingReportsVatKleinunternehmerReturnsQuery, BookkeepingReportsVatKleinunternehmerReturnsBody, BookkeepingReportsVatKleinunternehmerReturnsResponseData, BookkeepingReportsVatKleinunternehmerReturnsResponse, BookkeepingReportsVatEuB2cThresholdParams (+14)
+
 ## 0.8.5 - 2026-12-21
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).

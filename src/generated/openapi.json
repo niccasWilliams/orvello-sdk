@@ -65233,6 +65233,1102 @@
         ]
       }
     },
+    "/bookkeeping/reports/vat/kleinunternehmer-returns": {
+      "get": {
+        "operationId": "bookkeeping_reports_vat_kleinunternehmer_returns",
+        "tags": [
+          "bookkeeping",
+          "reports"
+        ],
+        "summary": "Voranmeldungen eines Kleinunternehmers mit § 13b-Steuer",
+        "description": "Ein Kleinunternehmer, der Steuer nach § 13b schuldet, gibt für genau diese Zeiträume eine Voranmeldung und dazu die Jahreserklärung ab (§ 18 Abs. 4a, § 19 Abs. 1 Satz 2 UStG). Liefert je betroffenem Zeitraum Betrag, Kennzahlen und Frist. Die Plattform übermittelt nichts; `markedDone` ist ein Vermerk der Firma, kein Meldenachweis.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "companyId": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "asOf": {
+                              "type": "string"
+                            },
+                            "hint": {
+                              "type": "string",
+                              "enum": [
+                                "on",
+                                "off"
+                              ]
+                            },
+                            "transmitted": {
+                              "type": "boolean",
+                              "const": false
+                            },
+                            "entries": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "advance",
+                                      "annual"
+                                    ]
+                                  },
+                                  "year": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "quarter": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "month": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "startDate": {
+                                    "type": "string"
+                                  },
+                                  "endDate": {
+                                    "type": "string"
+                                  },
+                                  "figures": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kz46": {
+                                        "type": "string"
+                                      },
+                                      "kz47": {
+                                        "type": "string"
+                                      },
+                                      "kz84": {
+                                        "type": "string"
+                                      },
+                                      "kz85": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "kz46",
+                                      "kz47",
+                                      "kz84",
+                                      "kz85"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "taxAmount": {
+                                    "type": "string"
+                                  },
+                                  "dueDate": {
+                                    "type": "string"
+                                  },
+                                  "dueStatus": {
+                                    "type": "string",
+                                    "enum": [
+                                      "running",
+                                      "upcoming",
+                                      "due_soon",
+                                      "overdue"
+                                    ]
+                                  },
+                                  "markedDone": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "at": {
+                                            "type": "string"
+                                          },
+                                          "by": {
+                                            "anyOf": [
+                                              {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "note": {
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          },
+                                          "taxAmount": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "at",
+                                          "by",
+                                          "note",
+                                          "taxAmount"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "changedSinceMark": {
+                                    "type": "boolean"
+                                  },
+                                  "ruleVersionId": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "kind",
+                                  "year",
+                                  "quarter",
+                                  "month",
+                                  "startDate",
+                                  "endDate",
+                                  "figures",
+                                  "taxAmount",
+                                  "dueDate",
+                                  "dueStatus",
+                                  "markedDone",
+                                  "changedSinceMark",
+                                  "ruleVersionId"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "open": {
+                              "type": "object",
+                              "properties": {
+                                "count": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "overdue": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "taxAmount": {
+                                  "type": "string"
+                                },
+                                "nextDueDate": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "count",
+                                "overdue",
+                                "taxAmount",
+                                "nextDueDate"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "rule": {
+                              "type": "object",
+                              "properties": {
+                                "rule": {
+                                  "type": "string"
+                                },
+                                "versions": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "sources": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "norm": {
+                                              "type": "string"
+                                            },
+                                            "url": {
+                                              "type": "string"
+                                            },
+                                            "retrievedAt": {
+                                              "type": "string"
+                                            },
+                                            "covers": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "norm",
+                                            "url",
+                                            "retrievedAt",
+                                            "covers"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "openPoints": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "sources",
+                                      "openPoints"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "rule",
+                                "versions"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "companyId",
+                            "asOf",
+                            "hint",
+                            "transmitted",
+                            "entries",
+                            "open",
+                            "rule"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
+    "/bookkeeping/reports/vat/eu-b2c-threshold": {
+      "get": {
+        "operationId": "bookkeeping_reports_vat_eu_b2c_threshold",
+        "tags": [
+          "bookkeeping",
+          "reports"
+        ],
+        "summary": "Stand der EU-weiten 10.000-EUR-Schwelle für Privatkunden in anderen EU-Ländern",
+        "description": "Fernverkäufe und elektronische Leistungen an Privatkunden in anderen EU-Ländern sind bis 10.000 EUR netto im Vorjahr und im laufenden Jahr im Inland zu versteuern (§ 3a Abs. 5 Satz 3, § 3c Abs. 4 UStG). Liefert die Summen beider Jahre (ausgestellt und Entwürfe getrennt), die erreichte Warnstufe (60, 80, 90 %) und ob die Schwelle überschritten ist. Darüber liegt der Leistungsort im Land des Kunden; solche Rechnungen erstellt die Buchhaltung nicht (422 EU_B2C_OSS_NOT_SUPPORTED), eine OSS-Meldung gibt es nicht. Schalter je Firma: PUT /managing-companies/vat-settings/:companyId/decisions/vat.eu_b2c_threshold.mode.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "companyId": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "asOf": {
+                              "type": "string"
+                            },
+                            "year": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "threshold": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "mode": {
+                              "type": "string",
+                              "enum": [
+                                "threshold",
+                                "destination"
+                              ]
+                            },
+                            "place": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "domestic",
+                                    "destination"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "reason": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "under_threshold",
+                                    "previous_year_exceeded",
+                                    "current_year_exceeded",
+                                    "firm_setting"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "level": {
+                              "anyOf": [
+                                {
+                                  "anyOf": [
+                                    {
+                                      "type": "number",
+                                      "const": 60
+                                    },
+                                    {
+                                      "type": "number",
+                                      "const": 80
+                                    },
+                                    {
+                                      "type": "number",
+                                      "const": 90
+                                    },
+                                    {
+                                      "type": "string",
+                                      "const": "exceeded"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "percent": {
+                              "type": "number"
+                            },
+                            "previousYear": {
+                              "type": "object",
+                              "properties": {
+                                "year": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "issued": {
+                                  "type": "string"
+                                },
+                                "drafts": {
+                                  "type": "string"
+                                },
+                                "exceeded": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "year",
+                                "issued",
+                                "drafts",
+                                "exceeded"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "currentYear": {
+                              "type": "object",
+                              "properties": {
+                                "year": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "issued": {
+                                  "type": "string"
+                                },
+                                "drafts": {
+                                  "type": "string"
+                                },
+                                "electronicServices": {
+                                  "type": "string"
+                                },
+                                "distanceSales": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "year",
+                                "issued",
+                                "drafts",
+                                "electronicServices",
+                                "distanceSales"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "nextInvoice": {
+                              "type": "object",
+                              "properties": {
+                                "place": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "domestic",
+                                        "destination"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "remaining": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "place",
+                                "remaining"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "unrecognizedCountries": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "net": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "value",
+                                  "net"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "ossFiling": {
+                              "type": "boolean",
+                              "const": false
+                            },
+                            "rule": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "rule": {
+                                      "type": "string"
+                                    },
+                                    "versionId": {
+                                      "type": "string"
+                                    },
+                                    "sources": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "norm": {
+                                            "type": "string"
+                                          },
+                                          "url": {
+                                            "type": "string"
+                                          },
+                                          "retrievedAt": {
+                                            "type": "string"
+                                          },
+                                          "covers": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "norm",
+                                          "url",
+                                          "retrievedAt",
+                                          "covers"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "openPoints": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rule",
+                                    "versionId",
+                                    "sources",
+                                    "openPoints"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "companyId",
+                            "asOf",
+                            "year",
+                            "threshold",
+                            "mode",
+                            "place",
+                            "reason",
+                            "level",
+                            "percent",
+                            "previousYear",
+                            "currentYear",
+                            "nextInvoice",
+                            "unrecognizedCountries",
+                            "ossFiling",
+                            "rule"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
+    "/bookkeeping/reports/vat/kleinunternehmer-returns/:periodKey/done": {
+      "put": {
+        "operationId": "bookkeeping_reports_vat_kleinunternehmer_return_done",
+        "tags": [
+          "bookkeeping",
+          "reports"
+        ],
+        "summary": "Zeitraum als erledigt vermerken oder Vermerk zurücknehmen",
+        "description": "Vermerkt einen abgelaufenen Zeitraum als erledigt (`done: true`) oder nimmt den Vermerk zurück. Der Vermerk gilt für den Betrag zum Zeitpunkt des Vermerks; ändert sich der Betrag, ist der Zeitraum wieder offen. Es wird nichts an das Finanzamt übermittelt.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "companyId": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "asOf": {
+                              "type": "string"
+                            },
+                            "hint": {
+                              "type": "string",
+                              "enum": [
+                                "on",
+                                "off"
+                              ]
+                            },
+                            "transmitted": {
+                              "type": "boolean",
+                              "const": false
+                            },
+                            "entries": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "advance",
+                                      "annual"
+                                    ]
+                                  },
+                                  "year": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "quarter": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "month": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "startDate": {
+                                    "type": "string"
+                                  },
+                                  "endDate": {
+                                    "type": "string"
+                                  },
+                                  "figures": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kz46": {
+                                        "type": "string"
+                                      },
+                                      "kz47": {
+                                        "type": "string"
+                                      },
+                                      "kz84": {
+                                        "type": "string"
+                                      },
+                                      "kz85": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "kz46",
+                                      "kz47",
+                                      "kz84",
+                                      "kz85"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "taxAmount": {
+                                    "type": "string"
+                                  },
+                                  "dueDate": {
+                                    "type": "string"
+                                  },
+                                  "dueStatus": {
+                                    "type": "string",
+                                    "enum": [
+                                      "running",
+                                      "upcoming",
+                                      "due_soon",
+                                      "overdue"
+                                    ]
+                                  },
+                                  "markedDone": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "at": {
+                                            "type": "string"
+                                          },
+                                          "by": {
+                                            "anyOf": [
+                                              {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "note": {
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          },
+                                          "taxAmount": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "at",
+                                          "by",
+                                          "note",
+                                          "taxAmount"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "changedSinceMark": {
+                                    "type": "boolean"
+                                  },
+                                  "ruleVersionId": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "kind",
+                                  "year",
+                                  "quarter",
+                                  "month",
+                                  "startDate",
+                                  "endDate",
+                                  "figures",
+                                  "taxAmount",
+                                  "dueDate",
+                                  "dueStatus",
+                                  "markedDone",
+                                  "changedSinceMark",
+                                  "ruleVersionId"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "open": {
+                              "type": "object",
+                              "properties": {
+                                "count": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "overdue": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "taxAmount": {
+                                  "type": "string"
+                                },
+                                "nextDueDate": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "count",
+                                "overdue",
+                                "taxAmount",
+                                "nextDueDate"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "rule": {
+                              "type": "object",
+                              "properties": {
+                                "rule": {
+                                  "type": "string"
+                                },
+                                "versions": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "sources": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "norm": {
+                                              "type": "string"
+                                            },
+                                            "url": {
+                                              "type": "string"
+                                            },
+                                            "retrievedAt": {
+                                              "type": "string"
+                                            },
+                                            "covers": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "norm",
+                                            "url",
+                                            "retrievedAt",
+                                            "covers"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "openPoints": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "sources",
+                                      "openPoints"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "rule",
+                                "versions"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "companyId",
+                            "asOf",
+                            "hint",
+                            "transmitted",
+                            "entries",
+                            "open",
+                            "rule"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "periodKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}(-Q[1-4]|-(0[1-9]|1[0-2]))?$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "done": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "done"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
     "/bookkeeping/reports/vat/ustva": {
       "get": {
         "operationId": "bookkeeping_reports_vat_ustva",
@@ -82957,7 +84053,7 @@
           "suppliers"
         ],
         "summary": "Lieferanten mit Steuerprofil",
-        "description": "Alle Lieferanten der Firma mit Land, USt-IdNr., Schreibweisen, heute geltender Behandlung, Verlauf (Gueltig-ab, ersetzte Eintraege), Hinweis je Sitz (nicht bestaetigt) und Belegzahlen (ohne Behandlung, aus dem Profil, am Beleg gesetzt).",
+        "description": "Alle Lieferanten der Firma mit Land, USt-IdNr., Schreibweisen, heute geltender Behandlung, Verlauf (Gueltig-ab, ersetzte Eintraege), Empfehlung je Sitz (bestaetigt mit Quelle oder offen) und Belegzahlen (ohne Behandlung, aus dem Profil, von der Regel zum Sitz, am Beleg gesetzt).",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -83372,6 +84468,88 @@
             }
           }
         },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
+    "/bookkeeping/suppliers/expenses/:id/treatment-basis": {
+      "get": {
+        "operationId": "suppliers_expense_treatment_basis",
+        "tags": [
+          "bookkeeping",
+          "suppliers"
+        ],
+        "summary": "Warum ein Eingangsbeleg so behandelt ist",
+        "description": "Herkunft der Steuerbehandlung eines Belegs (id = Ausgabe): am Beleg gesetzt, aus dem Profil des Lieferanten oder von der bestaetigten Regel zum Sitz, dann mit Regelfassung, Begruendung und amtlicher Quelle. Fuer einen Beleg ohne Behandlung steht der Vorschlag der Regel da oder der Grund, warum sie nichts sagt (kein Lieferant, Sitz unbekannt, Ware, ausgewiesene Steuer). ruleMode ist die Einstellung der Firma (PUT /managing-companies/vat-settings/:companyId/decisions/supplier.platform_rule).",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {},
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
         "security": [
           {
             "frontendBearer": []
@@ -96173,7 +97351,8 @@
                                       "tax_year_steps",
                                       "invoices_due_soon",
                                       "invoices_draft",
-                                      "period_close_ready"
+                                      "period_close_ready",
+                                      "vat_return_13b_due"
                                     ]
                                   },
                                   "urgency": {
@@ -96552,6 +97731,35 @@
                                             },
                                             "required": [
                                               "lockedUntil"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "kind",
+                                          "filter"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "type": "string",
+                                            "const": "vat_returns_13b"
+                                          },
+                                          "filter": {
+                                            "type": "object",
+                                            "properties": {
+                                              "periodKeys": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            },
+                                            "required": [
+                                              "periodKeys"
                                             ],
                                             "additionalProperties": false
                                           }
@@ -96950,6 +98158,49 @@
                             "note": {
                               "type": "string"
                             },
+                            "formatSource": {
+                              "type": "object",
+                              "properties": {
+                                "header": {
+                                  "type": "string"
+                                },
+                                "bookingBatch": {
+                                  "type": "string"
+                                },
+                                "sampleData": {
+                                  "type": "string"
+                                },
+                                "retrievedAt": {
+                                  "type": "string"
+                                },
+                                "headerVersion": {
+                                  "type": "string"
+                                },
+                                "bookingBatchCategory": {
+                                  "type": "string"
+                                },
+                                "bookingBatchFormatVersion": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "header",
+                                "bookingBatch",
+                                "sampleData",
+                                "retrievedAt",
+                                "headerVersion",
+                                "bookingBatchCategory",
+                                "bookingBatchFormatVersion"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "profileSource": {
+                              "type": "string",
+                              "enum": [
+                                "company",
+                                "default"
+                              ]
+                            },
                             "scope": {
                               "type": "object",
                               "properties": {
@@ -97025,6 +98276,8 @@
                             "skrOptions",
                             "format",
                             "note",
+                            "formatSource",
+                            "profileSource",
                             "scope",
                             "profileRevision",
                             "profiles"
@@ -97066,7 +98319,7 @@
           "datev"
         ],
         "summary": "DATEV-Stapel prüfen",
-        "description": "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto mit Lieferant und Belegnummer (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. Fachliche Sperren kommen als 422 wie beim Download.",
+        "description": "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto mit Lieferant und Belegnummer (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. profileSource sagt, ob das gespeicherte Firmenprofil oder die Vorbelegung gerechnet hat; placeholders nennt dann Berater- und Mandantennummer als Platzhalter, die Konten als Annahme und jeden Sonderfall, der ohne Steuerschlüssel gebucht ist. Fachliche Sperren kommen als 422 wie beim Download.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -97111,6 +98364,42 @@
                             },
                             "sourceFingerprint": {
                               "type": "string"
+                            },
+                            "profileSource": {
+                              "type": "string",
+                              "enum": [
+                                "company",
+                                "default"
+                              ]
+                            },
+                            "placeholders": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "field": {
+                                    "type": "string",
+                                    "enum": [
+                                      "advisorNumber",
+                                      "clientNumber",
+                                      "accounts",
+                                      "taxKeys"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "note": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "field",
+                                  "value",
+                                  "note"
+                                ],
+                                "additionalProperties": false
+                              }
                             },
                             "scope": {
                               "type": "object",
@@ -97292,6 +98581,8 @@
                             "profileRevision",
                             "effectiveProfileRevision",
                             "sourceFingerprint",
+                            "profileSource",
+                            "placeholders",
                             "scope",
                             "skr",
                             "rowCount",
@@ -97399,7 +98690,7 @@
           "datev"
         ],
         "summary": "DATEV Buchungsstapel herunterladen",
-        "description": "Generiert und liefert einen DATEV-kompatiblen Buchungsstapel (Format EXTF, Version 12) als CSV. EÜR-Buchungsjournal (euer_cash_journal_v2): bestätigte Einnahmen, abzugsfähige und nicht abzugsfähige Ausgaben, aktivierte Anschaffungen und Kapitalbewegungen mit Geldfluss, je Zahlung am Zahlungstag. Ohne AfA und offene Posten. Konten und Sonderfall-Schlüssel aus versioniertem Firmenprofil. Query-Parameter: year (Pflicht), month (optional, 1-12), skr (optional, muss Firmenprofil entsprechen), profileRevision (optional, aktuellste Fassung), from/to (optionale Tage innerhalb des Zeitraums).",
+        "description": "Generiert und liefert einen Buchungsstapel im DATEV-Format (EXTF, Header 700, Formatversion 13) als CSV; jeder Stapel wird vor der Ausgabe gegen die DATEV-Formatbeschreibung geprüft (sonst DATEV_FORMAT_INVALID). Ohne gespeichertes Firmenprofil rechnet der Export mit einer Vorbelegung: Berater- und Mandantennummer sind Platzhalter (1001 und 1), die Konten eine Annahme, Sonderfälle stehen ohne Steuerberechnung (BU 40). Erkennbar an X-Datev-Profile-Source: default, X-Datev-Placeholders, der Bezeichnung und der Anwendungsinformation in der Kopfzeile. EÜR-Buchungsjournal (euer_cash_journal_v2): bestätigte Einnahmen, abzugsfähige und nicht abzugsfähige Ausgaben, aktivierte Anschaffungen und Kapitalbewegungen mit Geldfluss, je Zahlung am Zahlungstag. Ohne AfA und offene Posten. Konten und Sonderfall-Schlüssel aus versioniertem Firmenprofil. Query-Parameter: year (Pflicht), month (optional, 1-12), skr (optional, muss Firmenprofil entsprechen; ohne Profil Kontenrahmen der Vorbelegung, Standard skr03), profileRevision (optional, aktuellste Fassung), from/to (optionale Tage innerhalb des Zeitraums).",
         "responses": {
           "200": {
             "description": "Binary response",
@@ -98587,6 +99878,472 @@
                                 "additionalProperties": false
                               }
                             },
+                            "defaults": {
+                              "type": "object",
+                              "properties": {
+                                "skr03": {
+                                  "type": "object",
+                                  "properties": {
+                                    "skr": {
+                                      "type": "string",
+                                      "enum": [
+                                        "skr03",
+                                        "skr04"
+                                      ]
+                                    },
+                                    "advisorNumber": {
+                                      "type": "string",
+                                      "pattern": "^[1-9]\\d{3,6}$"
+                                    },
+                                    "clientNumber": {
+                                      "type": "string",
+                                      "pattern": "^[1-9]\\d{0,4}$"
+                                    },
+                                    "accountLength": {
+                                      "type": "integer",
+                                      "minimum": 4,
+                                      "maximum": 8
+                                    },
+                                    "cashAccount": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 99999999
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "clearingAccount": {
+                                      "default": null,
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 99999999
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "moneyAccounts": {
+                                      "maxItems": 500,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "paymentAccountId": {
+                                            "type": "integer",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "account": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 99999999
+                                          }
+                                        },
+                                        "required": [
+                                          "paymentAccountId",
+                                          "account"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "accounts": {
+                                      "maxItems": 500,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "direction": {
+                                            "type": "string",
+                                            "enum": [
+                                              "revenue",
+                                              "expense",
+                                              "expense_non_deductible",
+                                              "asset"
+                                            ]
+                                          },
+                                          "category": {
+                                            "type": "string",
+                                            "maxLength": 80,
+                                            "pattern": "^[a-z_]+$"
+                                          },
+                                          "taxCase": {
+                                            "type": "string",
+                                            "enum": [
+                                              "sales_19",
+                                              "sales_7",
+                                              "input_19",
+                                              "input_7",
+                                              "no_deduction",
+                                              "sales_eu_supply",
+                                              "sales_eu_service",
+                                              "sales_export",
+                                              "sales_not_taxable_abroad",
+                                              "sales_exempt",
+                                              "sales_reverse_charge",
+                                              "reverse_charge_19",
+                                              "reverse_charge_7",
+                                              "reverse_charge_no_deduction_19",
+                                              "reverse_charge_no_deduction_7"
+                                            ]
+                                          },
+                                          "account": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 99999999
+                                          },
+                                          "automaticTax": {
+                                            "type": "boolean"
+                                          },
+                                          "taxKey": {
+                                            "default": null,
+                                            "anyOf": [
+                                              {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 9999
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "direction",
+                                          "category",
+                                          "taxCase",
+                                          "account",
+                                          "automaticTax"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "privateAccounts": {
+                                      "default": {
+                                        "withdrawal": null,
+                                        "deposit": null
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "withdrawal": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "deposit": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    },
+                                    "fxDifferenceAccounts": {
+                                      "default": {
+                                        "gain": null,
+                                        "loss": null
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "gain": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "loss": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "skr",
+                                    "advisorNumber",
+                                    "clientNumber",
+                                    "accountLength",
+                                    "cashAccount",
+                                    "moneyAccounts",
+                                    "accounts"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "skr04": {
+                                  "type": "object",
+                                  "properties": {
+                                    "skr": {
+                                      "type": "string",
+                                      "enum": [
+                                        "skr03",
+                                        "skr04"
+                                      ]
+                                    },
+                                    "advisorNumber": {
+                                      "type": "string",
+                                      "pattern": "^[1-9]\\d{3,6}$"
+                                    },
+                                    "clientNumber": {
+                                      "type": "string",
+                                      "pattern": "^[1-9]\\d{0,4}$"
+                                    },
+                                    "accountLength": {
+                                      "type": "integer",
+                                      "minimum": 4,
+                                      "maximum": 8
+                                    },
+                                    "cashAccount": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 99999999
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "clearingAccount": {
+                                      "default": null,
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 99999999
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "moneyAccounts": {
+                                      "maxItems": 500,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "paymentAccountId": {
+                                            "type": "integer",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "account": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 99999999
+                                          }
+                                        },
+                                        "required": [
+                                          "paymentAccountId",
+                                          "account"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "accounts": {
+                                      "maxItems": 500,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "direction": {
+                                            "type": "string",
+                                            "enum": [
+                                              "revenue",
+                                              "expense",
+                                              "expense_non_deductible",
+                                              "asset"
+                                            ]
+                                          },
+                                          "category": {
+                                            "type": "string",
+                                            "maxLength": 80,
+                                            "pattern": "^[a-z_]+$"
+                                          },
+                                          "taxCase": {
+                                            "type": "string",
+                                            "enum": [
+                                              "sales_19",
+                                              "sales_7",
+                                              "input_19",
+                                              "input_7",
+                                              "no_deduction",
+                                              "sales_eu_supply",
+                                              "sales_eu_service",
+                                              "sales_export",
+                                              "sales_not_taxable_abroad",
+                                              "sales_exempt",
+                                              "sales_reverse_charge",
+                                              "reverse_charge_19",
+                                              "reverse_charge_7",
+                                              "reverse_charge_no_deduction_19",
+                                              "reverse_charge_no_deduction_7"
+                                            ]
+                                          },
+                                          "account": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 99999999
+                                          },
+                                          "automaticTax": {
+                                            "type": "boolean"
+                                          },
+                                          "taxKey": {
+                                            "default": null,
+                                            "anyOf": [
+                                              {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 9999
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "direction",
+                                          "category",
+                                          "taxCase",
+                                          "account",
+                                          "automaticTax"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "privateAccounts": {
+                                      "default": {
+                                        "withdrawal": null,
+                                        "deposit": null
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "withdrawal": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "deposit": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    },
+                                    "fxDifferenceAccounts": {
+                                      "default": {
+                                        "gain": null,
+                                        "loss": null
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "gain": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "loss": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "skr",
+                                    "advisorNumber",
+                                    "clientNumber",
+                                    "accountLength",
+                                    "cashAccount",
+                                    "moneyAccounts",
+                                    "accounts"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "skr03",
+                                "skr04"
+                              ],
+                              "additionalProperties": false
+                            },
                             "paymentAccounts": {
                               "type": "array",
                               "items": {
@@ -98736,6 +100493,7 @@
                             "revision",
                             "canManage",
                             "history",
+                            "defaults",
                             "paymentAccounts",
                             "categories",
                             "taxCases"
@@ -99086,6 +100844,472 @@
                                 "additionalProperties": false
                               }
                             },
+                            "defaults": {
+                              "type": "object",
+                              "properties": {
+                                "skr03": {
+                                  "type": "object",
+                                  "properties": {
+                                    "skr": {
+                                      "type": "string",
+                                      "enum": [
+                                        "skr03",
+                                        "skr04"
+                                      ]
+                                    },
+                                    "advisorNumber": {
+                                      "type": "string",
+                                      "pattern": "^[1-9]\\d{3,6}$"
+                                    },
+                                    "clientNumber": {
+                                      "type": "string",
+                                      "pattern": "^[1-9]\\d{0,4}$"
+                                    },
+                                    "accountLength": {
+                                      "type": "integer",
+                                      "minimum": 4,
+                                      "maximum": 8
+                                    },
+                                    "cashAccount": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 99999999
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "clearingAccount": {
+                                      "default": null,
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 99999999
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "moneyAccounts": {
+                                      "maxItems": 500,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "paymentAccountId": {
+                                            "type": "integer",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "account": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 99999999
+                                          }
+                                        },
+                                        "required": [
+                                          "paymentAccountId",
+                                          "account"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "accounts": {
+                                      "maxItems": 500,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "direction": {
+                                            "type": "string",
+                                            "enum": [
+                                              "revenue",
+                                              "expense",
+                                              "expense_non_deductible",
+                                              "asset"
+                                            ]
+                                          },
+                                          "category": {
+                                            "type": "string",
+                                            "maxLength": 80,
+                                            "pattern": "^[a-z_]+$"
+                                          },
+                                          "taxCase": {
+                                            "type": "string",
+                                            "enum": [
+                                              "sales_19",
+                                              "sales_7",
+                                              "input_19",
+                                              "input_7",
+                                              "no_deduction",
+                                              "sales_eu_supply",
+                                              "sales_eu_service",
+                                              "sales_export",
+                                              "sales_not_taxable_abroad",
+                                              "sales_exempt",
+                                              "sales_reverse_charge",
+                                              "reverse_charge_19",
+                                              "reverse_charge_7",
+                                              "reverse_charge_no_deduction_19",
+                                              "reverse_charge_no_deduction_7"
+                                            ]
+                                          },
+                                          "account": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 99999999
+                                          },
+                                          "automaticTax": {
+                                            "type": "boolean"
+                                          },
+                                          "taxKey": {
+                                            "default": null,
+                                            "anyOf": [
+                                              {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 9999
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "direction",
+                                          "category",
+                                          "taxCase",
+                                          "account",
+                                          "automaticTax"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "privateAccounts": {
+                                      "default": {
+                                        "withdrawal": null,
+                                        "deposit": null
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "withdrawal": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "deposit": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    },
+                                    "fxDifferenceAccounts": {
+                                      "default": {
+                                        "gain": null,
+                                        "loss": null
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "gain": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "loss": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "skr",
+                                    "advisorNumber",
+                                    "clientNumber",
+                                    "accountLength",
+                                    "cashAccount",
+                                    "moneyAccounts",
+                                    "accounts"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "skr04": {
+                                  "type": "object",
+                                  "properties": {
+                                    "skr": {
+                                      "type": "string",
+                                      "enum": [
+                                        "skr03",
+                                        "skr04"
+                                      ]
+                                    },
+                                    "advisorNumber": {
+                                      "type": "string",
+                                      "pattern": "^[1-9]\\d{3,6}$"
+                                    },
+                                    "clientNumber": {
+                                      "type": "string",
+                                      "pattern": "^[1-9]\\d{0,4}$"
+                                    },
+                                    "accountLength": {
+                                      "type": "integer",
+                                      "minimum": 4,
+                                      "maximum": 8
+                                    },
+                                    "cashAccount": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 99999999
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "clearingAccount": {
+                                      "default": null,
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 99999999
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "moneyAccounts": {
+                                      "maxItems": 500,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "paymentAccountId": {
+                                            "type": "integer",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "account": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 99999999
+                                          }
+                                        },
+                                        "required": [
+                                          "paymentAccountId",
+                                          "account"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "accounts": {
+                                      "maxItems": 500,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "direction": {
+                                            "type": "string",
+                                            "enum": [
+                                              "revenue",
+                                              "expense",
+                                              "expense_non_deductible",
+                                              "asset"
+                                            ]
+                                          },
+                                          "category": {
+                                            "type": "string",
+                                            "maxLength": 80,
+                                            "pattern": "^[a-z_]+$"
+                                          },
+                                          "taxCase": {
+                                            "type": "string",
+                                            "enum": [
+                                              "sales_19",
+                                              "sales_7",
+                                              "input_19",
+                                              "input_7",
+                                              "no_deduction",
+                                              "sales_eu_supply",
+                                              "sales_eu_service",
+                                              "sales_export",
+                                              "sales_not_taxable_abroad",
+                                              "sales_exempt",
+                                              "sales_reverse_charge",
+                                              "reverse_charge_19",
+                                              "reverse_charge_7",
+                                              "reverse_charge_no_deduction_19",
+                                              "reverse_charge_no_deduction_7"
+                                            ]
+                                          },
+                                          "account": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 99999999
+                                          },
+                                          "automaticTax": {
+                                            "type": "boolean"
+                                          },
+                                          "taxKey": {
+                                            "default": null,
+                                            "anyOf": [
+                                              {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 9999
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "direction",
+                                          "category",
+                                          "taxCase",
+                                          "account",
+                                          "automaticTax"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "privateAccounts": {
+                                      "default": {
+                                        "withdrawal": null,
+                                        "deposit": null
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "withdrawal": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "deposit": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    },
+                                    "fxDifferenceAccounts": {
+                                      "default": {
+                                        "gain": null,
+                                        "loss": null
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "gain": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "loss": {
+                                          "default": null,
+                                          "anyOf": [
+                                            {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 99999999
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "skr",
+                                    "advisorNumber",
+                                    "clientNumber",
+                                    "accountLength",
+                                    "cashAccount",
+                                    "moneyAccounts",
+                                    "accounts"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "skr03",
+                                "skr04"
+                              ],
+                              "additionalProperties": false
+                            },
                             "paymentAccounts": {
                               "type": "array",
                               "items": {
@@ -99235,6 +101459,7 @@
                             "revision",
                             "canManage",
                             "history",
+                            "defaults",
                             "paymentAccounts",
                             "categories",
                             "taxCases"
@@ -100055,6 +102280,13 @@
                                       "unclear"
                                     ]
                                   },
+                                  "basis": {
+                                    "type": "string",
+                                    "enum": [
+                                      "source",
+                                      "assumption"
+                                    ]
+                                  },
                                   "rule": {
                                     "type": "string"
                                   },
@@ -100072,8 +102304,159 @@
                                   "received",
                                   "entgelt",
                                   "status",
+                                  "basis",
                                   "rule",
                                   "reason"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "assumptions": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "rule": {
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "type": "string"
+                                  },
+                                  "counterPosition": {
+                                    "type": "string"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "entgelt": {
+                                    "type": "number"
+                                  },
+                                  "sources": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "norm": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string"
+                                        },
+                                        "retrievedAt": {
+                                          "type": "string"
+                                        },
+                                        "covers": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "norm",
+                                        "url",
+                                        "retrievedAt",
+                                        "covers"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "rule",
+                                  "reason",
+                                  "counterPosition",
+                                  "count",
+                                  "entgelt",
+                                  "sources"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "kinds": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "category": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "treatment": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "enum": [
+                                      "included",
+                                      "excluded",
+                                      "unclear"
+                                    ]
+                                  },
+                                  "basis": {
+                                    "type": "string",
+                                    "enum": [
+                                      "source",
+                                      "assumption"
+                                    ]
+                                  },
+                                  "rule": {
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "type": "string"
+                                  },
+                                  "counterPosition": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "sources": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "norm": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string"
+                                        },
+                                        "retrievedAt": {
+                                          "type": "string"
+                                        },
+                                        "covers": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "norm",
+                                        "url",
+                                        "retrievedAt",
+                                        "covers"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "category",
+                                  "treatment",
+                                  "label",
+                                  "status",
+                                  "basis",
+                                  "rule",
+                                  "reason",
+                                  "counterPosition",
+                                  "sources"
                                 ],
                                 "additionalProperties": false
                               }
@@ -100179,6 +102562,8 @@
                             "unclear",
                             "upperBound",
                             "lines",
+                            "assumptions",
+                            "kinds",
                             "warnings",
                             "sourceFingerprint",
                             "limits"
@@ -104163,7 +106548,7 @@
               "minLength": 2,
               "maxLength": 80,
               "pattern": "^[a-z0-9._-]+$",
-              "description": "Eindeutiger Entscheidungsschluessel. Erlaubte Keys (Allowlist): 'vat.regime' (Werte: 'kleinunternehmer' | 'regelbesteuert'), 'vat.regime.auto_switch_consent' (Wert: { enabled: boolean } – opt-in fuer automatische Regime-Umstellung bei Grenzwert-Ueberschreitung). Andere Keys werden mit 400 abgelehnt. Provider-Fee-Einstellungen: PUT /accounts/:id/fee-vat-treatment."
+              "description": "Eindeutiger Entscheidungsschluessel. Erlaubte Keys (Allowlist): 'vat.regime' (Werte: 'kleinunternehmer' | 'regelbesteuert'), 'vat.regime.auto_switch_consent' (Wert: { enabled: boolean } – opt-in fuer automatische Regime-Umstellung bei Grenzwert-Ueberschreitung), 'supplier.platform_rule' (Wert: { mode: 'auto' | 'suggest' } – bestaetigte Lieferantenregel von selbst anwenden oder nur vorschlagen; ohne Entscheidung gilt 'auto'), 'vat.kleinunternehmer_13b_return.hint' (Wert: { mode: 'on' | 'off' } – Hinweis auf die Voranmeldung nach § 18 Abs. 4a in der Aufgabenliste), 'vat.eu_b2c_threshold.mode' (Wert: { mode: 'threshold' | 'destination' } – EU-weite 10 000-EUR-Schwelle fuer Privatkunden in anderen EU-Laendern; ohne Entscheidung gilt 'threshold'). Andere Keys werden mit 400 abgelehnt. Provider-Fee-Einstellungen: PUT /accounts/:id/fee-vat-treatment."
             }
           }
         ],
@@ -104175,7 +106560,7 @@
                 "type": "object",
                 "properties": {
                   "value": {
-                    "description": "Der Entscheidungswert. Haengt vom decisionKey ab: vat.regime → { regime: 'kleinunternehmer' | 'regelbesteuert' } | vat.regime.auto_switch_consent → { enabled: true | false } (true = System darf bei §19-Grenzwert-Ueberschreitung automatisch umstellen)."
+                    "description": "Der Entscheidungswert. Haengt vom decisionKey ab: vat.regime → { regime: 'kleinunternehmer' | 'regelbesteuert' } | vat.regime.auto_switch_consent → { enabled: true | false } (true = System darf bei §19-Grenzwert-Ueberschreitung automatisch umstellen) | supplier.platform_rule → { mode: 'auto' | 'suggest' } (auto = Belege ohne eigene Behandlung und ohne Lieferantenprofil bekommen die bestaetigte Regel zum Sitz des Lieferanten, suggest = sie bleiben offen und die Regel steht als Vorschlag im Nachziehen) | vat.kleinunternehmer_13b_return.hint → { mode: 'on' | 'off' } | vat.eu_b2c_threshold.mode → { mode: 'threshold' | 'destination' } (threshold = unter 10 000 EUR im Vorjahr und im laufenden Jahr deutsche Behandlung; destination = Verzicht erklaert oder in mehreren EU-Laendern ansaessig, Rechnungen an EU-Privatkunden bleiben gesperrt)."
                   },
                   "note": {
                     "description": "Optionale Begruendung/Notiz zur Entscheidung (z.B. 'Steuerberater-Empfehlung vom 01.01.2025'). Wird im Audit-Log gespeichert.",
@@ -104219,7 +106604,7 @@
           "vat-settings"
         ],
         "summary": "Steuerliche Handlungshinweise abrufen",
-        "description": "Gibt alle aktiven (und aufgeloesten) Steuerhinweise zurueck, die eine explizite User-Entscheidung erfordern. Das System trifft KEINE automatischen Steuerentscheidungen – Alerts signalisieren nur, dass der User handeln muss. Frontend-Flow: (1) activeCount > 0 → Badge/Banner anzeigen. (2) Jeden Alert mit active=true anzeigen: title + message direkt verwendbar als Benachrichtigungstext. (3) Hat ein Alert requiredDecision != null → 'Jetzt entscheiden'-Button anzeigen:     requiredDecision.endpoint = exakter API-Pfad fuer PUT /decisions/:decisionKey,     requiredDecision.suggestedValue = empfohlener value-Wert (direkt uebergeben),     requiredDecision.currentValue = aktuell gesetzter Wert. (4) Nach User-Klick: PUT /managing-companies/vat-settings/:companyId/decisions/:decisionKey aufrufen,     dann diesen Endpoint erneut aufrufen um Badge zu aktualisieren. Aktuell implementierte Alerts: • vat.regime.current_year_exceeded – §19 UStG laufendes Jahr >= 100k → sofortige Umstellung auf regelbesteuert erforderlich. • vat.regime.previous_year_exceeded – §19 UStG Vorjahr > 25k → Umstellung auf regelbesteuert empfohlen.   metadata.autoSwitchEnabled zeigt ob User auto_switch_consent bereits aktiviert hat. activeCount = Anzahl noch ungeloester aktiver Alerts (sinnvoll fuer Badge/Dot im Frontend).",
+        "description": "Gibt alle aktiven (und aufgeloesten) Steuerhinweise zurueck, die eine explizite User-Entscheidung erfordern. Das System trifft KEINE automatischen Steuerentscheidungen – Alerts signalisieren nur, dass der User handeln muss. Frontend-Flow: (1) activeCount > 0 → Badge/Banner anzeigen. (2) Jeden Alert mit active=true anzeigen: title + message direkt verwendbar als Benachrichtigungstext. (3) Hat ein Alert requiredDecision != null → 'Jetzt entscheiden'-Button anzeigen:     requiredDecision.endpoint = exakter API-Pfad fuer PUT /decisions/:decisionKey,     requiredDecision.suggestedValue = empfohlener value-Wert (direkt uebergeben),     requiredDecision.currentValue = aktuell gesetzter Wert. (4) Nach User-Klick: PUT /managing-companies/vat-settings/:companyId/decisions/:decisionKey aufrufen,     dann diesen Endpoint erneut aufrufen um Badge zu aktualisieren. Aktuell implementierte Alerts: • vat.regime.current_year_exceeded – §19 UStG laufendes Jahr >= 100k → sofortige Umstellung auf regelbesteuert erforderlich. • vat.regime.previous_year_exceeded – §19 UStG Vorjahr > 25k → Umstellung auf regelbesteuert empfohlen.   metadata.autoSwitchEnabled zeigt ob User auto_switch_consent bereits aktiviert hat. • vat.regime.next_year_limit_warning / vat.regime.current_year_limit_warning – 60, 80 oder 90 % einer Grenze erreicht (metadata.level, metadata.percent), ohne requiredDecision. • vat.regime.next_year_limit_exceeded – Vorjahresgrenze im laufenden Jahr ueberschritten: ab dem Folgejahr Regelbesteuerung. • vat.regime.current_year_depends_on_unclear / vat.regime.previous_year_depends_on_unclear – Grenze nur mit nicht eingeordneten Einnahmen ueberschritten: einordnen, kein automatischer Wechsel. • vat.eu_b2c_threshold.warning – 60, 80 oder 90 % der EU-weiten 10.000-EUR-Schwelle fuer Privatkunden in anderen EU-Laendern erreicht (metadata.level). • vat.eu_b2c_threshold.exceeded – Schwelle im Vorjahr oder im laufenden Jahr ueberschritten: Rechnungen an EU-Privatkunden sind gesperrt, es wird nichts gemeldet. Stand: GET /bookkeeping/reports/vat/eu-b2c-threshold. activeCount = Anzahl noch ungeloester aktiver Alerts (sinnvoll fuer Badge/Dot im Frontend).",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -116293,6 +118678,472 @@
                                             "additionalProperties": false
                                           }
                                         },
+                                        "defaults": {
+                                          "type": "object",
+                                          "properties": {
+                                            "skr03": {
+                                              "type": "object",
+                                              "properties": {
+                                                "skr": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "skr03",
+                                                    "skr04"
+                                                  ]
+                                                },
+                                                "advisorNumber": {
+                                                  "type": "string",
+                                                  "pattern": "^[1-9]\\d{3,6}$"
+                                                },
+                                                "clientNumber": {
+                                                  "type": "string",
+                                                  "pattern": "^[1-9]\\d{0,4}$"
+                                                },
+                                                "accountLength": {
+                                                  "type": "integer",
+                                                  "minimum": 4,
+                                                  "maximum": 8
+                                                },
+                                                "cashAccount": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "integer",
+                                                      "minimum": 1,
+                                                      "maximum": 99999999
+                                                    },
+                                                    {
+                                                      "type": "null"
+                                                    }
+                                                  ]
+                                                },
+                                                "clearingAccount": {
+                                                  "default": null,
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "integer",
+                                                      "minimum": 1,
+                                                      "maximum": 99999999
+                                                    },
+                                                    {
+                                                      "type": "null"
+                                                    }
+                                                  ]
+                                                },
+                                                "moneyAccounts": {
+                                                  "maxItems": 500,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "paymentAccountId": {
+                                                        "type": "integer",
+                                                        "exclusiveMinimum": 0,
+                                                        "maximum": 9007199254740991
+                                                      },
+                                                      "account": {
+                                                        "type": "integer",
+                                                        "minimum": 1,
+                                                        "maximum": 99999999
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "paymentAccountId",
+                                                      "account"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                },
+                                                "accounts": {
+                                                  "maxItems": 500,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "direction": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "revenue",
+                                                          "expense",
+                                                          "expense_non_deductible",
+                                                          "asset"
+                                                        ]
+                                                      },
+                                                      "category": {
+                                                        "type": "string",
+                                                        "maxLength": 80,
+                                                        "pattern": "^[a-z_]+$"
+                                                      },
+                                                      "taxCase": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "sales_19",
+                                                          "sales_7",
+                                                          "input_19",
+                                                          "input_7",
+                                                          "no_deduction",
+                                                          "sales_eu_supply",
+                                                          "sales_eu_service",
+                                                          "sales_export",
+                                                          "sales_not_taxable_abroad",
+                                                          "sales_exempt",
+                                                          "sales_reverse_charge",
+                                                          "reverse_charge_19",
+                                                          "reverse_charge_7",
+                                                          "reverse_charge_no_deduction_19",
+                                                          "reverse_charge_no_deduction_7"
+                                                        ]
+                                                      },
+                                                      "account": {
+                                                        "type": "integer",
+                                                        "minimum": 1,
+                                                        "maximum": 99999999
+                                                      },
+                                                      "automaticTax": {
+                                                        "type": "boolean"
+                                                      },
+                                                      "taxKey": {
+                                                        "default": null,
+                                                        "anyOf": [
+                                                          {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "maximum": 9999
+                                                          },
+                                                          {
+                                                            "type": "null"
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "direction",
+                                                      "category",
+                                                      "taxCase",
+                                                      "account",
+                                                      "automaticTax"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                },
+                                                "privateAccounts": {
+                                                  "default": {
+                                                    "withdrawal": null,
+                                                    "deposit": null
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "withdrawal": {
+                                                      "default": null,
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 99999999
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    },
+                                                    "deposit": {
+                                                      "default": null,
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 99999999
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "additionalProperties": false
+                                                },
+                                                "fxDifferenceAccounts": {
+                                                  "default": {
+                                                    "gain": null,
+                                                    "loss": null
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "gain": {
+                                                      "default": null,
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 99999999
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    },
+                                                    "loss": {
+                                                      "default": null,
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 99999999
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "skr",
+                                                "advisorNumber",
+                                                "clientNumber",
+                                                "accountLength",
+                                                "cashAccount",
+                                                "moneyAccounts",
+                                                "accounts"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "skr04": {
+                                              "type": "object",
+                                              "properties": {
+                                                "skr": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "skr03",
+                                                    "skr04"
+                                                  ]
+                                                },
+                                                "advisorNumber": {
+                                                  "type": "string",
+                                                  "pattern": "^[1-9]\\d{3,6}$"
+                                                },
+                                                "clientNumber": {
+                                                  "type": "string",
+                                                  "pattern": "^[1-9]\\d{0,4}$"
+                                                },
+                                                "accountLength": {
+                                                  "type": "integer",
+                                                  "minimum": 4,
+                                                  "maximum": 8
+                                                },
+                                                "cashAccount": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "integer",
+                                                      "minimum": 1,
+                                                      "maximum": 99999999
+                                                    },
+                                                    {
+                                                      "type": "null"
+                                                    }
+                                                  ]
+                                                },
+                                                "clearingAccount": {
+                                                  "default": null,
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "integer",
+                                                      "minimum": 1,
+                                                      "maximum": 99999999
+                                                    },
+                                                    {
+                                                      "type": "null"
+                                                    }
+                                                  ]
+                                                },
+                                                "moneyAccounts": {
+                                                  "maxItems": 500,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "paymentAccountId": {
+                                                        "type": "integer",
+                                                        "exclusiveMinimum": 0,
+                                                        "maximum": 9007199254740991
+                                                      },
+                                                      "account": {
+                                                        "type": "integer",
+                                                        "minimum": 1,
+                                                        "maximum": 99999999
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "paymentAccountId",
+                                                      "account"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                },
+                                                "accounts": {
+                                                  "maxItems": 500,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "direction": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "revenue",
+                                                          "expense",
+                                                          "expense_non_deductible",
+                                                          "asset"
+                                                        ]
+                                                      },
+                                                      "category": {
+                                                        "type": "string",
+                                                        "maxLength": 80,
+                                                        "pattern": "^[a-z_]+$"
+                                                      },
+                                                      "taxCase": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "sales_19",
+                                                          "sales_7",
+                                                          "input_19",
+                                                          "input_7",
+                                                          "no_deduction",
+                                                          "sales_eu_supply",
+                                                          "sales_eu_service",
+                                                          "sales_export",
+                                                          "sales_not_taxable_abroad",
+                                                          "sales_exempt",
+                                                          "sales_reverse_charge",
+                                                          "reverse_charge_19",
+                                                          "reverse_charge_7",
+                                                          "reverse_charge_no_deduction_19",
+                                                          "reverse_charge_no_deduction_7"
+                                                        ]
+                                                      },
+                                                      "account": {
+                                                        "type": "integer",
+                                                        "minimum": 1,
+                                                        "maximum": 99999999
+                                                      },
+                                                      "automaticTax": {
+                                                        "type": "boolean"
+                                                      },
+                                                      "taxKey": {
+                                                        "default": null,
+                                                        "anyOf": [
+                                                          {
+                                                            "type": "integer",
+                                                            "minimum": 1,
+                                                            "maximum": 9999
+                                                          },
+                                                          {
+                                                            "type": "null"
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "direction",
+                                                      "category",
+                                                      "taxCase",
+                                                      "account",
+                                                      "automaticTax"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                },
+                                                "privateAccounts": {
+                                                  "default": {
+                                                    "withdrawal": null,
+                                                    "deposit": null
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "withdrawal": {
+                                                      "default": null,
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 99999999
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    },
+                                                    "deposit": {
+                                                      "default": null,
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 99999999
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "additionalProperties": false
+                                                },
+                                                "fxDifferenceAccounts": {
+                                                  "default": {
+                                                    "gain": null,
+                                                    "loss": null
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "gain": {
+                                                      "default": null,
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 99999999
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    },
+                                                    "loss": {
+                                                      "default": null,
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 99999999
+                                                        },
+                                                        {
+                                                          "type": "null"
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "skr",
+                                                "advisorNumber",
+                                                "clientNumber",
+                                                "accountLength",
+                                                "cashAccount",
+                                                "moneyAccounts",
+                                                "accounts"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "skr03",
+                                            "skr04"
+                                          ],
+                                          "additionalProperties": false
+                                        },
                                         "paymentAccounts": {
                                           "type": "array",
                                           "items": {
@@ -116442,6 +119293,7 @@
                                         "revision",
                                         "canManage",
                                         "history",
+                                        "defaults",
                                         "paymentAccounts",
                                         "categories",
                                         "taxCases"
@@ -133427,7 +136279,8 @@
                 "billing_overage_pull_max_events",
                 "dunning_global_base_rate_bgb_247",
                 "dunning_payment_reminder_enabled",
-                "dunning_payment_reminder_after_days"
+                "dunning_payment_reminder_after_days",
+                "legal_source_watch_reported"
               ]
             }
           }

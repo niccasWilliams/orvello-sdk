@@ -47,6 +47,64 @@ export type ManagingCompaniesDatevProfilesGetResponseData = {
 };
 };
 }>;
+  defaults: {
+  skr03: {
+  skr: "skr03" | "skr04";
+  advisorNumber: string;
+  clientNumber: string;
+  accountLength: number;
+  cashAccount: number | null;
+  clearingAccount?: number | null;
+  moneyAccounts: Array<{
+  paymentAccountId: number;
+  account: number;
+}>;
+  accounts: Array<{
+  direction: "revenue" | "expense" | "expense_non_deductible" | "asset";
+  category: string;
+  taxCase: "sales_19" | "sales_7" | "input_19" | "input_7" | "no_deduction" | "sales_eu_supply" | "sales_eu_service" | "sales_export" | "sales_not_taxable_abroad" | "sales_exempt" | "sales_reverse_charge" | "reverse_charge_19" | "reverse_charge_7" | "reverse_charge_no_deduction_19" | "reverse_charge_no_deduction_7";
+  account: number;
+  automaticTax: boolean;
+  taxKey?: number | null;
+}>;
+  privateAccounts?: {
+  withdrawal?: number | null;
+  deposit?: number | null;
+};
+  fxDifferenceAccounts?: {
+  gain?: number | null;
+  loss?: number | null;
+};
+};
+  skr04: {
+  skr: "skr03" | "skr04";
+  advisorNumber: string;
+  clientNumber: string;
+  accountLength: number;
+  cashAccount: number | null;
+  clearingAccount?: number | null;
+  moneyAccounts: Array<{
+  paymentAccountId: number;
+  account: number;
+}>;
+  accounts: Array<{
+  direction: "revenue" | "expense" | "expense_non_deductible" | "asset";
+  category: string;
+  taxCase: "sales_19" | "sales_7" | "input_19" | "input_7" | "no_deduction" | "sales_eu_supply" | "sales_eu_service" | "sales_export" | "sales_not_taxable_abroad" | "sales_exempt" | "sales_reverse_charge" | "reverse_charge_19" | "reverse_charge_7" | "reverse_charge_no_deduction_19" | "reverse_charge_no_deduction_7";
+  account: number;
+  automaticTax: boolean;
+  taxKey?: number | null;
+}>;
+  privateAccounts?: {
+  withdrawal?: number | null;
+  deposit?: number | null;
+};
+  fxDifferenceAccounts?: {
+  gain?: number | null;
+  loss?: number | null;
+};
+};
+};
   paymentAccounts: Array<{
   id: number;
   name: string;
@@ -150,6 +208,64 @@ export type ManagingCompaniesDatevProfilesSaveResponseData = {
 };
 };
 }>;
+  defaults: {
+  skr03: {
+  skr: "skr03" | "skr04";
+  advisorNumber: string;
+  clientNumber: string;
+  accountLength: number;
+  cashAccount: number | null;
+  clearingAccount?: number | null;
+  moneyAccounts: Array<{
+  paymentAccountId: number;
+  account: number;
+}>;
+  accounts: Array<{
+  direction: "revenue" | "expense" | "expense_non_deductible" | "asset";
+  category: string;
+  taxCase: "sales_19" | "sales_7" | "input_19" | "input_7" | "no_deduction" | "sales_eu_supply" | "sales_eu_service" | "sales_export" | "sales_not_taxable_abroad" | "sales_exempt" | "sales_reverse_charge" | "reverse_charge_19" | "reverse_charge_7" | "reverse_charge_no_deduction_19" | "reverse_charge_no_deduction_7";
+  account: number;
+  automaticTax: boolean;
+  taxKey?: number | null;
+}>;
+  privateAccounts?: {
+  withdrawal?: number | null;
+  deposit?: number | null;
+};
+  fxDifferenceAccounts?: {
+  gain?: number | null;
+  loss?: number | null;
+};
+};
+  skr04: {
+  skr: "skr03" | "skr04";
+  advisorNumber: string;
+  clientNumber: string;
+  accountLength: number;
+  cashAccount: number | null;
+  clearingAccount?: number | null;
+  moneyAccounts: Array<{
+  paymentAccountId: number;
+  account: number;
+}>;
+  accounts: Array<{
+  direction: "revenue" | "expense" | "expense_non_deductible" | "asset";
+  category: string;
+  taxCase: "sales_19" | "sales_7" | "input_19" | "input_7" | "no_deduction" | "sales_eu_supply" | "sales_eu_service" | "sales_export" | "sales_not_taxable_abroad" | "sales_exempt" | "sales_reverse_charge" | "reverse_charge_19" | "reverse_charge_7" | "reverse_charge_no_deduction_19" | "reverse_charge_no_deduction_7";
+  account: number;
+  automaticTax: boolean;
+  taxKey?: number | null;
+}>;
+  privateAccounts?: {
+  withdrawal?: number | null;
+  deposit?: number | null;
+};
+  fxDifferenceAccounts?: {
+  gain?: number | null;
+  loss?: number | null;
+};
+};
+};
   paymentAccounts: Array<{
   id: number;
   name: string;
@@ -264,8 +380,38 @@ export type ManagingCompaniesVatGesamtumsatzResponseData = {
   received: number;
   entgelt: number;
   status: "included" | "excluded" | "unclear";
+  basis: "source" | "assumption";
   rule: string;
   reason: string;
+}>;
+  assumptions: Array<{
+  rule: string;
+  reason: string;
+  counterPosition: string;
+  count: number;
+  entgelt: number;
+  sources: Array<{
+  norm: string;
+  url: string;
+  retrievedAt: string;
+  covers: string;
+}>;
+}>;
+  kinds: Array<{
+  category: string | null;
+  treatment: string | null;
+  label: string;
+  status: "included" | "excluded" | "unclear";
+  basis: "source" | "assumption";
+  rule: string;
+  reason: string;
+  counterPosition: string | null;
+  sources: Array<{
+  norm: string;
+  url: string;
+  retrievedAt: string;
+  covers: string;
+}>;
 }>;
   warnings: Array<string>;
   sourceFingerprint: string;
@@ -2214,6 +2360,64 @@ export type ManagingCompaniesOverviewResponseData = {
 };
 };
 }>;
+  defaults: {
+  skr03: {
+  skr: "skr03" | "skr04";
+  advisorNumber: string;
+  clientNumber: string;
+  accountLength: number;
+  cashAccount: number | null;
+  clearingAccount?: number | null;
+  moneyAccounts: Array<{
+  paymentAccountId: number;
+  account: number;
+}>;
+  accounts: Array<{
+  direction: "revenue" | "expense" | "expense_non_deductible" | "asset";
+  category: string;
+  taxCase: "sales_19" | "sales_7" | "input_19" | "input_7" | "no_deduction" | "sales_eu_supply" | "sales_eu_service" | "sales_export" | "sales_not_taxable_abroad" | "sales_exempt" | "sales_reverse_charge" | "reverse_charge_19" | "reverse_charge_7" | "reverse_charge_no_deduction_19" | "reverse_charge_no_deduction_7";
+  account: number;
+  automaticTax: boolean;
+  taxKey?: number | null;
+}>;
+  privateAccounts?: {
+  withdrawal?: number | null;
+  deposit?: number | null;
+};
+  fxDifferenceAccounts?: {
+  gain?: number | null;
+  loss?: number | null;
+};
+};
+  skr04: {
+  skr: "skr03" | "skr04";
+  advisorNumber: string;
+  clientNumber: string;
+  accountLength: number;
+  cashAccount: number | null;
+  clearingAccount?: number | null;
+  moneyAccounts: Array<{
+  paymentAccountId: number;
+  account: number;
+}>;
+  accounts: Array<{
+  direction: "revenue" | "expense" | "expense_non_deductible" | "asset";
+  category: string;
+  taxCase: "sales_19" | "sales_7" | "input_19" | "input_7" | "no_deduction" | "sales_eu_supply" | "sales_eu_service" | "sales_export" | "sales_not_taxable_abroad" | "sales_exempt" | "sales_reverse_charge" | "reverse_charge_19" | "reverse_charge_7" | "reverse_charge_no_deduction_19" | "reverse_charge_no_deduction_7";
+  account: number;
+  automaticTax: boolean;
+  taxKey?: number | null;
+}>;
+  privateAccounts?: {
+  withdrawal?: number | null;
+  deposit?: number | null;
+};
+  fxDifferenceAccounts?: {
+  gain?: number | null;
+  loss?: number | null;
+};
+};
+};
   paymentAccounts: Array<{
   id: number;
   name: string;
@@ -2935,7 +3139,7 @@ export const apiRoutes_managing_companies = {
     meta: {
       tags: ["managing-companies","vat-settings"],
       summary: "Steuerliche Handlungshinweise abrufen",
-      description: "Gibt alle aktiven (und aufgeloesten) Steuerhinweise zurueck, die eine explizite User-Entscheidung erfordern. Das System trifft KEINE automatischen Steuerentscheidungen – Alerts signalisieren nur, dass der User handeln muss. Frontend-Flow: (1) activeCount > 0 → Badge/Banner anzeigen. (2) Jeden Alert mit active=true anzeigen: title + message direkt verwendbar als Benachrichtigungstext. (3) Hat ein Alert requiredDecision != null → 'Jetzt entscheiden'-Button anzeigen:     requiredDecision.endpoint = exakter API-Pfad fuer PUT /decisions/:decisionKey,     requiredDecision.suggestedValue = empfohlener value-Wert (direkt uebergeben),     requiredDecision.currentValue = aktuell gesetzter Wert. (4) Nach User-Klick: PUT /managing-companies/vat-settings/:companyId/decisions/:decisionKey aufrufen,     dann diesen Endpoint erneut aufrufen um Badge zu aktualisieren. Aktuell implementierte Alerts: • vat.regime.current_year_exceeded – §19 UStG laufendes Jahr >= 100k → sofortige Umstellung auf regelbesteuert erforderlich. • vat.regime.previous_year_exceeded – §19 UStG Vorjahr > 25k → Umstellung auf regelbesteuert empfohlen.   metadata.autoSwitchEnabled zeigt ob User auto_switch_consent bereits aktiviert hat. activeCount = Anzahl noch ungeloester aktiver Alerts (sinnvoll fuer Badge/Dot im Frontend).",
+      description: "Gibt alle aktiven (und aufgeloesten) Steuerhinweise zurueck, die eine explizite User-Entscheidung erfordern. Das System trifft KEINE automatischen Steuerentscheidungen – Alerts signalisieren nur, dass der User handeln muss. Frontend-Flow: (1) activeCount > 0 → Badge/Banner anzeigen. (2) Jeden Alert mit active=true anzeigen: title + message direkt verwendbar als Benachrichtigungstext. (3) Hat ein Alert requiredDecision != null → 'Jetzt entscheiden'-Button anzeigen:     requiredDecision.endpoint = exakter API-Pfad fuer PUT /decisions/:decisionKey,     requiredDecision.suggestedValue = empfohlener value-Wert (direkt uebergeben),     requiredDecision.currentValue = aktuell gesetzter Wert. (4) Nach User-Klick: PUT /managing-companies/vat-settings/:companyId/decisions/:decisionKey aufrufen,     dann diesen Endpoint erneut aufrufen um Badge zu aktualisieren. Aktuell implementierte Alerts: • vat.regime.current_year_exceeded – §19 UStG laufendes Jahr >= 100k → sofortige Umstellung auf regelbesteuert erforderlich. • vat.regime.previous_year_exceeded – §19 UStG Vorjahr > 25k → Umstellung auf regelbesteuert empfohlen.   metadata.autoSwitchEnabled zeigt ob User auto_switch_consent bereits aktiviert hat. • vat.regime.next_year_limit_warning / vat.regime.current_year_limit_warning – 60, 80 oder 90 % einer Grenze erreicht (metadata.level, metadata.percent), ohne requiredDecision. • vat.regime.next_year_limit_exceeded – Vorjahresgrenze im laufenden Jahr ueberschritten: ab dem Folgejahr Regelbesteuerung. • vat.regime.current_year_depends_on_unclear / vat.regime.previous_year_depends_on_unclear – Grenze nur mit nicht eingeordneten Einnahmen ueberschritten: einordnen, kein automatischer Wechsel. • vat.eu_b2c_threshold.warning – 60, 80 oder 90 % der EU-weiten 10.000-EUR-Schwelle fuer Privatkunden in anderen EU-Laendern erreicht (metadata.level). • vat.eu_b2c_threshold.exceeded – Schwelle im Vorjahr oder im laufenden Jahr ueberschritten: Rechnungen an EU-Privatkunden sind gesperrt, es wird nichts gemeldet. Stand: GET /bookkeeping/reports/vat/eu-b2c-threshold. activeCount = Anzahl noch ungeloester aktiver Alerts (sinnvoll fuer Badge/Dot im Frontend).",
       validated: {"params":true,"query":false,"body":false},
     },
     types: null as unknown as {

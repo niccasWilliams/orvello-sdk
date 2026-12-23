@@ -2,7 +2,7 @@
 // AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
 // Run `pnpm run api:generate` to regenerate
 
-import type { AssetCostComponent, BookkeepingAsset, BookkeepingAuditLog, BookkeepingExpense, BookkeepingLockState, BookkeepingRevenue, CapitalMovement, DepreciationMethod, DepreciationRecord, EStCalculationResult, EmploymentIncome, EuServiceZmReport, FeeTreatmentApplyResultDto, FeeTreatmentEntryDto, FeeTreatmentOverviewDto, FeeTreatmentPreviewDto, ForeignReceiptHistoryDto, ForeignReceiptPreviewDto, ForeignReceiptSaveResultDto, IabEntry, IapContractProfile, IapPayoutImport, IncomeTaxSettings, IncomeTaxSummary, Invoice, PaginatedResult, Payment, PaymentAccount, PaymentAccountBalanceSnapshot, PaymentAllocation, PaymentAllocationFxResult, PaymentFeeCorrection, PaymentImportProfile, PaymentProviderConnection, ResolvedPaymentAllocation, SammelpostenPool, Sonderausgaben, Steuerminderungen, SupplierAssignResultDto, SupplierDto, SupplierOverviewDto, SupplierTreatmentApplyResultDto, SupplierTreatmentPreviewDto, SupplierUntreatedOverviewDto, TaxEventListDto, TaxEventPreviewDto, TaxEventSaveResultDto, TaxParameter, TaxParameterHistory, TaxReportArchiveDto, VorauszahlungResult, Vorsorgeaufwendungen, Werbungskosten } from "../../frontend-types";
+import type { AssetCostComponent, BookkeepingAsset, BookkeepingAuditLog, BookkeepingExpense, BookkeepingLockState, BookkeepingRevenue, CapitalMovement, DepreciationMethod, DepreciationRecord, EStCalculationResult, EmploymentIncome, EuServiceZmReport, ExpenseTreatmentBasisDto, FeeTreatmentApplyResultDto, FeeTreatmentEntryDto, FeeTreatmentOverviewDto, FeeTreatmentPreviewDto, ForeignReceiptHistoryDto, ForeignReceiptPreviewDto, ForeignReceiptSaveResultDto, IabEntry, IapContractProfile, IapPayoutImport, IncomeTaxSettings, IncomeTaxSummary, Invoice, PaginatedResult, Payment, PaymentAccount, PaymentAccountBalanceSnapshot, PaymentAllocation, PaymentAllocationFxResult, PaymentFeeCorrection, PaymentImportProfile, PaymentProviderConnection, ResolvedPaymentAllocation, SammelpostenPool, Sonderausgaben, Steuerminderungen, SupplierAssignResultDto, SupplierDto, SupplierOverviewDto, SupplierTreatmentApplyResultDto, SupplierTreatmentPreviewDto, SupplierUntreatedOverviewDto, TaxEventListDto, TaxEventPreviewDto, TaxEventSaveResultDto, TaxParameter, TaxParameterHistory, TaxReportArchiveDto, VorauszahlungResult, Vorsorgeaufwendungen, Werbungskosten } from "../../frontend-types";
 
 export type BookkeepingRevenuesSearchParams = undefined;
 export type BookkeepingRevenuesSearchQuery = {
@@ -1776,6 +1776,172 @@ export type BookkeepingReportsVatPeriodsResponseData = {
 }>;
 };
 export type BookkeepingReportsVatPeriodsResponse = import("../types").ApiEnvelope<BookkeepingReportsVatPeriodsResponseData>;
+
+export type BookkeepingReportsVatKleinunternehmerReturnsParams = undefined;
+export type BookkeepingReportsVatKleinunternehmerReturnsQuery = undefined;
+export type BookkeepingReportsVatKleinunternehmerReturnsBody = undefined;
+export type BookkeepingReportsVatKleinunternehmerReturnsResponseData = {
+  companyId: number;
+  asOf: string;
+  hint: "on" | "off";
+  transmitted: false;
+  entries: Array<{
+  key: string;
+  kind: "advance" | "annual";
+  year: number;
+  quarter: number | null;
+  month: number | null;
+  startDate: string;
+  endDate: string;
+  figures: {
+  kz46: string;
+  kz47: string;
+  kz84: string;
+  kz85: string;
+};
+  taxAmount: string;
+  dueDate: string;
+  dueStatus: "running" | "upcoming" | "due_soon" | "overdue";
+  markedDone: {
+  at: string;
+  by: number | null;
+  note: string | null;
+  taxAmount: string;
+} | null;
+  changedSinceMark: boolean;
+  ruleVersionId: string;
+}>;
+  open: {
+  count: number;
+  overdue: number;
+  taxAmount: string;
+  nextDueDate: string | null;
+};
+  rule: {
+  rule: string;
+  versions: Array<{
+  id: string;
+  sources: Array<{
+  norm: string;
+  url: string;
+  retrievedAt: string;
+  covers: string;
+}>;
+  openPoints: Array<string>;
+}>;
+};
+};
+export type BookkeepingReportsVatKleinunternehmerReturnsResponse = import("../types").ApiEnvelope<BookkeepingReportsVatKleinunternehmerReturnsResponseData>;
+
+export type BookkeepingReportsVatEuB2cThresholdParams = undefined;
+export type BookkeepingReportsVatEuB2cThresholdQuery = undefined;
+export type BookkeepingReportsVatEuB2cThresholdBody = undefined;
+export type BookkeepingReportsVatEuB2cThresholdResponseData = {
+  companyId: number;
+  asOf: string;
+  year: number;
+  threshold: string | null;
+  mode: "threshold" | "destination";
+  place: "domestic" | "destination" | null;
+  reason: "under_threshold" | "previous_year_exceeded" | "current_year_exceeded" | "firm_setting" | null;
+  level: 60 | 80 | 90 | "exceeded" | null;
+  percent: number;
+  previousYear: {
+  year: number;
+  issued: string;
+  drafts: string;
+  exceeded: boolean;
+};
+  currentYear: {
+  year: number;
+  issued: string;
+  drafts: string;
+  electronicServices: string;
+  distanceSales: string;
+};
+  nextInvoice: {
+  place: "domestic" | "destination" | null;
+  remaining: string | null;
+};
+  unrecognizedCountries: Array<{
+  value: string;
+  net: string;
+}>;
+  ossFiling: false;
+  rule: {
+  rule: string;
+  versionId: string;
+  sources: Array<{
+  norm: string;
+  url: string;
+  retrievedAt: string;
+  covers: string;
+}>;
+  openPoints: Array<string>;
+} | null;
+};
+export type BookkeepingReportsVatEuB2cThresholdResponse = import("../types").ApiEnvelope<BookkeepingReportsVatEuB2cThresholdResponseData>;
+
+export type BookkeepingReportsVatKleinunternehmerReturnDoneParams = {
+  periodKey: string;
+};
+export type BookkeepingReportsVatKleinunternehmerReturnDoneQuery = undefined;
+export type BookkeepingReportsVatKleinunternehmerReturnDoneBody = {
+  done: boolean;
+  note?: string | null;
+};
+export type BookkeepingReportsVatKleinunternehmerReturnDoneResponseData = {
+  companyId: number;
+  asOf: string;
+  hint: "on" | "off";
+  transmitted: false;
+  entries: Array<{
+  key: string;
+  kind: "advance" | "annual";
+  year: number;
+  quarter: number | null;
+  month: number | null;
+  startDate: string;
+  endDate: string;
+  figures: {
+  kz46: string;
+  kz47: string;
+  kz84: string;
+  kz85: string;
+};
+  taxAmount: string;
+  dueDate: string;
+  dueStatus: "running" | "upcoming" | "due_soon" | "overdue";
+  markedDone: {
+  at: string;
+  by: number | null;
+  note: string | null;
+  taxAmount: string;
+} | null;
+  changedSinceMark: boolean;
+  ruleVersionId: string;
+}>;
+  open: {
+  count: number;
+  overdue: number;
+  taxAmount: string;
+  nextDueDate: string | null;
+};
+  rule: {
+  rule: string;
+  versions: Array<{
+  id: string;
+  sources: Array<{
+  norm: string;
+  url: string;
+  retrievedAt: string;
+  covers: string;
+}>;
+  openPoints: Array<string>;
+}>;
+};
+};
+export type BookkeepingReportsVatKleinunternehmerReturnDoneResponse = import("../types").ApiEnvelope<BookkeepingReportsVatKleinunternehmerReturnDoneResponseData>;
 
 export type BookkeepingReportsVatUstvaParams = undefined;
 export type BookkeepingReportsVatUstvaQuery = {
@@ -3983,6 +4149,14 @@ export type SuppliersUntreatedBody = undefined;
 export type SuppliersUntreatedResponseData = SupplierUntreatedOverviewDto;
 export type SuppliersUntreatedResponse = import("../types").ApiEnvelope<SuppliersUntreatedResponseData>;
 
+export type SuppliersExpenseTreatmentBasisParams = {
+  id: number;
+};
+export type SuppliersExpenseTreatmentBasisQuery = undefined;
+export type SuppliersExpenseTreatmentBasisBody = undefined;
+export type SuppliersExpenseTreatmentBasisResponseData = ExpenseTreatmentBasisDto;
+export type SuppliersExpenseTreatmentBasisResponse = import("../types").ApiEnvelope<SuppliersExpenseTreatmentBasisResponseData>;
+
 export type SuppliersUpdateParams = {
   id: number;
 };
@@ -5630,6 +5804,61 @@ export const apiRoutes_bookkeeping = {
       body: BookkeepingReportsVatPeriodsBody;
       response: BookkeepingReportsVatPeriodsResponse;
       responseData: BookkeepingReportsVatPeriodsResponseData;
+    },
+  },
+  // Contract source: explicit
+  "bookkeeping_reports_vat_kleinunternehmer_returns": {
+    method: "GET",
+    path: "/bookkeeping/reports/vat/kleinunternehmer-returns",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","reports"],
+      summary: "Voranmeldungen eines Kleinunternehmers mit § 13b-Steuer",
+      description: "Ein Kleinunternehmer, der Steuer nach § 13b schuldet, gibt für genau diese Zeiträume eine Voranmeldung und dazu die Jahreserklärung ab (§ 18 Abs. 4a, § 19 Abs. 1 Satz 2 UStG). Liefert je betroffenem Zeitraum Betrag, Kennzahlen und Frist. Die Plattform übermittelt nichts; `markedDone` ist ein Vermerk der Firma, kein Meldenachweis.",
+    },
+    types: null as unknown as {
+      params: BookkeepingReportsVatKleinunternehmerReturnsParams;
+      query: BookkeepingReportsVatKleinunternehmerReturnsQuery;
+      body: BookkeepingReportsVatKleinunternehmerReturnsBody;
+      response: BookkeepingReportsVatKleinunternehmerReturnsResponse;
+      responseData: BookkeepingReportsVatKleinunternehmerReturnsResponseData;
+    },
+  },
+  // Contract source: explicit
+  "bookkeeping_reports_vat_eu_b2c_threshold": {
+    method: "GET",
+    path: "/bookkeeping/reports/vat/eu-b2c-threshold",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","reports"],
+      summary: "Stand der EU-weiten 10.000-EUR-Schwelle für Privatkunden in anderen EU-Ländern",
+      description: "Fernverkäufe und elektronische Leistungen an Privatkunden in anderen EU-Ländern sind bis 10.000 EUR netto im Vorjahr und im laufenden Jahr im Inland zu versteuern (§ 3a Abs. 5 Satz 3, § 3c Abs. 4 UStG). Liefert die Summen beider Jahre (ausgestellt und Entwürfe getrennt), die erreichte Warnstufe (60, 80, 90 %) und ob die Schwelle überschritten ist. Darüber liegt der Leistungsort im Land des Kunden; solche Rechnungen erstellt die Buchhaltung nicht (422 EU_B2C_OSS_NOT_SUPPORTED), eine OSS-Meldung gibt es nicht. Schalter je Firma: PUT /managing-companies/vat-settings/:companyId/decisions/vat.eu_b2c_threshold.mode.",
+    },
+    types: null as unknown as {
+      params: BookkeepingReportsVatEuB2cThresholdParams;
+      query: BookkeepingReportsVatEuB2cThresholdQuery;
+      body: BookkeepingReportsVatEuB2cThresholdBody;
+      response: BookkeepingReportsVatEuB2cThresholdResponse;
+      responseData: BookkeepingReportsVatEuB2cThresholdResponseData;
+    },
+  },
+  // Contract source: explicit
+  "bookkeeping_reports_vat_kleinunternehmer_return_done": {
+    method: "PUT",
+    path: "/bookkeeping/reports/vat/kleinunternehmer-returns/:periodKey/done",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","reports"],
+      summary: "Zeitraum als erledigt vermerken oder Vermerk zurücknehmen",
+      description: "Vermerkt einen abgelaufenen Zeitraum als erledigt (`done: true`) oder nimmt den Vermerk zurück. Der Vermerk gilt für den Betrag zum Zeitpunkt des Vermerks; ändert sich der Betrag, ist der Zeitraum wieder offen. Es wird nichts an das Finanzamt übermittelt.",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: BookkeepingReportsVatKleinunternehmerReturnDoneParams;
+      query: BookkeepingReportsVatKleinunternehmerReturnDoneQuery;
+      body: BookkeepingReportsVatKleinunternehmerReturnDoneBody;
+      response: BookkeepingReportsVatKleinunternehmerReturnDoneResponse;
+      responseData: BookkeepingReportsVatKleinunternehmerReturnDoneResponseData;
     },
   },
   // Contract source: explicit
@@ -7897,7 +8126,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","suppliers"],
       summary: "Lieferanten mit Steuerprofil",
-      description: "Alle Lieferanten der Firma mit Land, USt-IdNr., Schreibweisen, heute geltender Behandlung, Verlauf (Gueltig-ab, ersetzte Eintraege), Hinweis je Sitz (nicht bestaetigt) und Belegzahlen (ohne Behandlung, aus dem Profil, am Beleg gesetzt).",
+      description: "Alle Lieferanten der Firma mit Land, USt-IdNr., Schreibweisen, heute geltender Behandlung, Verlauf (Gueltig-ab, ersetzte Eintraege), Empfehlung je Sitz (bestaetigt mit Quelle oder offen) und Belegzahlen (ohne Behandlung, aus dem Profil, von der Regel zum Sitz, am Beleg gesetzt).",
     },
     types: null as unknown as {
       params: SuppliersListParams;
@@ -7961,6 +8190,25 @@ export const apiRoutes_bookkeeping = {
       body: SuppliersUntreatedBody;
       response: SuppliersUntreatedResponse;
       responseData: SuppliersUntreatedResponseData;
+    },
+  },
+  // Contract source: explicit
+  "suppliers_expense_treatment_basis": {
+    method: "GET",
+    path: "/bookkeeping/suppliers/expenses/:id/treatment-basis",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","suppliers"],
+      summary: "Warum ein Eingangsbeleg so behandelt ist",
+      description: "Herkunft der Steuerbehandlung eines Belegs (id = Ausgabe): am Beleg gesetzt, aus dem Profil des Lieferanten oder von der bestaetigten Regel zum Sitz, dann mit Regelfassung, Begruendung und amtlicher Quelle. Fuer einen Beleg ohne Behandlung steht der Vorschlag der Regel da oder der Grund, warum sie nichts sagt (kein Lieferant, Sitz unbekannt, Ware, ausgewiesene Steuer). ruleMode ist die Einstellung der Firma (PUT /managing-companies/vat-settings/:companyId/decisions/supplier.platform_rule).",
+      validated: {"params":true,"query":false,"body":false},
+    },
+    types: null as unknown as {
+      params: SuppliersExpenseTreatmentBasisParams;
+      query: SuppliersExpenseTreatmentBasisQuery;
+      body: SuppliersExpenseTreatmentBasisBody;
+      response: SuppliersExpenseTreatmentBasisResponse;
+      responseData: SuppliersExpenseTreatmentBasisResponseData;
     },
   },
   // Contract source: explicit

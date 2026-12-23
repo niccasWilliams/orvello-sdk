@@ -41,7 +41,6 @@ export type VatAccountingMethod = 'SOLL' | 'IST';
 export type VatTreatment = 'KLEINUNTERNEHMER_0' | 'DE_STANDARD_19' | 'DE_REDUCED_7' | 'REVERSE_CHARGE_13B' | 'EU_B2B_0' | 'EXPORT_0' | 'EXEMPT_4' | 'CUSTOM' | 'EU_B2B_SERVICE_0' | 'NOT_TAXABLE_ABROAD_0' | 'NOT_TAXABLE_0';
 export type SupplyType = 'goods' | 'service' | 'electronic_service' | 'event_admission';
 export type SupplyTypeSource = 'input' | 'product_default' | 'template' | 'item_type_default' | 'invoice_default' | 'original_invoice' | 'legacy_default';
-export type ExpenseVatTreatmentSource = 'receipt' | 'supplier_profile';
 export type InputVatEligibility = 'NONE' | 'FULL' | 'PARTIAL';
 export type FeeVatTreatment = 'UNKNOWN' | 'EXEMPT' | 'INCLUSIVE_STANDARD' | 'REVERSE_CHARGE_13B';
 export type FeeProposalStatus = 'PROPOSED' | 'CONFIRMED' | 'REJECTED';
@@ -96,6 +95,7 @@ export type PfInsightKind = 'amount_changed' | 'recurring_gone' | 'charge_overdu
 export type PfInsightStatus = 'open' | 'accepted' | 'dismissed' | 'resolved';
 export type PfInsightSeverity = 'info' | 'warn' | 'critical';
 export type PfAllocationKind = 'percent' | 'fixed' | 'remainder';
+export type ExpenseVatTreatmentSource = 'receipt' | 'supplier_profile' | 'platform_rule';
 
 // ============================================================================
 // BASE APP TYPES (schema.ts)
@@ -857,7 +857,8 @@ export enum NodeBillAppSettingsKey {
   BillingOveragePullMaxEvents = "billing_overage_pull_max_events",
   DunningGlobalBaseRateBGB247 = "dunning_global_base_rate_bgb_247",
   DunningPaymentReminderEnabled = "dunning_payment_reminder_enabled",
-  DunningPaymentReminderAfterDays = "dunning_payment_reminder_after_days"
+  DunningPaymentReminderAfterDays = "dunning_payment_reminder_after_days",
+  LegalSourceWatchReported = "legal_source_watch_reported"
 }
 
 export type NodeBillAppSettingsTypeMap = {
@@ -883,6 +884,7 @@ export type NodeBillAppSettingsTypeMap = {
     [NodeBillAppSettingsKey.DunningGlobalBaseRateBGB247]: number;
     [NodeBillAppSettingsKey.DunningPaymentReminderEnabled]: boolean;
     [NodeBillAppSettingsKey.DunningPaymentReminderAfterDays]: number;
+    [NodeBillAppSettingsKey.LegalSourceWatchReported]: Record<string, string>;
 };
 
 // ============================================================================
@@ -2493,6 +2495,8 @@ export type BookkeepingExpense = {
   vatTreatment: VatTreatment | null;
   /** Herkunft der Behandlung (TSK-000382), siehe expenseVatTreatmentSourceEnum. */
   vatTreatmentSource: ExpenseVatTreatmentSource | null;
+  /** Regelfassung, aus der die Behandlung stammt (nur bei platform_rule), sonst null. */
+  vatTreatmentRuleVersion: string | null;
   /** Lieferant mit Steuerprofil (TSK-000382). vendor bleibt der Text vom Beleg. */
   supplierId: number | null;
   /** Fee Proposal — for provider fee expenses that require user confirmation before booking */
@@ -2605,6 +2609,8 @@ export type BookkeepingExpenseInsert = {
   vatTreatment?: VatTreatment | null;
   /** Herkunft der Behandlung (TSK-000382), siehe expenseVatTreatmentSourceEnum. */
   vatTreatmentSource?: ExpenseVatTreatmentSource | null;
+  /** Regelfassung, aus der die Behandlung stammt (nur bei platform_rule), sonst null. */
+  vatTreatmentRuleVersion?: string | null;
   /** Lieferant mit Steuerprofil (TSK-000382). vendor bleibt der Text vom Beleg. */
   supplierId?: number | null;
   /** Fee Proposal — for provider fee expenses that require user confirmation before booking */
@@ -7562,6 +7568,8 @@ export type SupplierReceiptCountsDto = {
   untreated: number;
   /** Behandlung aus dem Profil uebernommen. */
   fromProfile: number;
+  /** Behandlung von der bestaetigten Regel zum Sitz gesetzt (TSK-000736). */
+  fromRule: number;
   /** Behandlung am Beleg gesetzt (gewinnt immer). */
   ownTreatment: number;
   earliestUntreated: string | null;
@@ -7633,6 +7641,10 @@ export type SupplierReceiptChangeDto = {
   expenseId: number;
   /** fill: Beleg ohne Behandlung bekommt die des Profils; reassess: Profil-Behandlung aendert sich. */
   kind: "fill" | "reassess";
+  /** profile: Eintrag im Profil des Lieferanten; rule: bestaetigte Regel zum Sitz (kein Profileintrag zum Belegdatum). */
+  basis: "profile" | "rule";
+  /** Regelfassung bei basis rule, sonst null. */
+  ruleVersionId: string | null;
   date: string;
   month: string;
   amount: string;
@@ -7707,7 +7719,7 @@ export type SupplierTreatmentPreviewDto = {
     conflicts: number;
     /** Belege mit eigener Behandlung am Beleg: bleiben, wie sie sind. */
     ownTreatment: number;
-    /** Belege ohne Behandlung, fuer deren Datum das Profil keinen Eintrag hat. */
+    /** Belege ohne Behandlung, fuer deren Datum weder das Profil noch die Regel zum Sitz etwas sagt. */
     withoutProfile: number;
   };
   changes: SupplierReceiptChangeDto[];
@@ -7800,6 +7812,38 @@ export type SupplierAssignResultDto = {
   assigned: Array<{ expenseId: number; reasons: SupplierMatchReasonDto[] }>;
   /** Waren schon diesem Lieferanten zugeordnet. */
   unchanged: number[];
+};
+
+export type SupplierRuleBasisDto = {
+  /** Fassung der Regel (tax-rules), aus der die Behandlung stammt oder stammen wuerde. */
+  ruleVersionId: string;
+  vatTreatment: VatTreatment;
+  /** Begruendung in Klartext mit Gesetzesstelle. */
+  note: string | null;
+  sources: Array<{ norm: string; url: string; retrievedAt: string; covers: string }>;
+};
+
+export type ExpenseTreatmentBasisDto = {
+  expenseId: number;
+  vatTreatment: VatTreatment | null;
+  /** receipt: am Beleg gesetzt; supplier_profile: aus dem Profil; platform_rule: Regel zum Sitz; null: ohne Herkunft (Altbestand oder offen). */
+  source: "receipt" | "supplier_profile" | "platform_rule" | null;
+  supplier: { id: number; name: string; country: string | null; location: SupplierLocationDto } | null;
+  /** Bei platform_rule: Fassung, Begruendung und Quellen. Die Regel ist amtlich belegt (confirmed), keine Annahme. */
+  rule: (SupplierRuleBasisDto & { status: "confirmed" }) | null;
+  /** Beleg ohne Behandlung, den die Regel abdeckt: der Vorschlag (annehmen ueber das Nachziehen des Lieferanten oder am Beleg). */
+  suggestion: SupplierRuleBasisDto | null;
+  /**
+   * Beleg ohne Behandlung und ohne Vorschlag: der Grund.
+   * no_supplier: kein Lieferant zugeordnet; location_unknown: Sitz fehlt; not_confirmed: fuer den Sitz gibt es keine
+   * bestaetigte Regel (Inland: steht auf der Rechnung); category_not_covered: Kategorie ist keine Dienstleistung nach
+   * § 3a Abs. 2 UStG (etwa Ware); receipt_before_source: Beleg aelter als die belegte Rechtslage;
+   * receipt_conflict: der Beleg passt nicht zur Regel (etwa ausgewiesene Steuer), Text in openMessage.
+   */
+  openReason: "no_supplier" | "location_unknown" | "not_confirmed" | "category_not_covered" | "receipt_before_source" | "receipt_conflict" | null;
+  openMessage: string | null;
+  /** Einstellung der Firma: auto wendet die Regel bei neuen Belegen von selbst an, suggest schlaegt nur vor. */
+  ruleMode: "auto" | "suggest";
 };
 
 

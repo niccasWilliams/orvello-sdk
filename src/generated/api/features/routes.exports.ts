@@ -16,6 +16,16 @@ export type ExportsDatevMetadataResponseData = {
 }>;
   format: string;
   note: string;
+  formatSource: {
+  header: string;
+  bookingBatch: string;
+  sampleData: string;
+  retrievedAt: string;
+  headerVersion: string;
+  bookingBatchCategory: string;
+  bookingBatchFormatVersion: string;
+};
+  profileSource: "company" | "default";
   scope: {
   id: string;
   label: string;
@@ -47,6 +57,12 @@ export type ExportsDatevPreviewResponseData = {
   profileRevision: number;
   effectiveProfileRevision: number;
   sourceFingerprint: string;
+  profileSource: "company" | "default";
+  placeholders: Array<{
+  field: "advisorNumber" | "clientNumber" | "accounts" | "taxKeys";
+  value: string;
+  note: string;
+}>;
   scope: {
   id: string;
   label: string;
@@ -137,7 +153,7 @@ export const apiRoutes_exports = {
     meta: {
       tags: ["exports","datev"],
       summary: "DATEV-Stapel prüfen",
-      description: "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto mit Lieferant und Belegnummer (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. Fachliche Sperren kommen als 422 wie beim Download.",
+      description: "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto mit Lieferant und Belegnummer (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. profileSource sagt, ob das gespeicherte Firmenprofil oder die Vorbelegung gerechnet hat; placeholders nennt dann Berater- und Mandantennummer als Platzhalter, die Konten als Annahme und jeden Sonderfall, der ohne Steuerschlüssel gebucht ist. Fachliche Sperren kommen als 422 wie beim Download.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
@@ -156,7 +172,7 @@ export const apiRoutes_exports = {
     meta: {
       tags: ["exports","datev"],
       summary: "DATEV Buchungsstapel herunterladen",
-      description: "Generiert und liefert einen DATEV-kompatiblen Buchungsstapel (Format EXTF, Version 12) als CSV. EÜR-Buchungsjournal (euer_cash_journal_v2): bestätigte Einnahmen, abzugsfähige und nicht abzugsfähige Ausgaben, aktivierte Anschaffungen und Kapitalbewegungen mit Geldfluss, je Zahlung am Zahlungstag. Ohne AfA und offene Posten. Konten und Sonderfall-Schlüssel aus versioniertem Firmenprofil. Query-Parameter: year (Pflicht), month (optional, 1-12), skr (optional, muss Firmenprofil entsprechen), profileRevision (optional, aktuellste Fassung), from/to (optionale Tage innerhalb des Zeitraums).",
+      description: "Generiert und liefert einen Buchungsstapel im DATEV-Format (EXTF, Header 700, Formatversion 13) als CSV; jeder Stapel wird vor der Ausgabe gegen die DATEV-Formatbeschreibung geprüft (sonst DATEV_FORMAT_INVALID). Ohne gespeichertes Firmenprofil rechnet der Export mit einer Vorbelegung: Berater- und Mandantennummer sind Platzhalter (1001 und 1), die Konten eine Annahme, Sonderfälle stehen ohne Steuerberechnung (BU 40). Erkennbar an X-Datev-Profile-Source: default, X-Datev-Placeholders, der Bezeichnung und der Anwendungsinformation in der Kopfzeile. EÜR-Buchungsjournal (euer_cash_journal_v2): bestätigte Einnahmen, abzugsfähige und nicht abzugsfähige Ausgaben, aktivierte Anschaffungen und Kapitalbewegungen mit Geldfluss, je Zahlung am Zahlungstag. Ohne AfA und offene Posten. Konten und Sonderfall-Schlüssel aus versioniertem Firmenprofil. Query-Parameter: year (Pflicht), month (optional, 1-12), skr (optional, muss Firmenprofil entsprechen; ohne Profil Kontenrahmen der Vorbelegung, Standard skr03), profileRevision (optional, aktuellste Fassung), from/to (optionale Tage innerhalb des Zeitraums).",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {

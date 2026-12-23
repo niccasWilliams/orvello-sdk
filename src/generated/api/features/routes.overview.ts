@@ -791,7 +791,7 @@ export type OverviewTasksResponseData = {
   companyId: number;
   asOf: string;
   tasks: Array<{
-  kind: "invoices_overdue" | "dunning_due" | "tax_decisions" | "payments_unallocated" | "provider_payouts_unconfirmed" | "expenses_unconfirmed" | "revenues_unconfirmed" | "bookings_without_payment" | "fee_proposals_open" | "tax_year_steps" | "invoices_due_soon" | "invoices_draft" | "period_close_ready";
+  kind: "invoices_overdue" | "dunning_due" | "tax_decisions" | "payments_unallocated" | "provider_payouts_unconfirmed" | "expenses_unconfirmed" | "revenues_unconfirmed" | "bookings_without_payment" | "fee_proposals_open" | "tax_year_steps" | "invoices_due_soon" | "invoices_draft" | "period_close_ready" | "vat_return_13b_due";
   urgency: "critical" | "attention" | "info";
   count: number;
   countIsComplete: boolean;
@@ -857,6 +857,11 @@ export type OverviewTasksResponseData = {
   kind: "period_lock";
   filter: {
   lockedUntil: string;
+};
+} | {
+  kind: "vat_returns_13b";
+  filter: {
+  periodKeys: Array<string>;
 };
 };
 }>;
