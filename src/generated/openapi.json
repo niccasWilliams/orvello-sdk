@@ -75013,7 +75013,7 @@
           "audit"
         ],
         "summary": "Buchungs-Audit-Protokoll",
-        "description": "Gibt eine paginierte Liste aller Buchungs-Audit-Einträge zurück: Sperränderungen, Zahlungsoperationen, Rechnungsänderungen, USt-Änderungen etc. Vollständiges Prüfprotokoll für das Unternehmen. Je Zeile actorName (Name des Handelnden), entityLabel (Rechnungsnummer, Lieferant oder Beschreibung mit Betrag, Kontoname; null ohne Bezeichnung) und paymentAccountId (bei Zahlungen und Zahlungskonten, für den Link). action ist der stabile Schlüssel für die Übersetzung; message bleibt der gespeicherte Text.",
+        "description": "Gibt eine paginierte Liste aller Buchungs-Audit-Einträge zurück: Sperränderungen, Zahlungsoperationen, Rechnungsänderungen, USt-Änderungen etc. Vollständiges Prüfprotokoll für das Unternehmen. Je Zeile actorName (Name des Handelnden), entityLabel (Rechnungsnummer, Lieferant oder Beschreibung mit Betrag, Kontoname; null ohne Bezeichnung) und paymentAccountId (bei Zahlungen und Zahlungskonten, für den Link). action ist der stabile Schlüssel für die Übersetzung; message bleibt der gespeicherte Text. Mit begrenzter Kostenstelle fehlen Einträge zu Belegen anderer Kostenstellen und zu Privatentnahmen.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -76358,7 +76358,7 @@
           "tax-params"
         ],
         "summary": "Tax-Parameter synchronisieren",
-        "description": "Fügt fehlende Seed-Daten ein ohne bestehende zu überschreiben. Sicher für Produktion – idempotent.",
+        "description": "Fügt fehlende Seed-Daten ein ohne bestehende zu überschreiben. Sicher für Produktion – idempotent. Nur Platform-Admins.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -76439,7 +76439,7 @@
         ],
         "x-transport": "either",
         "x-permissions": [
-          "bookkeeping_access"
+          "managing_company_admin"
         ]
       }
     },
@@ -76678,7 +76678,7 @@
         ],
         "x-transport": "either",
         "x-permissions": [
-          "bookkeeping_access"
+          "managing_company_admin"
         ]
       }
     },
@@ -76772,7 +76772,7 @@
           "tax-params"
         ],
         "summary": "Steuerparameter aendern (nur zukuenftige)",
-        "description": "Aendert einen noch nicht gueltigen Steuerparameter. Bereits gueltige/vergangene Parameter koennen nicht geaendert werden.",
+        "description": "Aendert einen noch nicht gueltigen Steuerparameter. Bereits gueltige/vergangene Parameter koennen nicht geaendert werden. Nur Platform-Admins.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -76888,7 +76888,7 @@
         ],
         "x-transport": "either",
         "x-permissions": [
-          "bookkeeping_access"
+          "managing_company_admin"
         ]
       }
     },

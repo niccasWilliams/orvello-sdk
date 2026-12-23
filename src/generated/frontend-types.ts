@@ -583,6 +583,11 @@ export type UsageOverageEvent = {
   id: number;
   externalEventId: string;
   sourceFingerprint: string;
+  /**
+   * Wem berechnet wird (`overageSubject`, je App Nutzer oder Konto, deshalb ohne Fremdschluessel).
+   * Bleibt bei einem Tarifwechsel gleich, Bezeichner und Zuweisung wechseln. NULL: Zeile von frueher.
+   */
+  subjectId: number | null;
   externalUserId: string;
   shopAssignmentId: string | null;
   externalIdentifier: string;
@@ -912,24 +917,6 @@ export type PaginatedResult<T> = {
 // ============================================================================
 
 export type CompanyProfileChangeEntry = { field: string; from: string | null; to: string | null };
-
-export type InvoiceIssuerSnapshot = {
-    companyName: string;
-    companyLegalForm: ManagingCompany["companyLegalForm"];
-    companyManagingDirector: string | null;
-    companyStreet: string | null;
-    companyStreetNr: string | null;
-    companyZip: string | null;
-    companyCity: string | null;
-    companyCountry: string | null;
-    companyEmail: string | null;
-    companyPhone: string | null;
-    companyWebsite: string | null;
-    companyCommercialRegister: string | null;
-    companyRegistrationCourt: string | null;
-    companyTaxId: string | null;
-    companyVatId: string | null;
-};
 
 export type FakturionResultRow = {
   id: number;
@@ -6347,6 +6334,28 @@ export type BookkeepingTaxEvent = {
   evidence: TaxEventEvidence;
   createdAt: Date;
   createdBy: number;
+};
+
+
+
+// Quelle: src/routes/invoices/versions/invoice-issuer-snapshot.schema.ts
+
+export type InvoiceIssuerSnapshot = {
+    companyName: string;
+    companyLegalForm: ManagingCompany["companyLegalForm"];
+    companyManagingDirector: string | null;
+    companyStreet: string | null;
+    companyStreetNr: string | null;
+    companyZip: string | null;
+    companyCity: string | null;
+    companyCountry: string | null;
+    companyEmail: string | null;
+    companyPhone: string | null;
+    companyWebsite: string | null;
+    companyCommercialRegister: string | null;
+    companyRegistrationCourt: string | null;
+    companyTaxId: string | null;
+    companyVatId: string | null;
 };
 
 

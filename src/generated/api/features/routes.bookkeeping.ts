@@ -7010,7 +7010,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","audit"],
       summary: "Buchungs-Audit-Protokoll",
-      description: "Gibt eine paginierte Liste aller Buchungs-Audit-Einträge zurück: Sperränderungen, Zahlungsoperationen, Rechnungsänderungen, USt-Änderungen etc. Vollständiges Prüfprotokoll für das Unternehmen. Je Zeile actorName (Name des Handelnden), entityLabel (Rechnungsnummer, Lieferant oder Beschreibung mit Betrag, Kontoname; null ohne Bezeichnung) und paymentAccountId (bei Zahlungen und Zahlungskonten, für den Link). action ist der stabile Schlüssel für die Übersetzung; message bleibt der gespeicherte Text.",
+      description: "Gibt eine paginierte Liste aller Buchungs-Audit-Einträge zurück: Sperränderungen, Zahlungsoperationen, Rechnungsänderungen, USt-Änderungen etc. Vollständiges Prüfprotokoll für das Unternehmen. Je Zeile actorName (Name des Handelnden), entityLabel (Rechnungsnummer, Lieferant oder Beschreibung mit Betrag, Kontoname; null ohne Bezeichnung) und paymentAccountId (bei Zahlungen und Zahlungskonten, für den Link). action ist der stabile Schlüssel für die Übersetzung; message bleibt der gespeicherte Text. Mit begrenzter Kostenstelle fehlen Einträge zu Belegen anderer Kostenstellen und zu Privatentnahmen.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
@@ -7118,11 +7118,11 @@ export const apiRoutes_bookkeeping = {
   "bookkeeping_tax_params_sync": {
     method: "POST",
     path: "/bookkeeping/tax-params/sync",
-    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    auth: {"type":"frontend_permission_http","permission":"managing_company_admin"},
     meta: {
       tags: ["bookkeeping","tax-params"],
       summary: "Tax-Parameter synchronisieren",
-      description: "Fügt fehlende Seed-Daten ein ohne bestehende zu überschreiben. Sicher für Produktion – idempotent.",
+      description: "Fügt fehlende Seed-Daten ein ohne bestehende zu überschreiben. Sicher für Produktion – idempotent. Nur Platform-Admins.",
     },
     types: null as unknown as {
       params: BookkeepingTaxParamsSyncParams;
@@ -7174,7 +7174,7 @@ export const apiRoutes_bookkeeping = {
   "bookkeeping_tax_params_create": {
     method: "POST",
     path: "/bookkeeping/tax-params",
-    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    auth: {"type":"frontend_permission_http","permission":"managing_company_admin"},
     meta: {
       tags: ["bookkeeping","tax-params"],
       summary: "Neuen Steuerparameter-Zeitraum anlegen",
@@ -7193,11 +7193,11 @@ export const apiRoutes_bookkeeping = {
   "bookkeeping_tax_params_update": {
     method: "PATCH",
     path: "/bookkeeping/tax-params/:id",
-    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    auth: {"type":"frontend_permission_http","permission":"managing_company_admin"},
     meta: {
       tags: ["bookkeeping","tax-params"],
       summary: "Steuerparameter aendern (nur zukuenftige)",
-      description: "Aendert einen noch nicht gueltigen Steuerparameter. Bereits gueltige/vergangene Parameter koennen nicht geaendert werden.",
+      description: "Aendert einen noch nicht gueltigen Steuerparameter. Bereits gueltige/vergangene Parameter koennen nicht geaendert werden. Nur Platform-Admins.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
