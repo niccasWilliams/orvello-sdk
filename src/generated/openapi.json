@@ -615,7 +615,8 @@
         "tags": [
           "app-info"
         ],
-        "summary": "AMP App Manifest",
+        "summary": "Kennung der App und Stand ihrer Selbstauskunft",
+        "description": "Offen und deshalb nur Kennung und Version. Die ganze Selbstauskunft liefert /api/amp-proxy/_discover mit Ausweis.",
         "responses": {
           "200": {
             "description": "JSON response",

@@ -33,7 +33,7 @@ export type AppInfoHealthResponse = import("../types").ApiEnvelope<AppInfoHealth
 export type AppInfoManifestParams = undefined;
 export type AppInfoManifestQuery = undefined;
 export type AppInfoManifestBody = undefined;
-export type AppInfoManifestResponseData = { appId: string; manifestVersion: string; [key: string]: unknown };
+export type AppInfoManifestResponseData = { appId: string; manifestVersion: string };
 export type AppInfoManifestResponse = import("../types").ApiEnvelope<AppInfoManifestResponseData>;
 
 export type AppInfoModeParams = undefined;
@@ -99,7 +99,8 @@ export const apiRoutes_app_info = {
     auth: {"type":"public"},
     meta: {
       tags: ["app-info"],
-      summary: "AMP App Manifest",
+      summary: "Kennung der App und Stand ihrer Selbstauskunft",
+      description: "Offen und deshalb nur Kennung und Version. Die ganze Selbstauskunft liefert /api/amp-proxy/_discover mit Ausweis.",
       validated: {"params":false,"query":false,"body":false},
     },
     types: null as unknown as {
