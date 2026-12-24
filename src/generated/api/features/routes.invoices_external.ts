@@ -859,7 +859,7 @@ export const apiRoutes_invoices_external = {
     meta: {
       tags: ["invoices-external"],
       summary: "Send invoice via email (external API)",
-      description: "Sends the invoice PDF as email attachment to the specified recipient. Invoice must be in 'issued' status and have a generated PDF. Reply-To defaults to the managing company's email address (multi-company safe). Subject/body support placeholders: {{invoiceNumber}}, {{dueDate}}, {{totalAmount}}, {{currency}}, {{customerName}}.",
+      description: "Sends the invoice PDF as email attachment to the specified recipient. Invoice must be in 'issued' status and have a generated PDF. Reply-To defaults to the managing company's email address (multi-company safe). Subject/body support placeholders: {{invoiceNumber}}, {{dueDate}}, {{totalAmount}}, {{currency}}, {{customerName}}. The body is HTML limited to p, br, strong, b, em, i, u, ul, ol, li and a, without attributes except href; links and written-out addresses in subject and body must point to the Orvello frontend, anything else returns 422 MAIL_TEXT_NOT_ALLOWED and nothing is sent. The website from the company profile is allowed as text, not as a link, and is sent so that mail programs do not link it. Mail to customers has a daily limit per company, shared with documents and dunning notices; once reached, the call returns 429 CUSTOMER_MAIL_DAILY_LIMIT with Retry-After.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {

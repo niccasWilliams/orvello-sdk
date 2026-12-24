@@ -12,6 +12,7 @@ export * from "./base/routes.auth";
 export * from "./features/routes.banking";
 export * from "./features/routes.bookkeeping";
 export * from "./features/routes.boss_internal";
+export * from "./features/routes.cost_centers_external";
 export * from "./features/routes.currency_rates";
 export * from "./features/routes.customer_companies";
 export * from "./features/routes.customer_companies_external";
@@ -56,6 +57,7 @@ import { apiRoutes_auth } from "./base/routes.auth";
 import { apiRoutes_banking } from "./features/routes.banking";
 import { apiRoutes_bookkeeping } from "./features/routes.bookkeeping";
 import { apiRoutes_boss_internal } from "./features/routes.boss_internal";
+import { apiRoutes_cost_centers_external } from "./features/routes.cost_centers_external";
 import { apiRoutes_currency_rates } from "./features/routes.currency_rates";
 import { apiRoutes_customer_companies } from "./features/routes.customer_companies";
 import { apiRoutes_customer_companies_external } from "./features/routes.customer_companies_external";
@@ -100,6 +102,7 @@ export type ApiRoutes =
   & typeof apiRoutes_banking
   & typeof apiRoutes_bookkeeping
   & typeof apiRoutes_boss_internal
+  & typeof apiRoutes_cost_centers_external
   & typeof apiRoutes_currency_rates
   & typeof apiRoutes_customer_companies
   & typeof apiRoutes_customer_companies_external
@@ -145,6 +148,7 @@ export const apiRoutes: ApiRoutes = {
   ...apiRoutes_banking,
   ...apiRoutes_bookkeeping,
   ...apiRoutes_boss_internal,
+  ...apiRoutes_cost_centers_external,
   ...apiRoutes_currency_rates,
   ...apiRoutes_customer_companies,
   ...apiRoutes_customer_companies_external,

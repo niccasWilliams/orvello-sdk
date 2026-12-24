@@ -144,6 +144,10 @@ export const apiGroups = {
     "module": "./features/routes.boss_internal"
   },
   {
+    "key": "cost_centers_external",
+    "module": "./features/routes.cost_centers_external"
+  },
+  {
     "key": "currency_rates",
     "module": "./features/routes.currency_rates"
   },
@@ -264,6 +268,10 @@ export const apiGroups = {
   {
     "key": "boss_internal",
     "module": "./features/routes.boss_internal"
+  },
+  {
+    "key": "cost_centers_external",
+    "module": "./features/routes.cost_centers_external"
   },
   {
     "key": "currency_rates",

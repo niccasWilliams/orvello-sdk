@@ -1465,7 +1465,7 @@ export const apiRoutes_invoices = {
     meta: {
       tags: ["invoices","dunning"],
       summary: "Mahnwesen-Einstellungen aktualisieren",
-      description: "Aktualisiert die Mahnwesen-Einstellungen. Validierung erfolgt per DTO; Rückgabe ist der aktualisierte Settings-Stand.",
+      description: "Aktualisiert die Mahnwesen-Einstellungen. Validierung erfolgt per DTO; Adressen in Mailvorlagen dürfen nur auf Orvello zeigen (422 MAIL_TEXT_NOT_ALLOWED), die eigene Website aus den Firmendaten steht unverlinkt in der E-Mail. Rückgabe ist der aktualisierte Settings-Stand.",
       validated: {"params":false,"query":false,"body":true},
     },
     types: null as unknown as {

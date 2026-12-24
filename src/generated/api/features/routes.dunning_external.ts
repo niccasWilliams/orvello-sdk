@@ -344,7 +344,7 @@ export const apiRoutes_dunning_external = {
     meta: {
       tags: ["dunning-external"],
       summary: "Issue dunning notice (external API)",
-      description: "Creates a dunning notice (Mahnschreiben) for an invoice at the specified level. Generates a PDF and creates an immutable document. delivery=manual/email/letter is recorded as metadata only (no auto-sending). Blocked if invoice is paid, not overdue, or open amount is 0.",
+      description: "Creates a dunning notice (Mahnschreiben) for an invoice at the specified level. Generates a PDF and creates an immutable document. delivery=email sends the notice to the customer; manual and letter are only recorded. For delivery=email, addresses in subject/body or in the stored template must point to the Orvello frontend; the website from the company profile is allowed as text and sent without a link. Otherwise no notice is created (422 MAIL_TEXT_NOT_ALLOWED). Mail counts against the daily customer mail limit of the company; once reached, no notice is created (429 CUSTOMER_MAIL_DAILY_LIMIT with Retry-After). Blocked if invoice is paid, not overdue, or open amount is 0.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
@@ -363,7 +363,7 @@ export const apiRoutes_dunning_external = {
     meta: {
       tags: ["dunning-external"],
       summary: "Update dunning settings (external API)",
-      description: "Updates the dunning settings (fees, interest rates, thresholds). Requires admin role. Returns the updated settings.",
+      description: "Updates the dunning settings (fees, interest rates, thresholds). Requires admin role. Addresses in mail subjects and bodies must point to the Orvello frontend (422 MAIL_TEXT_NOT_ALLOWED); the website from the company profile is allowed as text and sent without a link. Returns the updated settings.",
       validated: {"params":false,"query":false,"body":true},
     },
     types: null as unknown as {

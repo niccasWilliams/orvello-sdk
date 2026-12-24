@@ -39489,7 +39489,7 @@
           "dunning"
         ],
         "summary": "Mahnwesen-Einstellungen aktualisieren",
-        "description": "Aktualisiert die Mahnwesen-Einstellungen. Validierung erfolgt per DTO; Rückgabe ist der aktualisierte Settings-Stand.",
+        "description": "Aktualisiert die Mahnwesen-Einstellungen. Validierung erfolgt per DTO; Adressen in Mailvorlagen dürfen nur auf Orvello zeigen (422 MAIL_TEXT_NOT_ALLOWED), die eigene Website aus den Firmendaten steht unverlinkt in der E-Mail. Rückgabe ist der aktualisierte Settings-Stand.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -40634,7 +40634,7 @@
           "dunning-external"
         ],
         "summary": "Update dunning settings (external API)",
-        "description": "Updates the dunning settings (fees, interest rates, thresholds). Requires admin role. Returns the updated settings.",
+        "description": "Updates the dunning settings (fees, interest rates, thresholds). Requires admin role. Addresses in mail subjects and bodies must point to the Orvello frontend (422 MAIL_TEXT_NOT_ALLOWED); the website from the company profile is allowed as text and sent without a link. Returns the updated settings.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -41045,7 +41045,7 @@
           "dunning-external"
         ],
         "summary": "Issue dunning notice (external API)",
-        "description": "Creates a dunning notice (Mahnschreiben) for an invoice at the specified level. Generates a PDF and creates an immutable document. delivery=manual/email/letter is recorded as metadata only (no auto-sending). Blocked if invoice is paid, not overdue, or open amount is 0.",
+        "description": "Creates a dunning notice (Mahnschreiben) for an invoice at the specified level. Generates a PDF and creates an immutable document. delivery=email sends the notice to the customer; manual and letter are only recorded. For delivery=email, addresses in subject/body or in the stored template must point to the Orvello frontend; the website from the company profile is allowed as text and sent without a link. Otherwise no notice is created (422 MAIL_TEXT_NOT_ALLOWED). Mail counts against the daily customer mail limit of the company; once reached, no notice is created (429 CUSTOMER_MAIL_DAILY_LIMIT with Retry-After). Blocked if invoice is paid, not overdue, or open amount is 0.",
         "responses": {
           "201": {
             "description": "JSON response",
@@ -45483,7 +45483,7 @@
           "invoices-external"
         ],
         "summary": "Send invoice via email (external API)",
-        "description": "Sends the invoice PDF as email attachment to the specified recipient. Invoice must be in 'issued' status and have a generated PDF. Reply-To defaults to the managing company's email address (multi-company safe). Subject/body support placeholders: {{invoiceNumber}}, {{dueDate}}, {{totalAmount}}, {{currency}}, {{customerName}}.",
+        "description": "Sends the invoice PDF as email attachment to the specified recipient. Invoice must be in 'issued' status and have a generated PDF. Reply-To defaults to the managing company's email address (multi-company safe). Subject/body support placeholders: {{invoiceNumber}}, {{dueDate}}, {{totalAmount}}, {{currency}}, {{customerName}}. The body is HTML limited to p, br, strong, b, em, i, u, ul, ol, li and a, without attributes except href; links and written-out addresses in subject and body must point to the Orvello frontend, anything else returns 422 MAIL_TEXT_NOT_ALLOWED and nothing is sent. The website from the company profile is allowed as text, not as a link, and is sent so that mail programs do not link it. Mail to customers has a daily limit per company, shared with documents and dunning notices; once reached, the call returns 429 CUSTOMER_MAIL_DAILY_LIMIT with Retry-After.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -99937,7 +99937,7 @@
           "datev"
         ],
         "summary": "DATEV-Stapel prüfen",
-        "description": "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto mit Lieferant und Belegnummer (clearingAccountBookings) und bewusst nicht gebuchte Bewegungen ohne Geldfluss. profileSource sagt, ob das gespeicherte Firmenprofil oder die Vorbelegung gerechnet hat; placeholders nennt dann Berater- und Mandantennummer als Platzhalter, die Konten als Annahme und jeden Sonderfall, der ohne Steuerschlüssel gebucht ist. Fachliche Sperren kommen als 422 wie beim Download.",
+        "description": "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto, deren Abbuchung noch fehlt (clearingAccountBookings), Abbuchungen, die nur das Verrechnungskonto auflösen, mit dem Tag, in dessen Stapel der Aufwand steht (receiptSettlements), und bewusst nicht gebuchte Bewegungen ohne Geldfluss. profileSource sagt, ob das gespeicherte Firmenprofil oder die Vorbelegung gerechnet hat; placeholders nennt dann Berater- und Mandantennummer als Platzhalter, die Konten als Annahme und jeden Sonderfall, der ohne Steuerschlüssel gebucht ist. Fachliche Sperren kommen als 422 wie beim Download.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -100171,6 +100171,47 @@
                                 "additionalProperties": false
                               }
                             },
+                            "receiptSettlements": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "expenseId": {
+                                    "type": "number"
+                                  },
+                                  "vendor": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "vendorInvoiceNumber": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "receiptDate": {
+                                    "type": "string"
+                                  },
+                                  "paymentDate": {
+                                    "type": "string"
+                                  },
+                                  "amount": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "expenseId",
+                                  "vendor",
+                                  "vendorInvoiceNumber",
+                                  "receiptDate",
+                                  "paymentDate",
+                                  "amount"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
                             "excludedNonCashCapitalMovements": {
                               "type": "array",
                               "items": {
@@ -100207,6 +100248,7 @@
                             "period",
                             "taxPeriodDeviations",
                             "clearingAccountBookings",
+                            "receiptSettlements",
                             "excludedNonCashCapitalMovements"
                           ],
                           "additionalProperties": false
@@ -100308,7 +100350,7 @@
           "datev"
         ],
         "summary": "DATEV Buchungsstapel herunterladen",
-        "description": "Generiert und liefert einen Buchungsstapel im DATEV-Format (EXTF, Header 700, Formatversion 13) als CSV; jeder Stapel wird vor der Ausgabe gegen die DATEV-Formatbeschreibung geprüft (sonst DATEV_FORMAT_INVALID). Ohne gespeichertes Firmenprofil rechnet der Export mit einer Vorbelegung: Berater- und Mandantennummer sind Platzhalter (1001 und 1), die Konten eine Annahme, Sonderfälle stehen ohne Steuerberechnung (BU 40). Erkennbar an X-Datev-Profile-Source: default, X-Datev-Placeholders, der Bezeichnung und der Anwendungsinformation in der Kopfzeile. EÜR-Buchungsjournal (euer_cash_journal_v2): bestätigte Einnahmen, abzugsfähige und nicht abzugsfähige Ausgaben, aktivierte Anschaffungen und Kapitalbewegungen mit Geldfluss, je Zahlung am Zahlungstag. Ohne AfA und offene Posten. Konten und Sonderfall-Schlüssel aus versioniertem Firmenprofil. Query-Parameter: year (Pflicht), month (optional, 1-12), skr (optional, muss Firmenprofil entsprechen; ohne Profil Kontenrahmen der Vorbelegung, Standard skr03), profileRevision (optional, aktuellste Fassung), from/to (optionale Tage innerhalb des Zeitraums).",
+        "description": "Generiert und liefert einen Buchungsstapel im DATEV-Format (EXTF, Header 700, Formatversion 13) als CSV; jeder Stapel wird vor der Ausgabe gegen die DATEV-Formatbeschreibung geprüft (sonst DATEV_FORMAT_INVALID). Ohne gespeichertes Firmenprofil rechnet der Export mit einer Vorbelegung: Berater- und Mandantennummer sind Platzhalter (1001 und 1), die Konten eine Annahme, Sonderfälle stehen ohne Steuerberechnung (BU 40). Erkennbar an X-Datev-Profile-Source: default, X-Datev-Placeholders, der Bezeichnung und der Anwendungsinformation in der Kopfzeile. EÜR-Buchungsjournal (euer_cash_journal_v2): bestätigte Einnahmen, abzugsfähige und nicht abzugsfähige Ausgaben, aktivierte Anschaffungen und Kapitalbewegungen mit Geldfluss, je Zahlung am Zahlungstag. Laut Quittung bezahlte Ausgaben stehen einmal am Zahltag der Quittung gegen das Verrechnungskonto, die spätere Abbuchung bucht nur Verrechnungskonto an Bank; ein schon übergebener Stapel ändert sich durch die Zuordnung nicht. Ohne AfA und offene Posten. Konten und Sonderfall-Schlüssel aus versioniertem Firmenprofil. Query-Parameter: year (Pflicht), month (optional, 1-12), skr (optional, muss Firmenprofil entsprechen; ohne Profil Kontenrahmen der Vorbelegung, Standard skr03), profileRevision (optional, aktuellste Fassung), from/to (optionale Tage innerhalb des Zeitraums).",
         "responses": {
           "200": {
             "description": "Binary response",
@@ -106349,15 +106391,75 @@
                     "type": "boolean"
                   },
                   "colour": {
-                    "type": [
-                      "string",
-                      "null"
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^#[0-9a-f]{6}$"
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   },
                   "icon": {
                     "type": [
                       "string",
                       "null"
+                    ]
+                  },
+                  "isBrand": {
+                    "type": "boolean"
+                  },
+                  "isDefaultBrand": {
+                    "type": "boolean"
+                  },
+                  "emailSenderName": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "^[^\\r\\n<>]*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "replyToEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "supportEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "website": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   },
                   "invoiceLayoutVariant": {
@@ -106478,6 +106580,9 @@
                               },
                               "isArchived": {
                                 "type": "boolean"
+                              },
+                              "isDefaultBrand": {
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -106485,7 +106590,8 @@
                               "name",
                               "code",
                               "colour",
-                              "isArchived"
+                              "isArchived",
+                              "isDefaultBrand"
                             ],
                             "additionalProperties": false
                           }
@@ -107399,15 +107505,75 @@
                     "type": "boolean"
                   },
                   "colour": {
-                    "type": [
-                      "string",
-                      "null"
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^#[0-9a-f]{6}$"
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   },
                   "icon": {
                     "type": [
                       "string",
                       "null"
+                    ]
+                  },
+                  "isBrand": {
+                    "type": "boolean"
+                  },
+                  "isDefaultBrand": {
+                    "type": "boolean"
+                  },
+                  "emailSenderName": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "^[^\\r\\n<>]*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "replyToEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "supportEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "website": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   },
                   "invoiceLayoutVariant": {
@@ -111165,6 +111331,998 @@
         },
         "x-scopes": [
           "companies:read"
+        ]
+      }
+    },
+    "/managing-companies/cost-centers/external": {
+      "get": {
+        "operationId": "cost_centers_list_external",
+        "tags": [
+          "cost-centers-external"
+        ],
+        "summary": "List cost centers and brands (external API)",
+        "description": "Cost centers of the token's managing company, limited to those the token may use. `isBrand` marks the ones that appear on invoices and mails as a brand. Active ones only unless `includeArchived=true`.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "colour": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "isArchived": {
+                                    "type": "boolean"
+                                  },
+                                  "isBrand": {
+                                    "type": "boolean"
+                                  },
+                                  "isDefaultBrand": {
+                                    "type": "boolean"
+                                  },
+                                  "emailSenderName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "replyToEmail": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "supportEmail": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "website": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "invoiceLayoutVariant": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "hasWhiteLogo": {
+                                    "type": "boolean"
+                                  },
+                                  "hasDarkLogo": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "code",
+                                  "description",
+                                  "colour",
+                                  "isArchived",
+                                  "isBrand",
+                                  "isDefaultBrand",
+                                  "emailSenderName",
+                                  "replyToEmail",
+                                  "supportEmail",
+                                  "website",
+                                  "invoiceLayoutVariant",
+                                  "hasWhiteLogo",
+                                  "hasDarkLogo"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "items",
+                            "total"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "includeArchived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2Bearer": []
+          },
+          {
+            "companyApiKeyBearer": []
+          }
+        ],
+        "x-auth": {
+          "allowOAuth2": true,
+          "allowApiKey": true,
+          "allowUserSession": false,
+          "requireRole": "viewer"
+        },
+        "x-scopes": [
+          "cost_centers:read"
+        ]
+      },
+      "post": {
+        "operationId": "cost_centers_create_external",
+        "tags": [
+          "cost-centers-external"
+        ],
+        "summary": "Create cost center or brand (external API)",
+        "description": "With `isBrand` invoices, dunning notices and mails carry the brand; the issuer always stays the company. `isDefaultBrand` applies the brand to invoices created without a cost center and replaces the previous default. Requires an admin credential.",
+        "responses": {
+          "201": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "code": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "colour": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "isArchived": {
+                              "type": "boolean"
+                            },
+                            "isBrand": {
+                              "type": "boolean"
+                            },
+                            "isDefaultBrand": {
+                              "type": "boolean"
+                            },
+                            "emailSenderName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "replyToEmail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "supportEmail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "website": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "invoiceLayoutVariant": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "hasWhiteLogo": {
+                              "type": "boolean"
+                            },
+                            "hasDarkLogo": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "code",
+                            "description",
+                            "colour",
+                            "isArchived",
+                            "isBrand",
+                            "isDefaultBrand",
+                            "emailSenderName",
+                            "replyToEmail",
+                            "supportEmail",
+                            "website",
+                            "invoiceLayoutVariant",
+                            "hasWhiteLogo",
+                            "hasDarkLogo"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "isArchived": {
+                    "type": "boolean"
+                  },
+                  "colour": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^#[0-9a-f]{6}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "icon": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "isBrand": {
+                    "type": "boolean"
+                  },
+                  "isDefaultBrand": {
+                    "type": "boolean"
+                  },
+                  "emailSenderName": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "^[^\\r\\n<>]*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "replyToEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "supportEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "website": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "invoiceLayoutVariant": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "din5008_modern",
+                          "din5008_classic",
+                          "din5008_minimal",
+                          "din5008_compact",
+                          "din5008_enterprise"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sortOrder": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sortByOrder": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "code"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2Bearer": []
+          },
+          {
+            "companyApiKeyBearer": []
+          }
+        ],
+        "x-auth": {
+          "allowOAuth2": true,
+          "allowApiKey": true,
+          "allowUserSession": false,
+          "requireRole": "admin"
+        },
+        "x-scopes": [
+          "cost_centers:write"
+        ]
+      }
+    },
+    "/managing-companies/cost-centers/external/:id": {
+      "get": {
+        "operationId": "cost_centers_get_external",
+        "tags": [
+          "cost-centers-external"
+        ],
+        "summary": "Get cost center or brand (external API)",
+        "description": "Answers 404 for a cost center of another company or one the token may not use.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "code": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "colour": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "isArchived": {
+                              "type": "boolean"
+                            },
+                            "isBrand": {
+                              "type": "boolean"
+                            },
+                            "isDefaultBrand": {
+                              "type": "boolean"
+                            },
+                            "emailSenderName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "replyToEmail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "supportEmail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "website": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "invoiceLayoutVariant": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "hasWhiteLogo": {
+                              "type": "boolean"
+                            },
+                            "hasDarkLogo": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "code",
+                            "description",
+                            "colour",
+                            "isArchived",
+                            "isBrand",
+                            "isDefaultBrand",
+                            "emailSenderName",
+                            "replyToEmail",
+                            "supportEmail",
+                            "website",
+                            "invoiceLayoutVariant",
+                            "hasWhiteLogo",
+                            "hasDarkLogo"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2Bearer": []
+          },
+          {
+            "companyApiKeyBearer": []
+          }
+        ],
+        "x-auth": {
+          "allowOAuth2": true,
+          "allowApiKey": true,
+          "allowUserSession": false,
+          "requireRole": "viewer"
+        },
+        "x-scopes": [
+          "cost_centers:read"
+        ]
+      },
+      "put": {
+        "operationId": "cost_centers_update_external",
+        "tags": [
+          "cost-centers-external"
+        ],
+        "summary": "Update or archive cost center or brand (external API)",
+        "description": "Changes only the given fields. `isArchived: true` archives it and ends its role as default brand. Issued documents keep their look. Requires an admin credential.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "code": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "colour": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "isArchived": {
+                              "type": "boolean"
+                            },
+                            "isBrand": {
+                              "type": "boolean"
+                            },
+                            "isDefaultBrand": {
+                              "type": "boolean"
+                            },
+                            "emailSenderName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "replyToEmail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "supportEmail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "website": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "invoiceLayoutVariant": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "hasWhiteLogo": {
+                              "type": "boolean"
+                            },
+                            "hasDarkLogo": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "code",
+                            "description",
+                            "colour",
+                            "isArchived",
+                            "isBrand",
+                            "isDefaultBrand",
+                            "emailSenderName",
+                            "replyToEmail",
+                            "supportEmail",
+                            "website",
+                            "invoiceLayoutVariant",
+                            "hasWhiteLogo",
+                            "hasDarkLogo"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "isArchived": {
+                    "type": "boolean"
+                  },
+                  "colour": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^#[0-9a-f]{6}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "icon": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "isBrand": {
+                    "type": "boolean"
+                  },
+                  "isDefaultBrand": {
+                    "type": "boolean"
+                  },
+                  "emailSenderName": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "^[^\\r\\n<>]*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "replyToEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "supportEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "website": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "invoiceLayoutVariant": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "din5008_modern",
+                          "din5008_classic",
+                          "din5008_minimal",
+                          "din5008_compact",
+                          "din5008_enterprise"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sortOrder": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sortByOrder": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2Bearer": []
+          },
+          {
+            "companyApiKeyBearer": []
+          }
+        ],
+        "x-auth": {
+          "allowOAuth2": true,
+          "allowApiKey": true,
+          "allowUserSession": false,
+          "requireRole": "admin"
+        },
+        "x-scopes": [
+          "cost_centers:write"
         ]
       }
     },

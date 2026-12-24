@@ -718,6 +718,12 @@ export type ManagingCompaniesCostCentersCreateBody = {
   isArchived?: boolean;
   colour?: string | null;
   icon?: string | null;
+  isBrand?: boolean;
+  isDefaultBrand?: boolean;
+  emailSenderName?: string | null;
+  replyToEmail?: string | null;
+  supportEmail?: string | null;
+  website?: string | null;
   invoiceLayoutVariant?: "din5008_modern" | "din5008_classic" | "din5008_minimal" | "din5008_compact" | "din5008_enterprise" | null;
   sortOrder?: number | null;
   sortByOrder?: boolean;
@@ -738,6 +744,7 @@ export type ManagingCompaniesCostCentersOptionsResponseData = Array<{
   code: string;
   colour: string | null;
   isArchived: boolean;
+  isDefaultBrand: boolean;
 }>;
 export type ManagingCompaniesCostCentersOptionsResponse = import("../types").ApiEnvelope<ManagingCompaniesCostCentersOptionsResponseData>;
 
@@ -838,6 +845,12 @@ export type ManagingCompaniesCostCentersUpdateBody = {
   isArchived?: boolean;
   colour?: string | null;
   icon?: string | null;
+  isBrand?: boolean;
+  isDefaultBrand?: boolean;
+  emailSenderName?: string | null;
+  replyToEmail?: string | null;
+  supportEmail?: string | null;
+  website?: string | null;
   invoiceLayoutVariant?: "din5008_modern" | "din5008_classic" | "din5008_minimal" | "din5008_compact" | "din5008_enterprise" | null;
   sortOrder?: number | null;
   sortByOrder?: boolean;

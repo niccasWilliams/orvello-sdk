@@ -1224,7 +1224,7 @@ export type Document = {
   uploadedBy: number | null;
   /** if true, document cannot be deleted or modified (for compliance) */
   isLocked: boolean;
-  invoicePublicationSnapshot: { issuer: InvoiceIssuerSnapshot; sha256: string } | null;
+  invoicePublicationSnapshot: { issuer: InvoiceIssuerSnapshot; sha256: string; brand?: InvoiceBrandSnapshot | null } | null;
 };
 
 export type DocumentInsert = {
@@ -1247,7 +1247,7 @@ export type DocumentInsert = {
   uploadedBy?: number | null;
   /** if true, document cannot be deleted or modified (for compliance) */
   isLocked?: boolean;
-  invoicePublicationSnapshot?: { issuer: InvoiceIssuerSnapshot; sha256: string } | null;
+  invoicePublicationSnapshot?: { issuer: InvoiceIssuerSnapshot; sha256: string; brand?: InvoiceBrandSnapshot | null } | null;
 };
 
 export type DocumentId = number;
@@ -1941,6 +1941,15 @@ export type CompanyCostCenter = {
   sortOrder: number | null;
   /** wenn true, dann wird nach sort order sortiert, sonst erst alphabetisch nach code dann sort order */
   sortByOrder: boolean;
+  isBrand: boolean;
+  /** Hoechstens eine je Firma; gilt fuer Rechnungen ohne eigene Angabe. Nie archiviert, immer Marke. */
+  isDefaultBrand: boolean;
+  /** Absendername der Mails; leer heisst: der Name der Marke. */
+  emailSenderName: string | null;
+  /** Antwortadresse der Mails; leer heisst: die der Firma. */
+  replyToEmail: string | null;
+  supportEmail: string | null;
+  website: string | null;
 };
 
 export type CompanyCostCenterInsert = {
@@ -1967,6 +1976,15 @@ export type CompanyCostCenterInsert = {
   sortOrder?: number | null;
   /** wenn true, dann wird nach sort order sortiert, sonst erst alphabetisch nach code dann sort order */
   sortByOrder?: boolean;
+  isBrand?: boolean;
+  /** Hoechstens eine je Firma; gilt fuer Rechnungen ohne eigene Angabe. Nie archiviert, immer Marke. */
+  isDefaultBrand?: boolean;
+  /** Absendername der Mails; leer heisst: der Name der Marke. */
+  emailSenderName?: string | null;
+  /** Antwortadresse der Mails; leer heisst: die der Firma. */
+  replyToEmail?: string | null;
+  supportEmail?: string | null;
+  website?: string | null;
 };
 
 export type CompanyCostCenterId = number;
@@ -6335,6 +6353,30 @@ export type BookkeepingTaxEvent = {
   createdAt: Date;
   createdBy: number;
 };
+
+
+
+// Quelle: src/routes/managing-companies/cost-centers/cost-center.schema.ts
+
+export type InvoiceBrandSnapshot = {
+    costCenterId: number;
+    name: string;
+    code: string;
+    colour: string | null;
+    website: string | null;
+    supportEmail: string | null;
+    emailSenderName: string | null;
+    replyToEmail: string | null;
+    whiteLogoKey: string | null;
+    darkLogoKey: string | null;
+    invoiceLayoutVariant: string | null;
+};
+
+
+
+// Quelle: src/routes/managing-companies/customer-mail/customer-mail.schema.ts
+
+export type CustomerMailPurpose = "invoice" | "document" | "dunning";
 
 
 
