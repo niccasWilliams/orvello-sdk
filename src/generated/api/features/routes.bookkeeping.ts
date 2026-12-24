@@ -4228,6 +4228,167 @@ export type SuppliersAssignExpensesBody = {
 export type SuppliersAssignExpensesResponseData = SupplierAssignResultDto;
 export type SuppliersAssignExpensesResponse = import("../types").ApiEnvelope<SuppliersAssignExpensesResponseData>;
 
+export type BudgetsListParams = undefined;
+export type BudgetsListQuery = {
+  month?: string;
+};
+export type BudgetsListBody = undefined;
+export type BudgetsListResponseData = {
+  month: string;
+  items: Array<{
+  id: number;
+  purpose: string;
+  name: string;
+  currency: string;
+  month: string;
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+}>;
+};
+export type BudgetsListResponse = import("../types").ApiEnvelope<BudgetsListResponseData>;
+
+export type BudgetsCreateParams = undefined;
+export type BudgetsCreateQuery = undefined;
+export type BudgetsCreateBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  purpose: string;
+  name: string;
+  currency: "EUR" | "USD" | "GBP" | "CHF";
+};
+export type BudgetsCreateResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type BudgetsCreateResponse = import("../types").ApiEnvelope<BudgetsCreateResponseData>;
+
+export type BudgetsEventsParams = {
+  id: number;
+};
+export type BudgetsEventsQuery = {
+  month?: string;
+  expenseId?: number;
+  beforeId?: number;
+};
+export type BudgetsEventsBody = undefined;
+export type BudgetsEventsResponseData = {
+  items: Array<{
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+}>;
+  nextBeforeId: number | null;
+};
+export type BudgetsEventsResponse = import("../types").ApiEnvelope<BudgetsEventsResponseData>;
+
+export type BudgetsSetLimitParams = {
+  id: number;
+};
+export type BudgetsSetLimitQuery = undefined;
+export type BudgetsSetLimitBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  limitCents: number;
+  currency: "EUR" | "USD" | "GBP" | "CHF";
+  fromMonth?: string;
+  throughMonth?: string;
+};
+export type BudgetsSetLimitResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type BudgetsSetLimitResponse = import("../types").ApiEnvelope<BudgetsSetLimitResponseData>;
+
 export type BookkeepingSavedViewsListParams = undefined;
 export type BookkeepingSavedViewsListQuery = {
   listKey?: string;
@@ -8323,6 +8484,82 @@ export const apiRoutes_bookkeeping = {
       body: SuppliersAssignExpensesBody;
       response: SuppliersAssignExpensesResponse;
       responseData: SuppliersAssignExpensesResponseData;
+    },
+  },
+  // Contract source: explicit
+  "budgets_list": {
+    method: "GET",
+    path: "/bookkeeping/budgets",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","budgets"],
+      summary: "Budgets mit Grenze, Verbrauch und Reserviertem",
+      description: "Stand je Budget für einen Monat (JJJJ-MM, Europe/Berlin), ohne Angabe für den laufenden. Beträge in Cent der genannten Währung. limitCents ist 0, solange niemand eine Grenze gesetzt hat. Abgelaufene Reservierungen zählen nicht. availableCents wird nie negativ.",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: BudgetsListParams;
+      query: BudgetsListQuery;
+      body: BudgetsListBody;
+      response: BudgetsListResponse;
+      responseData: BudgetsListResponseData;
+    },
+  },
+  // Contract source: explicit
+  "budgets_create": {
+    method: "POST",
+    path: "/bookkeeping/budgets",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","budgets"],
+      summary: "Budget anlegen",
+      description: "Nur Firmenadmin. Ein Budget je Zweck (purpose, je Firma eindeutig). Startet mit Grenze 0, es geht also noch nichts. idempotencyKey: dieselbe Anfrage wiederholt liefert den ersten Eintrag mit replayed=true, anderer Inhalt ist 409.",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: BudgetsCreateParams;
+      query: BudgetsCreateQuery;
+      body: BudgetsCreateBody;
+      response: BudgetsCreateResponse;
+      responseData: BudgetsCreateResponseData;
+    },
+  },
+  // Contract source: explicit
+  "budgets_events": {
+    method: "GET",
+    path: "/bookkeeping/budgets/:id/events",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","budgets"],
+      summary: "Journal eines Budgets",
+      description: "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe, month die eines Budgetmonats.",
+      validated: {"params":true,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: BudgetsEventsParams;
+      query: BudgetsEventsQuery;
+      body: BudgetsEventsBody;
+      response: BudgetsEventsResponse;
+      responseData: BudgetsEventsResponseData;
+    },
+  },
+  // Contract source: explicit
+  "budgets_set_limit": {
+    method: "PUT",
+    path: "/bookkeeping/budgets/:id/limit",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","budgets"],
+      summary: "Monatsgrenze setzen",
+      description: "Nur Firmenadmin. Setzt genau limitCents, ab fromMonth (Standard laufender Monat, frühestens Vormonat) bis throughMonth. Nach einer befristeten Grenze gilt wieder die vorherige. Eine Grenze unter dem Verbrauch ist erlaubt und stoppt weitere Buchungen, 0 stoppt alles.",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: BudgetsSetLimitParams;
+      query: BudgetsSetLimitQuery;
+      body: BudgetsSetLimitBody;
+      response: BudgetsSetLimitResponse;
+      responseData: BudgetsSetLimitResponseData;
     },
   },
   // Contract source: explicit

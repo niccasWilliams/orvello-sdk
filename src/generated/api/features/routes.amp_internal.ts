@@ -149,6 +149,275 @@ export type InternalAmpReceiptAnalysisFeedbackResponseData = {
 };
 export type InternalAmpReceiptAnalysisFeedbackResponse = InternalAmpReceiptAnalysisFeedbackResponseData;
 
+export type InternalAmpBudgetsListParams = {
+  companyId: number;
+};
+export type InternalAmpBudgetsListQuery = {
+  month?: string;
+};
+export type InternalAmpBudgetsListBody = undefined;
+export type InternalAmpBudgetsListResponseData = {
+  month: string;
+  items: Array<{
+  id: number;
+  purpose: string;
+  name: string;
+  currency: string;
+  month: string;
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+}>;
+};
+export type InternalAmpBudgetsListResponse = InternalAmpBudgetsListResponseData;
+
+export type InternalAmpBudgetsEventsParams = {
+  companyId: number;
+  budgetId: number;
+};
+export type InternalAmpBudgetsEventsQuery = {
+  month?: string;
+  expenseId?: number;
+  beforeId?: number;
+};
+export type InternalAmpBudgetsEventsBody = undefined;
+export type InternalAmpBudgetsEventsResponseData = {
+  items: Array<{
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+}>;
+  nextBeforeId: number | null;
+};
+export type InternalAmpBudgetsEventsResponse = InternalAmpBudgetsEventsResponseData;
+
+export type InternalAmpBudgetsReserveParams = {
+  companyId: number;
+  budgetId: number;
+};
+export type InternalAmpBudgetsReserveQuery = undefined;
+export type InternalAmpBudgetsReserveBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  amountCents: number;
+  currency: "EUR" | "USD" | "GBP" | "CHF";
+  expiresInMinutes?: number;
+  triggeredBy: string;
+};
+export type InternalAmpBudgetsReserveResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type InternalAmpBudgetsReserveResponse = InternalAmpBudgetsReserveResponseData;
+
+export type InternalAmpBudgetsConsumeParams = {
+  companyId: number;
+  reservationId: number;
+};
+export type InternalAmpBudgetsConsumeQuery = undefined;
+export type InternalAmpBudgetsConsumeBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  amountCents: number;
+  currency: "EUR" | "USD" | "GBP" | "CHF";
+  triggeredBy: string;
+};
+export type InternalAmpBudgetsConsumeResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type InternalAmpBudgetsConsumeResponse = InternalAmpBudgetsConsumeResponseData;
+
+export type InternalAmpBudgetsReleaseParams = {
+  companyId: number;
+  reservationId: number;
+};
+export type InternalAmpBudgetsReleaseQuery = undefined;
+export type InternalAmpBudgetsReleaseBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  triggeredBy: string;
+};
+export type InternalAmpBudgetsReleaseResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type InternalAmpBudgetsReleaseResponse = InternalAmpBudgetsReleaseResponseData;
+
+export type InternalAmpBudgetsSetLimitParams = {
+  companyId: number;
+  budgetId: number;
+};
+export type InternalAmpBudgetsSetLimitQuery = undefined;
+export type InternalAmpBudgetsSetLimitBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  limitCents: number;
+  currency: "EUR" | "USD" | "GBP" | "CHF";
+  fromMonth?: string;
+  throughMonth?: string;
+  triggeredBy: string;
+  approvedBy: string;
+};
+export type InternalAmpBudgetsSetLimitResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type InternalAmpBudgetsSetLimitResponse = InternalAmpBudgetsSetLimitResponseData;
+
 export const apiRoutes_amp_internal = {
   // Contract source: explicit
   "internal_amp_receipt_analysis_analyze": {
@@ -186,6 +455,114 @@ export const apiRoutes_amp_internal = {
       body: InternalAmpReceiptAnalysisFeedbackBody;
       response: InternalAmpReceiptAnalysisFeedbackResponse;
       responseData: InternalAmpReceiptAnalysisFeedbackResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_list": {
+    method: "GET",
+    path: "/internal/amp/v1/budgets/companies/:companyId",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Budgetstand einer eigenen Firma (nur AMP mit Dienstausweis).",
+      validated: {"params":true,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsListParams;
+      query: InternalAmpBudgetsListQuery;
+      body: InternalAmpBudgetsListBody;
+      response: InternalAmpBudgetsListResponse;
+      responseData: InternalAmpBudgetsListResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_events": {
+    method: "GET",
+    path: "/internal/amp/v1/budgets/companies/:companyId/:budgetId/events",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Journal eines Budgets, neueste zuerst (nur AMP mit Dienstausweis).",
+      validated: {"params":true,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsEventsParams;
+      query: InternalAmpBudgetsEventsQuery;
+      body: InternalAmpBudgetsEventsBody;
+      response: InternalAmpBudgetsEventsResponse;
+      responseData: InternalAmpBudgetsEventsResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_reserve": {
+    method: "POST",
+    path: "/internal/amp/v1/budgets/companies/:companyId/:budgetId/reservations",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Betrag vor einer Ausgabe reservieren (nur AMP mit Dienstausweis).",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsReserveParams;
+      query: InternalAmpBudgetsReserveQuery;
+      body: InternalAmpBudgetsReserveBody;
+      response: InternalAmpBudgetsReserveResponse;
+      responseData: InternalAmpBudgetsReserveResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_consume": {
+    method: "POST",
+    path: "/internal/amp/v1/budgets/companies/:companyId/reservations/:reservationId/consume",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Reservierung mit dem tatsaechlichen Betrag verbrauchen (nur AMP mit Dienstausweis).",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsConsumeParams;
+      query: InternalAmpBudgetsConsumeQuery;
+      body: InternalAmpBudgetsConsumeBody;
+      response: InternalAmpBudgetsConsumeResponse;
+      responseData: InternalAmpBudgetsConsumeResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_release": {
+    method: "POST",
+    path: "/internal/amp/v1/budgets/companies/:companyId/reservations/:reservationId/release",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Reservierung freigeben (nur AMP mit Dienstausweis).",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsReleaseParams;
+      query: InternalAmpBudgetsReleaseQuery;
+      body: InternalAmpBudgetsReleaseBody;
+      response: InternalAmpBudgetsReleaseResponse;
+      responseData: InternalAmpBudgetsReleaseResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_set_limit": {
+    method: "PUT",
+    path: "/internal/amp/v1/budgets/companies/:companyId/:budgetId/limit",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Monatsgrenze nach genehmigtem Change setzen (nur AMP mit eigenem Scope).",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsSetLimitParams;
+      query: InternalAmpBudgetsSetLimitQuery;
+      body: InternalAmpBudgetsSetLimitBody;
+      response: InternalAmpBudgetsSetLimitResponse;
+      responseData: InternalAmpBudgetsSetLimitResponseData;
     },
   },
 } as const;

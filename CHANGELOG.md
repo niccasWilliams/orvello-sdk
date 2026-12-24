@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.12 - 2026-12-24
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: BudgetsListParams, BudgetsListQuery, BudgetsListBody, BudgetsListResponseData, BudgetsListResponse, BudgetsCreateParams, BudgetsCreateQuery, BudgetsCreateBody (+42)
+
 ## 0.8.11 - 2026-12-24
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
