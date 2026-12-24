@@ -6712,10 +6712,10 @@ export type OAuth2Client = {
   maxTokensPerClient: number;
   /**
    * Security
-   * JSON array of whitelisted IPs (null = any)
+   * JSON array of allowed addresses and networks (null = any), src/util/ip-allowlist.ts
    */
   allowedIps: string | null;
-  /** JSON array of whitelisted origins for CORS */
+  /** Unused: a machine client sends no Origin. Neither accepted nor shown */
   allowedOrigins: string | null;
   /** Requests per minute */
   rateLimitPerMinute: number;
@@ -6813,10 +6813,10 @@ export type OAuth2ClientInsert = {
   maxTokensPerClient?: number;
   /**
    * Security
-   * JSON array of whitelisted IPs (null = any)
+   * JSON array of allowed addresses and networks (null = any), src/util/ip-allowlist.ts
    */
   allowedIps?: string | null;
-  /** JSON array of whitelisted origins for CORS */
+  /** Unused: a machine client sends no Origin. Neither accepted nor shown */
   allowedOrigins?: string | null;
   /** Requests per minute */
   rateLimitPerMinute?: number;
@@ -6984,6 +6984,7 @@ export type UnsensitiveOAuth2Client = Omit<
     | "previousClientSecretHash"
     | "previousClientSecretFingerprint"
     | "previousPepperVersion"
+    | "allowedOrigins"
 > & { hasPreviousSecret?: boolean };
 
 
