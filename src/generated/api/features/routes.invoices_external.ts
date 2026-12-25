@@ -10,6 +10,7 @@ export type InvoicesPreviewExternalBody = {
   idempotencyKey?: string;
   companyId?: number | null;
   costCenterId?: number | null;
+  brandKey?: string | null;
   paymentAccountId?: number | null;
   bankFallbackAccountId?: number | null;
   customerName?: string | null;
@@ -308,6 +309,7 @@ export type InvoicesCreateExternalBody = {
   idempotencyKey?: string;
   companyId?: number | null;
   costCenterId?: number | null;
+  brandKey?: string | null;
   paymentAccountId?: number | null;
   bankFallbackAccountId?: number | null;
   customerName?: string | null;
@@ -364,6 +366,7 @@ export type InvoicesDryRunExternalBody = {
   idempotencyKey?: string;
   companyId?: number | null;
   costCenterId?: number | null;
+  brandKey?: string | null;
   paymentAccountId?: number | null;
   bankFallbackAccountId?: number | null;
   customerName?: string | null;

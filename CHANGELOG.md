@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.14 - 2026-12-25
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: BookkeepingRevenuesSetCostCenterParams, BookkeepingRevenuesSetCostCenterQuery, BookkeepingRevenuesSetCostCenterBody, BookkeepingRevenuesSetCostCenterResponseData, BookkeepingRevenuesSetCostCenterResponse, BookkeepingExpensesSetCostCenterParams, BookkeepingExpensesSetCostCenterQuery, BookkeepingExpensesSetCostCenterBody (+12)
+
 ## 0.8.13 - 2026-12-24
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).

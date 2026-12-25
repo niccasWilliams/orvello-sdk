@@ -1950,6 +1950,11 @@ export type CompanyCostCenter = {
   replyToEmail: string | null;
   supportEmail: string | null;
   website: string | null;
+  /**
+   * Slug der Marke in AMP (TSK-000757 #9090). Gesetzt: der Abgleich fuehrt Name, Farbe, Website, Support,
+   * Absendername, Antwortadresse und Logo (platform-brand.ts). Null: hier angelegt, alles gehoert dem Menschen.
+   */
+  platformBrandKey: string | null;
 };
 
 export type CompanyCostCenterInsert = {
@@ -1985,6 +1990,11 @@ export type CompanyCostCenterInsert = {
   replyToEmail?: string | null;
   supportEmail?: string | null;
   website?: string | null;
+  /**
+   * Slug der Marke in AMP (TSK-000757 #9090). Gesetzt: der Abgleich fuehrt Name, Farbe, Website, Support,
+   * Absendername, Antwortadresse und Logo (platform-brand.ts). Null: hier angelegt, alles gehoert dem Menschen.
+   */
+  platformBrandKey?: string | null;
 };
 
 export type CompanyCostCenterId = number;

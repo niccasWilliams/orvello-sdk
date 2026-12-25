@@ -782,6 +782,98 @@ export type OverviewTaxResponseData = {
 };
 export type OverviewTaxResponse = import("../types").ApiEnvelope<OverviewTaxResponseData>;
 
+export type OverviewCostCentersParams = undefined;
+export type OverviewCostCentersQuery = {
+  from?: string;
+  to?: string;
+};
+export type OverviewCostCentersBody = undefined;
+export type OverviewCostCentersResponseData = {
+  companyId: number;
+  period: {
+  from: string;
+  to: string;
+};
+  asOf: string;
+  currency: string;
+  costCenters: Array<{
+  id: number;
+  name: string;
+  code: string;
+  colour: string | null;
+  isBrand: boolean;
+  isDefaultBrand: boolean;
+  isArchived: boolean;
+  figures: {
+  revenue: number;
+  expenses: number;
+  result: number;
+  months: Array<{
+  month: string;
+  revenue: number;
+  expenses: number;
+}>;
+  invoices: Array<{
+  currency: string;
+  invoiceCount: number;
+  open: {
+  count: number;
+  amount: string;
+};
+  overdue: {
+  count: number;
+  amount: string;
+};
+}>;
+};
+}>;
+  unassigned: {
+  revenue: number;
+  expenses: number;
+  result: number;
+  months: Array<{
+  month: string;
+  revenue: number;
+  expenses: number;
+}>;
+  invoices: Array<{
+  currency: string;
+  invoiceCount: number;
+  open: {
+  count: number;
+  amount: string;
+};
+  overdue: {
+  count: number;
+  amount: string;
+};
+}>;
+} | null;
+  company: {
+  revenue: number;
+  expenses: number;
+  result: number;
+  months: Array<{
+  month: string;
+  revenue: number;
+  expenses: number;
+}>;
+  invoices: Array<{
+  currency: string;
+  invoiceCount: number;
+  open: {
+  count: number;
+  amount: string;
+};
+  overdue: {
+  count: number;
+  amount: string;
+};
+}>;
+} | null;
+};
+export type OverviewCostCentersResponse = import("../types").ApiEnvelope<OverviewCostCentersResponseData>;
+
 export type OverviewTasksParams = undefined;
 export type OverviewTasksQuery = {
 
@@ -1038,6 +1130,25 @@ export const apiRoutes_overview = {
       body: OverviewTaxBody;
       response: OverviewTaxResponse;
       responseData: OverviewTaxResponseData;
+    },
+  },
+  // Contract source: explicit
+  "overview_cost_centers": {
+    method: "GET",
+    path: "/overview/cost-centers",
+    auth: {"type":"frontend_bearer_http"},
+    meta: {
+      tags: ["overview"],
+      summary: "Umsatz, offene Rechnungen und Ausgaben je Kostenstelle (Marke)",
+      description: "Zahlen der aktiven Firma je Kostenstelle für from bis to (JJJJ-MM-TT, beide eingeschlossen, höchstens fünf Kalenderjahre, ohne Angabe das laufende Jahr), dazu die Belege ohne Zuordnung und die Summe der Firma. revenue und expenses sind Zufluss und Abfluss brutto in Firmenwährung, dieselben Posten wie GET /bookkeeping/reports/summary: nur bestätigte Belege, Storno-Paare heben sich auf, Entwürfe und nicht abzugsfähige Ausgaben zählen nicht, Anlagen zählen mit ihrer AfA statt mit dem Kaufpreis. invoices nennt je Rechnungswährung die Zahl der im Zeitraum ausgestellten Rechnungen und die heute offenen und überfälligen Restforderungen wie GET /invoices/summary. Alle Kostenstellen plus unassigned ergeben company. Mit eingeschränkter Kostenstellen-Sicht kommen nur die freigegebenen Kostenstellen, unassigned und company sind null. Recht Buchhaltung (sonst 403 PERMISSION_DENIED), ohne Firmenauswahl 409 NO_COMPANY_SELECTED.",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: OverviewCostCentersParams;
+      query: OverviewCostCentersQuery;
+      body: OverviewCostCentersBody;
+      response: OverviewCostCentersResponse;
+      responseData: OverviewCostCentersResponseData;
     },
   },
   // Contract source: explicit

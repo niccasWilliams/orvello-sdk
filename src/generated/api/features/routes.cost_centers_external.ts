@@ -24,6 +24,7 @@ export type CostCentersListExternalResponseData = {
   invoiceLayoutVariant: string | null;
   hasWhiteLogo: boolean;
   hasDarkLogo: boolean;
+  platformBrandKey: string | null;
 }>;
   total: number;
 };
@@ -50,6 +51,7 @@ export type CostCentersGetExternalResponseData = {
   invoiceLayoutVariant: string | null;
   hasWhiteLogo: boolean;
   hasDarkLogo: boolean;
+  platformBrandKey: string | null;
 };
 export type CostCentersGetExternalResponse = import("../types").ApiEnvelope<CostCentersGetExternalResponseData>;
 
@@ -88,6 +90,7 @@ export type CostCentersCreateExternalResponseData = {
   invoiceLayoutVariant: string | null;
   hasWhiteLogo: boolean;
   hasDarkLogo: boolean;
+  platformBrandKey: string | null;
 };
 export type CostCentersCreateExternalResponse = import("../types").ApiEnvelope<CostCentersCreateExternalResponseData>;
 
@@ -128,6 +131,7 @@ export type CostCentersUpdateExternalResponseData = {
   invoiceLayoutVariant: string | null;
   hasWhiteLogo: boolean;
   hasDarkLogo: boolean;
+  platformBrandKey: string | null;
 };
 export type CostCentersUpdateExternalResponse = import("../types").ApiEnvelope<CostCentersUpdateExternalResponseData>;
 

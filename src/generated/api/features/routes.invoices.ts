@@ -596,6 +596,7 @@ export type InvoicesSearchQuery = {
   asOf?: string;
   sortBy?: "createdAt" | "invoiceDate" | "dueDate" | "totalAmount";
   sortDir?: "asc" | "desc";
+  costCenterId?: "none" | number;
 };
 export type InvoicesSearchBody = undefined;
 export type InvoicesSearchResponseData = PaginatedResult<Invoice & { versionCount: number; corrections: Array<Pick<Invoice, 'id'|'invoiceNumber'|'status'|'totalAmount'|'currency'|'invoiceDate'|'s3Key'|'publicShareToken'> & { documentType: 'credit_note'|'cancellation' }>; customerDisplayName?: string | null; openAmount?: string; dunningLevel?: 'level0'|'level1'|'level2'|'level3'|null; suggestedDunningLevel?: 'level0'|'level1'|'level2'|'level3'|null }>;
@@ -618,6 +619,7 @@ export type InvoicesSummaryQuery = {
   receivable?: "open" | "overdue" | "upcoming" | "settled";
   withinDays?: number;
   asOf?: string;
+  costCenterId?: "none" | number;
 };
 export type InvoicesSummaryBody = undefined;
 export type InvoicesSummaryResponseData = {
@@ -669,6 +671,27 @@ export type InvoicesSummaryResponseData = {
 };
 };
 export type InvoicesSummaryResponse = import("../types").ApiEnvelope<InvoicesSummaryResponseData>;
+
+export type InvoicesSetCostCenterParams = undefined;
+export type InvoicesSetCostCenterQuery = undefined;
+export type InvoicesSetCostCenterBody = {
+  ids: Array<number>;
+  costCenterId: number | null;
+};
+export type InvoicesSetCostCenterResponseData = {
+  updated: number;
+  unchanged: number;
+  items: Array<{
+  id: number;
+  invoiceNumber: string;
+  before: number | null;
+  after: number | null;
+  effect: "assignment" | "assignment_and_appearance";
+  correctsInvoiceId: number | null;
+  revenueIds: Array<number>;
+}>;
+};
+export type InvoicesSetCostCenterResponse = import("../types").ApiEnvelope<InvoicesSetCostCenterResponseData>;
 
 export type InvoicesListPendingParams = undefined;
 export type InvoicesListPendingQuery = {
@@ -1542,7 +1565,7 @@ export const apiRoutes_invoices = {
     meta: {
       tags: ["invoices"],
       summary: "Rechnungen suchen/listen",
-      description: "Paginierte Suche über Rechnungen. Standardmäßig werden nur Original-Rechnungen (documentType=invoice) paginiert; Korrekturdokumente (GS/ST) sind als corrections[] direkt auf der jeweiligen Rechnung eingebettet. Pagination-Limits gelten nur für Original-Rechnungen. Suche nach einer Korrekturnummer (z.B. 'GS-2026') liefert die zugehörige Original-Rechnung. Mit ?documentType=credit_note,cancellation kann ein flaches Listing nur der Korrekturdokumente abgerufen werden. Jede Zeile trägt customerDisplayName (Kundenfirma, sonst der Kundenname der Rechnung); mit dem Recht Buchhaltung zusätzlich openAmount (Restforderung), dunningLevel (letzte Mahnstufe) und suggestedDunningLevel (fällige nächste Mahnstufe wie in den Mahnvorschlägen, sonst null). receivable=open|overdue|upcoming|settled filtert nach Forderungsstand und trifft dieselbe Menge wie open und overdue der Kennzahlen; asOf (ISO) ist der Stichtag dafür, Standard ist jetzt. receivable=upcoming zeigt offene Forderungen, die nach dem Stichtag und binnen withinDays Tagen (Standard 7) fällig werden, deckungsgleich mit \"in 7 Tagen fällig\" der Übersicht. Kennzahlen über die ganze gefilterte Menge liefert GET /invoices/summary mit denselben Filtern.",
+      description: "Paginierte Suche über Rechnungen. Standardmäßig werden nur Original-Rechnungen (documentType=invoice) paginiert; Korrekturdokumente (GS/ST) sind als corrections[] direkt auf der jeweiligen Rechnung eingebettet. Pagination-Limits gelten nur für Original-Rechnungen. Suche nach einer Korrekturnummer (z.B. 'GS-2026') liefert die zugehörige Original-Rechnung. Mit ?documentType=credit_note,cancellation kann ein flaches Listing nur der Korrekturdokumente abgerufen werden. Jede Zeile trägt customerDisplayName (Kundenfirma, sonst der Kundenname der Rechnung); mit dem Recht Buchhaltung zusätzlich openAmount (Restforderung), dunningLevel (letzte Mahnstufe) und suggestedDunningLevel (fällige nächste Mahnstufe wie in den Mahnvorschlägen, sonst null). receivable=open|overdue|upcoming|settled filtert nach Forderungsstand und trifft dieselbe Menge wie open und overdue der Kennzahlen; asOf (ISO) ist der Stichtag dafür, Standard ist jetzt. receivable=upcoming zeigt offene Forderungen, die nach dem Stichtag und binnen withinDays Tagen (Standard 7) fällig werden, deckungsgleich mit \"in 7 Tagen fällig\" der Übersicht. costCenterId filtert nach Kostenstelle (Marke), none zeigt Rechnungen ohne Zuordnung; der Filter verengt nur die Kostenstellen-Sicht des Benutzers. Kennzahlen über die ganze gefilterte Menge liefert GET /invoices/summary mit denselben Filtern.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
@@ -1570,6 +1593,25 @@ export const apiRoutes_invoices = {
       body: InvoicesSummaryBody;
       response: InvoicesSummaryResponse;
       responseData: InvoicesSummaryResponseData;
+    },
+  },
+  // Contract source: explicit
+  "invoices_set_cost_center": {
+    method: "POST",
+    path: "/invoices/cost-center",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["invoices"],
+      summary: "Kostenstelle mehrerer Rechnungen setzen oder entfernen",
+      description: "Setzt die Kostenstelle (Marke) für bis zu 200 Rechnungen der gewählten Firma, null entfernt sie. Alles oder nichts in einer Transaktion. Geändert wird nur die Zuordnung: PDF, festgehaltener Markenstand, Nummer, E-Rechnung und Fassungen bleiben, es geht keine Mail raus. Gutschriften und Stornos der Rechnung, die gebuchte Einnahme (revenueIds) und die Sichtbarkeit der Ablage-Dokumente ziehen mit; mitgezogene Korrekturbelege stehen mit correctsInvoiceId in items. effect je Rechnung: assignment heißt, das vorhandene PDF bleibt; assignment_and_appearance heißt, es gibt noch kein PDF (Entwurf) und es entsteht später im Bild der neuen Marke. Verlangt Firmen-Editor und Zugriff auf die bisherige (sonst 404 INVOICE_NOT_FOUND mit meta.invoiceId) und die neue Kostenstelle (403 COST_CENTER_ACCESS_DENIED, fremd 404 COST_CENTER_NOT_FOUND, archiviert 422 COST_CENTER_ARCHIVED). Ein Korrekturbeleg ohne sein Original: 422 CORRECTION_FOLLOWS_INVOICE mit meta.originalInvoiceId. Festgeschriebener Zeitraum von Rechnung oder Einnahme: 422 BOOKKEEPING_PERIOD_LOCKED. Je geänderter Rechnung und Einnahme ein Protokolleintrag mit altem und neuem Wert.",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: InvoicesSetCostCenterParams;
+      query: InvoicesSetCostCenterQuery;
+      body: InvoicesSetCostCenterBody;
+      response: InvoicesSetCostCenterResponse;
+      responseData: InvoicesSetCostCenterResponseData;
     },
   },
   // Contract source: explicit

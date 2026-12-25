@@ -8,4 +8,4 @@
 //
 // `test/diagnose.test.ts` recomputes this from `src/generated` on every
 // `npm run check`, so a hand-edited contract cannot leave the constant stale.
-export const CONTRACT_SHA256 = "cc66886232b7716c30af08af46cf973d7f147fc8e568579b089ad04a762b1934";
+export const CONTRACT_SHA256 = "88ebce88be79083ddf816ff163bc921fd76246176e50d1d73ca0224c9c397e6b";

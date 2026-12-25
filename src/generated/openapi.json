@@ -41894,6 +41894,12 @@
                       }
                     ]
                   },
+                  "brandKey": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "paymentAccountId": {
                     "anyOf": [
                       {
@@ -43293,6 +43299,12 @@
                       }
                     ]
                   },
+                  "brandKey": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "paymentAccountId": {
                     "anyOf": [
                       {
@@ -44424,6 +44436,12 @@
                       {
                         "type": "null"
                       }
+                    ]
+                  },
+                  "brandKey": {
+                    "type": [
+                      "string",
+                      "null"
                     ]
                   },
                   "paymentAccountId": {
@@ -46080,7 +46098,7 @@
           "invoices"
         ],
         "summary": "Rechnungen suchen/listen",
-        "description": "Paginierte Suche über Rechnungen. Standardmäßig werden nur Original-Rechnungen (documentType=invoice) paginiert; Korrekturdokumente (GS/ST) sind als corrections[] direkt auf der jeweiligen Rechnung eingebettet. Pagination-Limits gelten nur für Original-Rechnungen. Suche nach einer Korrekturnummer (z.B. 'GS-2026') liefert die zugehörige Original-Rechnung. Mit ?documentType=credit_note,cancellation kann ein flaches Listing nur der Korrekturdokumente abgerufen werden. Jede Zeile trägt customerDisplayName (Kundenfirma, sonst der Kundenname der Rechnung); mit dem Recht Buchhaltung zusätzlich openAmount (Restforderung), dunningLevel (letzte Mahnstufe) und suggestedDunningLevel (fällige nächste Mahnstufe wie in den Mahnvorschlägen, sonst null). receivable=open|overdue|upcoming|settled filtert nach Forderungsstand und trifft dieselbe Menge wie open und overdue der Kennzahlen; asOf (ISO) ist der Stichtag dafür, Standard ist jetzt. receivable=upcoming zeigt offene Forderungen, die nach dem Stichtag und binnen withinDays Tagen (Standard 7) fällig werden, deckungsgleich mit \"in 7 Tagen fällig\" der Übersicht. Kennzahlen über die ganze gefilterte Menge liefert GET /invoices/summary mit denselben Filtern.",
+        "description": "Paginierte Suche über Rechnungen. Standardmäßig werden nur Original-Rechnungen (documentType=invoice) paginiert; Korrekturdokumente (GS/ST) sind als corrections[] direkt auf der jeweiligen Rechnung eingebettet. Pagination-Limits gelten nur für Original-Rechnungen. Suche nach einer Korrekturnummer (z.B. 'GS-2026') liefert die zugehörige Original-Rechnung. Mit ?documentType=credit_note,cancellation kann ein flaches Listing nur der Korrekturdokumente abgerufen werden. Jede Zeile trägt customerDisplayName (Kundenfirma, sonst der Kundenname der Rechnung); mit dem Recht Buchhaltung zusätzlich openAmount (Restforderung), dunningLevel (letzte Mahnstufe) und suggestedDunningLevel (fällige nächste Mahnstufe wie in den Mahnvorschlägen, sonst null). receivable=open|overdue|upcoming|settled filtert nach Forderungsstand und trifft dieselbe Menge wie open und overdue der Kennzahlen; asOf (ISO) ist der Stichtag dafür, Standard ist jetzt. receivable=upcoming zeigt offene Forderungen, die nach dem Stichtag und binnen withinDays Tagen (Standard 7) fällig werden, deckungsgleich mit \"in 7 Tagen fällig\" der Übersicht. costCenterId filtert nach Kostenstelle (Marke), none zeigt Rechnungen ohne Zuordnung; der Filter verengt nur die Kostenstellen-Sicht des Benutzers. Kennzahlen über die ganze gefilterte Menge liefert GET /invoices/summary mit denselben Filtern.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -46308,6 +46326,24 @@
               "enum": [
                 "asc",
                 "desc"
+              ]
+            }
+          },
+          {
+            "name": "costCenterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "none"
+                },
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
               ]
             }
           }
@@ -46750,8 +46786,231 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "costCenterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "none"
+                },
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              ]
+            }
           }
         ],
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
+    "/invoices/cost-center": {
+      "post": {
+        "operationId": "invoices_set_cost_center",
+        "tags": [
+          "invoices"
+        ],
+        "summary": "Kostenstelle mehrerer Rechnungen setzen oder entfernen",
+        "description": "Setzt die Kostenstelle (Marke) für bis zu 200 Rechnungen der gewählten Firma, null entfernt sie. Alles oder nichts in einer Transaktion. Geändert wird nur die Zuordnung: PDF, festgehaltener Markenstand, Nummer, E-Rechnung und Fassungen bleiben, es geht keine Mail raus. Gutschriften und Stornos der Rechnung, die gebuchte Einnahme (revenueIds) und die Sichtbarkeit der Ablage-Dokumente ziehen mit; mitgezogene Korrekturbelege stehen mit correctsInvoiceId in items. effect je Rechnung: assignment heißt, das vorhandene PDF bleibt; assignment_and_appearance heißt, es gibt noch kein PDF (Entwurf) und es entsteht später im Bild der neuen Marke. Verlangt Firmen-Editor und Zugriff auf die bisherige (sonst 404 INVOICE_NOT_FOUND mit meta.invoiceId) und die neue Kostenstelle (403 COST_CENTER_ACCESS_DENIED, fremd 404 COST_CENTER_NOT_FOUND, archiviert 422 COST_CENTER_ARCHIVED). Ein Korrekturbeleg ohne sein Original: 422 CORRECTION_FOLLOWS_INVOICE mit meta.originalInvoiceId. Festgeschriebener Zeitraum von Rechnung oder Einnahme: 422 BOOKKEEPING_PERIOD_LOCKED. Je geänderter Rechnung und Einnahme ein Protokolleintrag mit altem und neuem Wert.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "updated": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "unchanged": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "invoiceNumber": {
+                                    "type": "string"
+                                  },
+                                  "before": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "after": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "effect": {
+                                    "type": "string",
+                                    "enum": [
+                                      "assignment",
+                                      "assignment_and_appearance"
+                                    ]
+                                  },
+                                  "correctsInvoiceId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "revenueIds": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "invoiceNumber",
+                                  "before",
+                                  "after",
+                                  "effect",
+                                  "correctsInvoiceId",
+                                  "revenueIds"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "updated",
+                            "unchanged",
+                            "items"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "costCenterId": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "ids",
+                  "costCenterId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
         "security": [
           {
             "frontendBearer": []
@@ -50214,7 +50473,7 @@
           "revenues"
         ],
         "summary": "Einnahmen suchen",
-        "description": "Paginierte Suche über alle Einnahmen mit Filteroptionen (Zeitraum, Status, Suchbegriff, hasReceipt=false für Einnahmen ohne Nachweis). Je Zeile Rechnungsnummer, Kunde, Kostenstelle und Zuordnungsstand; summary.withoutReceiptCount zählt die Einnahmen ohne Nachweis in der gefilterten Menge. sortBy auch category und paymentStatus. Optional kann nach `invoiceId` oder `assetId` gefiltert werden, um z.B. Veräußerungserlöse einer Anlage direkt zu finden.",
+        "description": "Paginierte Suche über alle Einnahmen mit Filteroptionen (Zeitraum, Status, Suchbegriff, hasReceipt=false für Einnahmen ohne Nachweis, costCenterId für eine Kostenstelle oder none für ohne Zuordnung). Je Zeile Rechnungsnummer, Kunde, Kostenstelle und Zuordnungsstand; summary.withoutReceiptCount zählt die Einnahmen ohne Nachweis in der gefilterten Menge. sortBy auch category und paymentStatus. Optional kann nach `invoiceId` oder `assetId` gefiltert werden, um z.B. Veräußerungserlöse einer Anlage direkt zu finden.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -50372,6 +50631,24 @@
             "required": false,
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "name": "costCenterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "none"
+                },
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              ]
             }
           },
           {
@@ -50827,6 +51104,24 @@
             "required": false,
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "name": "costCenterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "none"
+                },
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              ]
             }
           },
           {
@@ -53079,6 +53374,178 @@
         ]
       }
     },
+    "/bookkeeping/revenues/cost-center": {
+      "post": {
+        "operationId": "bookkeeping_revenues_set_cost_center",
+        "tags": [
+          "bookkeeping",
+          "revenues"
+        ],
+        "summary": "Kostenstelle mehrerer Einnahmen setzen oder entfernen",
+        "description": "Setzt die Kostenstelle (Marke) für bis zu 200 Einnahmen der gewählten Firma, null entfernt sie. Alles oder nichts in einer Transaktion, auch für bestätigte Einnahmen. Verlangt Firmen-Editor und Zugriff auf die bisherige (sonst 404 REVENUE_NOT_FOUND mit meta.revenueId) und die neue Kostenstelle (403 COST_CENTER_ACCESS_DENIED, fremd 404 COST_CENTER_NOT_FOUND, archiviert 422 COST_CENTER_ARCHIVED). Eine Einnahme zu einer Rechnung folgt der Rechnung: 422 REVENUE_FOLLOWS_INVOICE mit meta.invoiceId, dann invoices_set_cost_center verwenden. Festgeschriebener Zeitraum: 422 BOOKKEEPING_PERIOD_LOCKED. Je geänderter Einnahme entsteht ein Protokolleintrag revenue_update mit altem und neuem Wert; bereits passende zählen unter unchanged.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "updated": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "unchanged": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "before": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "after": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "before",
+                                  "after"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "updated",
+                            "unchanged",
+                            "items"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "costCenterId": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "ids",
+                  "costCenterId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
     "/bookkeeping/revenues/:id/confirm": {
       "post": {
         "operationId": "bookkeeping_revenues_confirm",
@@ -53794,7 +54261,7 @@
           "expenses"
         ],
         "summary": "Ausgaben suchen",
-        "description": "Paginierte Suche über alle Ausgaben mit Filteroptionen (Zeitraum, Status, Kategorie, Suchbegriff, hasReceipt=false für Ausgaben ohne Nachweis). summary.withoutReceiptCount zählt die Ausgaben ohne Nachweis in der gefilterten Menge. sortBy auch vendor, category und paymentStatus. Gibt eine paginierte Liste von BookkeepingExpense-Objekten zurück. receiptPayment je Zeile wie bei bookkeeping_expenses_get_by_id.",
+        "description": "Paginierte Suche über alle Ausgaben mit Filteroptionen (Zeitraum, Status, Kategorie, Suchbegriff, hasReceipt=false für Ausgaben ohne Nachweis, costCenterId für eine Kostenstelle oder none für ohne Zuordnung). summary.withoutReceiptCount zählt die Ausgaben ohne Nachweis in der gefilterten Menge. sortBy auch vendor, category und paymentStatus. Gibt eine paginierte Liste von BookkeepingExpense-Objekten zurück. receiptPayment je Zeile wie bei bookkeeping_expenses_get_by_id.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -53966,6 +54433,24 @@
             "required": false,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "costCenterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "none"
+                },
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              ]
             }
           },
           {
@@ -54861,6 +55346,24 @@
             }
           },
           {
+            "name": "costCenterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "none"
+                },
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              ]
+            }
+          },
+          {
             "name": "sortBy",
             "in": "query",
             "required": false,
@@ -55080,6 +55583,200 @@
                 "required": [
                   "ids",
                   "patch"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
+    "/bookkeeping/expenses/cost-center": {
+      "post": {
+        "operationId": "bookkeeping_expenses_set_cost_center",
+        "tags": [
+          "bookkeeping",
+          "expenses"
+        ],
+        "summary": "Kostenstelle mehrerer Ausgaben setzen oder entfernen",
+        "description": "Setzt die Kostenstelle (Marke) für bis zu 200 Ausgaben der gewählten Firma, null entfernt sie. Alles oder nichts in einer Transaktion, auch für bestätigte Ausgaben. Die Gegenbuchung eines Stornos (steht mit reversalOfId in items) und die aktivierte Anlage (assetIds) ziehen mit, damit Ausgaben und Abschreibung bei derselben Marke zählen. Verlangt Firmen-Editor und Zugriff auf die bisherige (sonst 404 EXPENSE_NOT_FOUND mit meta.expenseId) und die neue Kostenstelle (403 COST_CENTER_ACCESS_DENIED, fremd 404 COST_CENTER_NOT_FOUND, archiviert 422 COST_CENTER_ARCHIVED). Eine Gegenbuchung ohne ihr Original: 422 REVERSAL_FOLLOWS_EXPENSE mit meta.originalExpenseId. Festgeschriebener Zeitraum von Ausgabe oder Anlage: 422 BOOKKEEPING_PERIOD_LOCKED. Je geänderter Ausgabe und Anlage ein Protokolleintrag (expense_update, asset_update) mit altem und neuem Wert; bereits passende zählen unter unchanged.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "updated": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "unchanged": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "before": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "after": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "reversalOfId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "assetIds": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "before",
+                                  "after",
+                                  "reversalOfId",
+                                  "assetIds"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "updated",
+                            "unchanged",
+                            "items"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "costCenterId": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "ids",
+                  "costCenterId"
                 ],
                 "additionalProperties": false
               }
@@ -98463,6 +99160,504 @@
         "x-transport": "either"
       }
     },
+    "/overview/cost-centers": {
+      "get": {
+        "operationId": "overview_cost_centers",
+        "tags": [
+          "overview"
+        ],
+        "summary": "Umsatz, offene Rechnungen und Ausgaben je Kostenstelle (Marke)",
+        "description": "Zahlen der aktiven Firma je Kostenstelle für from bis to (JJJJ-MM-TT, beide eingeschlossen, höchstens fünf Kalenderjahre, ohne Angabe das laufende Jahr), dazu die Belege ohne Zuordnung und die Summe der Firma. revenue und expenses sind Zufluss und Abfluss brutto in Firmenwährung, dieselben Posten wie GET /bookkeeping/reports/summary: nur bestätigte Belege, Storno-Paare heben sich auf, Entwürfe und nicht abzugsfähige Ausgaben zählen nicht, Anlagen zählen mit ihrer AfA statt mit dem Kaufpreis. invoices nennt je Rechnungswährung die Zahl der im Zeitraum ausgestellten Rechnungen und die heute offenen und überfälligen Restforderungen wie GET /invoices/summary. Alle Kostenstellen plus unassigned ergeben company. Mit eingeschränkter Kostenstellen-Sicht kommen nur die freigegebenen Kostenstellen, unassigned und company sind null. Recht Buchhaltung (sonst 403 PERMISSION_DENIED), ohne Firmenauswahl 409 NO_COMPANY_SELECTED.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "companyId": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "period": {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": "string"
+                                },
+                                "to": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "from",
+                                "to"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "asOf": {
+                              "type": "string"
+                            },
+                            "currency": {
+                              "type": "string"
+                            },
+                            "costCenters": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "colour": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "isBrand": {
+                                    "type": "boolean"
+                                  },
+                                  "isDefaultBrand": {
+                                    "type": "boolean"
+                                  },
+                                  "isArchived": {
+                                    "type": "boolean"
+                                  },
+                                  "figures": {
+                                    "type": "object",
+                                    "properties": {
+                                      "revenue": {
+                                        "type": "number"
+                                      },
+                                      "expenses": {
+                                        "type": "number"
+                                      },
+                                      "result": {
+                                        "type": "number"
+                                      },
+                                      "months": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "month": {
+                                              "type": "string"
+                                            },
+                                            "revenue": {
+                                              "type": "number"
+                                            },
+                                            "expenses": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "month",
+                                            "revenue",
+                                            "expenses"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "invoices": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "currency": {
+                                              "type": "string"
+                                            },
+                                            "invoiceCount": {
+                                              "type": "integer",
+                                              "minimum": -9007199254740991,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "open": {
+                                              "type": "object",
+                                              "properties": {
+                                                "count": {
+                                                  "type": "integer",
+                                                  "minimum": -9007199254740991,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "amount": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "count",
+                                                "amount"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "overdue": {
+                                              "type": "object",
+                                              "properties": {
+                                                "count": {
+                                                  "type": "integer",
+                                                  "minimum": -9007199254740991,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "amount": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "count",
+                                                "amount"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "currency",
+                                            "invoiceCount",
+                                            "open",
+                                            "overdue"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "revenue",
+                                      "expenses",
+                                      "result",
+                                      "months",
+                                      "invoices"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "code",
+                                  "colour",
+                                  "isBrand",
+                                  "isDefaultBrand",
+                                  "isArchived",
+                                  "figures"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "unassigned": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "revenue": {
+                                      "type": "number"
+                                    },
+                                    "expenses": {
+                                      "type": "number"
+                                    },
+                                    "result": {
+                                      "type": "number"
+                                    },
+                                    "months": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "month": {
+                                            "type": "string"
+                                          },
+                                          "revenue": {
+                                            "type": "number"
+                                          },
+                                          "expenses": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "month",
+                                          "revenue",
+                                          "expenses"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "invoices": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "currency": {
+                                            "type": "string"
+                                          },
+                                          "invoiceCount": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "open": {
+                                            "type": "object",
+                                            "properties": {
+                                              "count": {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "amount": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "count",
+                                              "amount"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "overdue": {
+                                            "type": "object",
+                                            "properties": {
+                                              "count": {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "amount": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "count",
+                                              "amount"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "currency",
+                                          "invoiceCount",
+                                          "open",
+                                          "overdue"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "revenue",
+                                    "expenses",
+                                    "result",
+                                    "months",
+                                    "invoices"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "company": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "revenue": {
+                                      "type": "number"
+                                    },
+                                    "expenses": {
+                                      "type": "number"
+                                    },
+                                    "result": {
+                                      "type": "number"
+                                    },
+                                    "months": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "month": {
+                                            "type": "string"
+                                          },
+                                          "revenue": {
+                                            "type": "number"
+                                          },
+                                          "expenses": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "month",
+                                          "revenue",
+                                          "expenses"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "invoices": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "currency": {
+                                            "type": "string"
+                                          },
+                                          "invoiceCount": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "open": {
+                                            "type": "object",
+                                            "properties": {
+                                              "count": {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "amount": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "count",
+                                              "amount"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "overdue": {
+                                            "type": "object",
+                                            "properties": {
+                                              "count": {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "amount": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "count",
+                                              "amount"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "currency",
+                                          "invoiceCount",
+                                          "open",
+                                          "overdue"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "revenue",
+                                    "expenses",
+                                    "result",
+                                    "months",
+                                    "invoices"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "companyId",
+                            "period",
+                            "asOf",
+                            "currency",
+                            "costCenters",
+                            "unassigned",
+                            "company"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either"
+      }
+    },
     "/overview/tasks": {
       "get": {
         "operationId": "overview_tasks",
@@ -106583,6 +107778,12 @@
                               },
                               "isDefaultBrand": {
                                 "type": "boolean"
+                              },
+                              "platformBrandKey": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
                             "required": [
@@ -106591,7 +107792,8 @@
                               "code",
                               "colour",
                               "isArchived",
-                              "isDefaultBrand"
+                              "isDefaultBrand",
+                              "platformBrandKey"
                             ],
                             "additionalProperties": false
                           }
@@ -107252,6 +108454,20 @@
                                 "null"
                               ]
                             },
+                            "whiteLogoSource": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "platform",
+                                    "own"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "darkLogoUrl": {
                               "type": [
                                 "string",
@@ -107276,6 +108492,7 @@
                           },
                           "required": [
                             "whiteLogoUrl",
+                            "whiteLogoSource",
                             "darkLogoUrl",
                             "invoiceLogoMode",
                             "companyInvoiceLayoutVariant",
@@ -111450,6 +112667,12 @@
                                   },
                                   "hasDarkLogo": {
                                     "type": "boolean"
+                                  },
+                                  "platformBrandKey": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -111467,7 +112690,8 @@
                                   "website",
                                   "invoiceLayoutVariant",
                                   "hasWhiteLogo",
-                                  "hasDarkLogo"
+                                  "hasDarkLogo",
+                                  "platformBrandKey"
                                 ],
                                 "additionalProperties": false
                               }
@@ -111642,6 +112866,12 @@
                             },
                             "hasDarkLogo": {
                               "type": "boolean"
+                            },
+                            "platformBrandKey": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             }
                           },
                           "required": [
@@ -111659,7 +112889,8 @@
                             "website",
                             "invoiceLayoutVariant",
                             "hasWhiteLogo",
-                            "hasDarkLogo"
+                            "hasDarkLogo",
+                            "platformBrandKey"
                           ],
                           "additionalProperties": false
                         },
@@ -111947,6 +113178,12 @@
                             },
                             "hasDarkLogo": {
                               "type": "boolean"
+                            },
+                            "platformBrandKey": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             }
                           },
                           "required": [
@@ -111964,7 +113201,8 @@
                             "website",
                             "invoiceLayoutVariant",
                             "hasWhiteLogo",
-                            "hasDarkLogo"
+                            "hasDarkLogo",
+                            "platformBrandKey"
                           ],
                           "additionalProperties": false
                         },
@@ -112124,6 +113362,12 @@
                             },
                             "hasDarkLogo": {
                               "type": "boolean"
+                            },
+                            "platformBrandKey": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             }
                           },
                           "required": [
@@ -112141,7 +113385,8 @@
                             "website",
                             "invoiceLayoutVariant",
                             "hasWhiteLogo",
-                            "hasDarkLogo"
+                            "hasDarkLogo",
+                            "platformBrandKey"
                           ],
                           "additionalProperties": false
                         },

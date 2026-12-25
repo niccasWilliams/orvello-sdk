@@ -745,6 +745,7 @@ export type ManagingCompaniesCostCentersOptionsResponseData = Array<{
   colour: string | null;
   isArchived: boolean;
   isDefaultBrand: boolean;
+  platformBrandKey: string | null;
 }>;
 export type ManagingCompaniesCostCentersOptionsResponse = import("../types").ApiEnvelope<ManagingCompaniesCostCentersOptionsResponseData>;
 
@@ -818,6 +819,7 @@ export type ManagingCompaniesCostCentersLogosUrlsQuery = undefined;
 export type ManagingCompaniesCostCentersLogosUrlsBody = undefined;
 export type ManagingCompaniesCostCentersLogosUrlsResponseData = {
   whiteLogoUrl: string | null;
+  whiteLogoSource: "platform" | "own" | null;
   darkLogoUrl: string | null;
   invoiceLogoMode: string;
   companyInvoiceLayoutVariant: string;

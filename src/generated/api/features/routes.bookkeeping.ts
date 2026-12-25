@@ -17,6 +17,7 @@ export type BookkeepingRevenuesSearchQuery = {
   invoiceId?: number;
   assetId?: number;
   hasReceipt?: boolean;
+  costCenterId?: "none" | number;
   page?: number;
   pageSize?: number;
   sortBy?: "createdAt" | "revenueDate" | "amount" | "category" | "paymentStatus";
@@ -39,6 +40,7 @@ export type BookkeepingRevenuesExportQuery = {
   invoiceId?: number;
   assetId?: number;
   hasReceipt?: boolean;
+  costCenterId?: "none" | number;
   sortBy?: "createdAt" | "revenueDate" | "amount" | "category" | "paymentStatus";
   sortDir?: "asc" | "desc";
 };
@@ -334,6 +336,23 @@ export type BookkeepingRevenuesBulkConfirmResponseData = {
 };
 export type BookkeepingRevenuesBulkConfirmResponse = import("../types").ApiEnvelope<BookkeepingRevenuesBulkConfirmResponseData>;
 
+export type BookkeepingRevenuesSetCostCenterParams = undefined;
+export type BookkeepingRevenuesSetCostCenterQuery = undefined;
+export type BookkeepingRevenuesSetCostCenterBody = {
+  ids: Array<number>;
+  costCenterId: number | null;
+};
+export type BookkeepingRevenuesSetCostCenterResponseData = {
+  updated: number;
+  unchanged: number;
+  items: Array<{
+  id: number;
+  before: number | null;
+  after: number | null;
+}>;
+};
+export type BookkeepingRevenuesSetCostCenterResponse = import("../types").ApiEnvelope<BookkeepingRevenuesSetCostCenterResponseData>;
+
 export type BookkeepingRevenuesConfirmParams = {
   id: number;
 };
@@ -424,6 +443,7 @@ export type BookkeepingExpensesSearchQuery = {
   hasReceipt?: boolean;
   minAmount?: string;
   maxAmount?: string;
+  costCenterId?: "none" | number;
   page?: number;
   pageSize?: number;
   sortBy?: "createdAt" | "expenseDate" | "amount" | "vendor" | "category" | "paymentStatus";
@@ -447,6 +467,7 @@ export type BookkeepingExpensesExportQuery = {
   hasReceipt?: boolean;
   minAmount?: string;
   maxAmount?: string;
+  costCenterId?: "none" | number;
   sortBy?: "createdAt" | "expenseDate" | "amount" | "vendor" | "category" | "paymentStatus";
   sortDir?: "asc" | "desc";
 };
@@ -477,6 +498,25 @@ export type BookkeepingExpensesBulkUpdateResponseData = {
 }>;
 };
 export type BookkeepingExpensesBulkUpdateResponse = import("../types").ApiEnvelope<BookkeepingExpensesBulkUpdateResponseData>;
+
+export type BookkeepingExpensesSetCostCenterParams = undefined;
+export type BookkeepingExpensesSetCostCenterQuery = undefined;
+export type BookkeepingExpensesSetCostCenterBody = {
+  ids: Array<number>;
+  costCenterId: number | null;
+};
+export type BookkeepingExpensesSetCostCenterResponseData = {
+  updated: number;
+  unchanged: number;
+  items: Array<{
+  id: number;
+  before: number | null;
+  after: number | null;
+  reversalOfId: number | null;
+  assetIds: Array<number>;
+}>;
+};
+export type BookkeepingExpensesSetCostCenterResponse = import("../types").ApiEnvelope<BookkeepingExpensesSetCostCenterResponseData>;
 
 export type BookkeepingExpensesCommitParams = undefined;
 export type BookkeepingExpensesCommitQuery = undefined;
@@ -4509,7 +4549,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","revenues"],
       summary: "Einnahmen suchen",
-      description: "Paginierte Suche über alle Einnahmen mit Filteroptionen (Zeitraum, Status, Suchbegriff, hasReceipt=false für Einnahmen ohne Nachweis). Je Zeile Rechnungsnummer, Kunde, Kostenstelle und Zuordnungsstand; summary.withoutReceiptCount zählt die Einnahmen ohne Nachweis in der gefilterten Menge. sortBy auch category und paymentStatus. Optional kann nach `invoiceId` oder `assetId` gefiltert werden, um z.B. Veräußerungserlöse einer Anlage direkt zu finden.",
+      description: "Paginierte Suche über alle Einnahmen mit Filteroptionen (Zeitraum, Status, Suchbegriff, hasReceipt=false für Einnahmen ohne Nachweis, costCenterId für eine Kostenstelle oder none für ohne Zuordnung). Je Zeile Rechnungsnummer, Kunde, Kostenstelle und Zuordnungsstand; summary.withoutReceiptCount zählt die Einnahmen ohne Nachweis in der gefilterten Menge. sortBy auch category und paymentStatus. Optional kann nach `invoiceId` oder `assetId` gefiltert werden, um z.B. Veräußerungserlöse einer Anlage direkt zu finden.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
@@ -4694,6 +4734,25 @@ export const apiRoutes_bookkeeping = {
     },
   },
   // Contract source: explicit
+  "bookkeeping_revenues_set_cost_center": {
+    method: "POST",
+    path: "/bookkeeping/revenues/cost-center",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","revenues"],
+      summary: "Kostenstelle mehrerer Einnahmen setzen oder entfernen",
+      description: "Setzt die Kostenstelle (Marke) für bis zu 200 Einnahmen der gewählten Firma, null entfernt sie. Alles oder nichts in einer Transaktion, auch für bestätigte Einnahmen. Verlangt Firmen-Editor und Zugriff auf die bisherige (sonst 404 REVENUE_NOT_FOUND mit meta.revenueId) und die neue Kostenstelle (403 COST_CENTER_ACCESS_DENIED, fremd 404 COST_CENTER_NOT_FOUND, archiviert 422 COST_CENTER_ARCHIVED). Eine Einnahme zu einer Rechnung folgt der Rechnung: 422 REVENUE_FOLLOWS_INVOICE mit meta.invoiceId, dann invoices_set_cost_center verwenden. Festgeschriebener Zeitraum: 422 BOOKKEEPING_PERIOD_LOCKED. Je geänderter Einnahme entsteht ein Protokolleintrag revenue_update mit altem und neuem Wert; bereits passende zählen unter unchanged.",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: BookkeepingRevenuesSetCostCenterParams;
+      query: BookkeepingRevenuesSetCostCenterQuery;
+      body: BookkeepingRevenuesSetCostCenterBody;
+      response: BookkeepingRevenuesSetCostCenterResponse;
+      responseData: BookkeepingRevenuesSetCostCenterResponseData;
+    },
+  },
+  // Contract source: explicit
   "bookkeeping_revenues_confirm": {
     method: "POST",
     path: "/bookkeeping/revenues/:id/confirm",
@@ -4817,7 +4876,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","expenses"],
       summary: "Ausgaben suchen",
-      description: "Paginierte Suche über alle Ausgaben mit Filteroptionen (Zeitraum, Status, Kategorie, Suchbegriff, hasReceipt=false für Ausgaben ohne Nachweis). summary.withoutReceiptCount zählt die Ausgaben ohne Nachweis in der gefilterten Menge. sortBy auch vendor, category und paymentStatus. Gibt eine paginierte Liste von BookkeepingExpense-Objekten zurück. receiptPayment je Zeile wie bei bookkeeping_expenses_get_by_id.",
+      description: "Paginierte Suche über alle Ausgaben mit Filteroptionen (Zeitraum, Status, Kategorie, Suchbegriff, hasReceipt=false für Ausgaben ohne Nachweis, costCenterId für eine Kostenstelle oder none für ohne Zuordnung). summary.withoutReceiptCount zählt die Ausgaben ohne Nachweis in der gefilterten Menge. sortBy auch vendor, category und paymentStatus. Gibt eine paginierte Liste von BookkeepingExpense-Objekten zurück. receiptPayment je Zeile wie bei bookkeeping_expenses_get_by_id.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
@@ -4864,6 +4923,25 @@ export const apiRoutes_bookkeeping = {
       body: BookkeepingExpensesBulkUpdateBody;
       response: BookkeepingExpensesBulkUpdateResponse;
       responseData: BookkeepingExpensesBulkUpdateResponseData;
+    },
+  },
+  // Contract source: explicit
+  "bookkeeping_expenses_set_cost_center": {
+    method: "POST",
+    path: "/bookkeeping/expenses/cost-center",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","expenses"],
+      summary: "Kostenstelle mehrerer Ausgaben setzen oder entfernen",
+      description: "Setzt die Kostenstelle (Marke) für bis zu 200 Ausgaben der gewählten Firma, null entfernt sie. Alles oder nichts in einer Transaktion, auch für bestätigte Ausgaben. Die Gegenbuchung eines Stornos (steht mit reversalOfId in items) und die aktivierte Anlage (assetIds) ziehen mit, damit Ausgaben und Abschreibung bei derselben Marke zählen. Verlangt Firmen-Editor und Zugriff auf die bisherige (sonst 404 EXPENSE_NOT_FOUND mit meta.expenseId) und die neue Kostenstelle (403 COST_CENTER_ACCESS_DENIED, fremd 404 COST_CENTER_NOT_FOUND, archiviert 422 COST_CENTER_ARCHIVED). Eine Gegenbuchung ohne ihr Original: 422 REVERSAL_FOLLOWS_EXPENSE mit meta.originalExpenseId. Festgeschriebener Zeitraum von Ausgabe oder Anlage: 422 BOOKKEEPING_PERIOD_LOCKED. Je geänderter Ausgabe und Anlage ein Protokolleintrag (expense_update, asset_update) mit altem und neuem Wert; bereits passende zählen unter unchanged.",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: BookkeepingExpensesSetCostCenterParams;
+      query: BookkeepingExpensesSetCostCenterQuery;
+      body: BookkeepingExpensesSetCostCenterBody;
+      response: BookkeepingExpensesSetCostCenterResponse;
+      responseData: BookkeepingExpensesSetCostCenterResponseData;
     },
   },
   // Contract source: explicit
