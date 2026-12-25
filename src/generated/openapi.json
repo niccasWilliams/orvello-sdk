@@ -142570,11 +142570,88 @@
           "amp-mail"
         ],
         "summary": "Download-Link aus einer Mail: leitet auf eine frisch signierte Adresse der Dateiablage weiter",
+        "description": "Oeffnet der Link nichts mehr (abgelaufen, unbekannt oder Datei geloescht), kommt mit 410 immer dieselbe Seite im Markenauftritt, die einen neuen Link anbietet.",
         "responses": {
           "302": {
             "description": "Binary response",
             "content": {
               "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{10,4000}$"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "POST__api_amp_mail_file_renew",
+        "tags": [
+          "amp-mail"
+        ],
+        "summary": "Neuen Link zu einer Datei aus einer Mail anfordern",
+        "description": "Knopf der Seite hinter einem abgelaufenen Link. Der neue Link geht nur an die Adresse, an die der alte ging. Die Antwort ist fuer jeden Link gleich.",
+        "responses": {
+          "200": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Binary response",
+            "content": {
+              "text/html": {
                 "schema": {
                   "type": "string",
                   "format": "binary"

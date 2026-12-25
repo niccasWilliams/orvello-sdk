@@ -28,6 +28,7 @@ export const ROUTE_INDEX: Readonly<Record<string, RouteIndexEntry>> = {
   "GET__api_amp_mail_brand_logo": ["GET", "/api/amp-mail/brands/:slug/logo", "n", "public", 1],
   "GET__api_amp_mail_file": ["GET", "/api/amp-mail/files/:token", "n", "public", 1],
   "GET__security_public": ["GET", "/security/public", "k", "x_api_key_https", 0],
+  "POST__api_amp_mail_file_renew": ["POST", "/api/amp-mail/files/:token", "n", "public", 1],
   "admin_vat_create_system_settings": ["POST", "/admin/vat/system-settings", "b", "frontend_permission_http", 4],
   "admin_vat_get_company_settings_history": ["GET", "/admin/vat/company/:companyId/settings-history", "b", "frontend_permission_http", 1],
   "admin_vat_get_system_settings": ["GET", "/admin/vat/system-settings", "b", "frontend_permission_http", 0],
