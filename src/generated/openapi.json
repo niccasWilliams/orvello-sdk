@@ -86216,7 +86216,8 @@
                                     "consumed",
                                     "released",
                                     "corrected",
-                                    "expense_linked"
+                                    "expense_linked",
+                                    "expense_unlinked"
                                   ]
                                 },
                                 "month": {
@@ -86498,7 +86499,7 @@
           "budgets"
         ],
         "summary": "Journal eines Budgets",
-        "description": "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe und den mit ihr verknüpften Verbrauch samt Korrekturen, month die eines Budgetmonats.",
+        "description": "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe und den mit ihr verknüpften Verbrauch samt Korrekturen; nach dem Lösen der Verknüpfung bleibt davon nur der Vorgang selbst. month die eines Budgetmonats.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -86562,7 +86563,8 @@
                                       "consumed",
                                       "released",
                                       "corrected",
-                                      "expense_linked"
+                                      "expense_linked",
+                                      "expense_unlinked"
                                     ]
                                   },
                                   "month": {
@@ -86888,7 +86890,8 @@
                                     "consumed",
                                     "released",
                                     "corrected",
-                                    "expense_linked"
+                                    "expense_linked",
+                                    "expense_unlinked"
                                   ]
                                 },
                                 "month": {
@@ -132506,7 +132509,8 @@
                               "consumed",
                               "released",
                               "corrected",
-                              "expense_linked"
+                              "expense_linked",
+                              "expense_unlinked"
                             ]
                           },
                           "month": {
@@ -132973,7 +132977,8 @@
                             "consumed",
                             "released",
                             "corrected",
-                            "expense_linked"
+                            "expense_linked",
+                            "expense_unlinked"
                           ]
                         },
                         "month": {
@@ -133479,7 +133484,8 @@
                             "consumed",
                             "released",
                             "corrected",
-                            "expense_linked"
+                            "expense_linked",
+                            "expense_unlinked"
                           ]
                         },
                         "month": {
@@ -133979,7 +133985,8 @@
                             "consumed",
                             "released",
                             "corrected",
-                            "expense_linked"
+                            "expense_linked",
+                            "expense_unlinked"
                           ]
                         },
                         "month": {
@@ -134464,7 +134471,8 @@
                             "consumed",
                             "released",
                             "corrected",
-                            "expense_linked"
+                            "expense_linked",
+                            "expense_unlinked"
                           ]
                         },
                         "month": {
@@ -134965,7 +134973,488 @@
                             "consumed",
                             "released",
                             "corrected",
-                            "expense_linked"
+                            "expense_linked",
+                            "expense_unlinked"
+                          ]
+                        },
+                        "month": {
+                          "type": "string"
+                        },
+                        "amountCents": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "reservationId": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 2147483647
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "expiresAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "limitFromMonth": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "limitThroughMonth": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "actorUserId": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 2147483647
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "actorService": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "triggeredBy": {
+                          "type": "string"
+                        },
+                        "approvedBy": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "evidence": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "change",
+                                "ticket",
+                                "expense",
+                                "document",
+                                "note"
+                              ]
+                            },
+                            "reference": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "reference"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "expenseId": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 2147483647
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "after": {
+                          "type": "object",
+                          "properties": {
+                            "limitCents": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "consumedCents": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "reservedCents": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "availableCents": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "limitCents",
+                            "consumedCents",
+                            "reservedCents",
+                            "availableCents"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "recordedAt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "budgetId",
+                        "currency",
+                        "kind",
+                        "month",
+                        "amountCents",
+                        "reservationId",
+                        "expiresAt",
+                        "limitFromMonth",
+                        "limitThroughMonth",
+                        "actorUserId",
+                        "actorService",
+                        "triggeredBy",
+                        "approvedBy",
+                        "reason",
+                        "evidence",
+                        "expenseId",
+                        "after",
+                        "recordedAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "replayed",
+                    "event"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "idempotencyKey": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 200
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "expense"
+                      },
+                      "reference": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "reference"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "triggeredBy": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "idempotencyKey",
+                  "reason",
+                  "evidence",
+                  "triggeredBy"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ampServiceIdentity": []
+          }
+        ],
+        "x-transport": "https",
+        "x-auth-mode": "amp-service-identity"
+      }
+    },
+    "/internal/amp/v1/budgets/companies/:companyId/reservations/:reservationId/expenses/unlink": {
+      "post": {
+        "operationId": "internal_amp_budgets_unlink_expense",
+        "tags": [
+          "amp-internal",
+          "budgets"
+        ],
+        "summary": "Falsche Verknuepfung einer Ausgabe mit einem Verbrauch loesen, ohne Betrag (nur AMP mit Dienstausweis).",
+        "description": "evidence.reference ist die Kennung der verknuepften Ausgabe, auch einer geloeschten; reason sagt, warum sie nicht passt. Loest auch eine Verknuepfung, die beim Verbrauch entstand. Danach nennt das Journal mit expenseId den Verbrauch nicht mehr, und die Ausgabe laesst sich neu verknuepfen. Nicht verknuepft: 409 BUDGET_EXPENSE_NOT_LINKED. Ohne Verbrauch: 409 BUDGET_RESERVATION_NOT_CONSUMED.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "replayed": {
+                      "type": "boolean"
+                    },
+                    "event": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 2147483647
+                        },
+                        "budgetId": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 2147483647
+                        },
+                        "currency": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "created",
+                            "limit_set",
+                            "reserved",
+                            "consumed",
+                            "released",
+                            "corrected",
+                            "expense_linked",
+                            "expense_unlinked"
                           ]
                         },
                         "month": {
@@ -135443,7 +135932,8 @@
                             "consumed",
                             "released",
                             "corrected",
-                            "expense_linked"
+                            "expense_linked",
+                            "expense_unlinked"
                           ]
                         },
                         "month": {

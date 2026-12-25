@@ -4308,7 +4308,7 @@ export type BudgetsCreateResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -4350,7 +4350,7 @@ export type BudgetsEventsResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -4401,7 +4401,7 @@ export type BudgetsSetLimitResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -8610,7 +8610,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","budgets"],
       summary: "Journal eines Budgets",
-      description: "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe und den mit ihr verknüpften Verbrauch samt Korrekturen, month die eines Budgetmonats.",
+      description: "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe und den mit ihr verknüpften Verbrauch samt Korrekturen; nach dem Lösen der Verknüpfung bleibt davon nur der Vorgang selbst. month die eines Budgetmonats.",
       validated: {"params":true,"query":true,"body":false},
     },
     types: null as unknown as {

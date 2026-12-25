@@ -187,7 +187,7 @@ export type InternalAmpBudgetsEventsResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -239,7 +239,7 @@ export type InternalAmpBudgetsReserveResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -289,7 +289,7 @@ export type InternalAmpBudgetsConsumeResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -337,7 +337,7 @@ export type InternalAmpBudgetsReleaseResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -387,7 +387,7 @@ export type InternalAmpBudgetsCorrectResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -435,7 +435,7 @@ export type InternalAmpBudgetsLinkExpenseResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -463,6 +463,54 @@ export type InternalAmpBudgetsLinkExpenseResponseData = {
 };
 export type InternalAmpBudgetsLinkExpenseResponse = InternalAmpBudgetsLinkExpenseResponseData;
 
+export type InternalAmpBudgetsUnlinkExpenseParams = {
+  companyId: number;
+  reservationId: number;
+};
+export type InternalAmpBudgetsUnlinkExpenseQuery = undefined;
+export type InternalAmpBudgetsUnlinkExpenseBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "expense";
+  reference: string;
+};
+  triggeredBy: string;
+};
+export type InternalAmpBudgetsUnlinkExpenseResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type InternalAmpBudgetsUnlinkExpenseResponse = InternalAmpBudgetsUnlinkExpenseResponseData;
+
 export type InternalAmpBudgetsSetLimitParams = {
   companyId: number;
   budgetId: number;
@@ -488,7 +536,7 @@ export type InternalAmpBudgetsSetLimitResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked" | "expense_unlinked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -681,6 +729,25 @@ export const apiRoutes_amp_internal = {
       body: InternalAmpBudgetsLinkExpenseBody;
       response: InternalAmpBudgetsLinkExpenseResponse;
       responseData: InternalAmpBudgetsLinkExpenseResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_unlink_expense": {
+    method: "POST",
+    path: "/internal/amp/v1/budgets/companies/:companyId/reservations/:reservationId/expenses/unlink",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Falsche Verknuepfung einer Ausgabe mit einem Verbrauch loesen, ohne Betrag (nur AMP mit Dienstausweis).",
+      description: "evidence.reference ist die Kennung der verknuepften Ausgabe, auch einer geloeschten; reason sagt, warum sie nicht passt. Loest auch eine Verknuepfung, die beim Verbrauch entstand. Danach nennt das Journal mit expenseId den Verbrauch nicht mehr, und die Ausgabe laesst sich neu verknuepfen. Nicht verknuepft: 409 BUDGET_EXPENSE_NOT_LINKED. Ohne Verbrauch: 409 BUDGET_RESERVATION_NOT_CONSUMED.",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsUnlinkExpenseParams;
+      query: InternalAmpBudgetsUnlinkExpenseQuery;
+      body: InternalAmpBudgetsUnlinkExpenseBody;
+      response: InternalAmpBudgetsUnlinkExpenseResponse;
+      responseData: InternalAmpBudgetsUnlinkExpenseResponseData;
     },
   },
   // Contract source: explicit
