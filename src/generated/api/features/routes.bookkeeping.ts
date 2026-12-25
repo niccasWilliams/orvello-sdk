@@ -219,6 +219,7 @@ export type BookkeepingRevenuesCommitBody = {
   taxAmount?: string | number | null;
   taxRate?: string | number | null;
   vatTreatment?: "KLEINUNTERNEHMER_0" | "DE_STANDARD_19" | "DE_REDUCED_7" | "EXEMPT_4" | "NOT_TAXABLE_0" | "NOT_TAXABLE_ABROAD_0" | "EU_B2B_SERVICE_0" | null;
+  customerUstId?: string | null;
   currency?: string;
   originalCurrency?: string | null;
   originalAmount?: string | number | null;
@@ -261,6 +262,7 @@ export type BookkeepingRevenuesCreateBody = {
   taxAmount?: string | number | null;
   taxRate?: string | number | null;
   vatTreatment?: "KLEINUNTERNEHMER_0" | "DE_STANDARD_19" | "DE_REDUCED_7" | "EXEMPT_4" | "NOT_TAXABLE_0" | "NOT_TAXABLE_ABROAD_0" | "EU_B2B_SERVICE_0" | null;
+  customerUstId?: string | null;
   currency?: string;
   originalCurrency?: string | null;
   originalAmount?: string | number | null;
@@ -292,6 +294,7 @@ export type BookkeepingRevenuesUpdateBody = {
   taxAmount?: string | number | null;
   taxRate?: string | number | null;
   vatTreatment?: "KLEINUNTERNEHMER_0" | "DE_STANDARD_19" | "DE_REDUCED_7" | "EXEMPT_4" | "NOT_TAXABLE_0" | "NOT_TAXABLE_ABROAD_0" | "EU_B2B_SERVICE_0" | null;
+  customerUstId?: string | null;
   currency?: string;
   originalCurrency?: string | null;
   originalAmount?: string | number | null;
@@ -404,6 +407,7 @@ export type BookkeepingRevenuesCreateExternalBody = {
   taxAmount?: string | number | null;
   taxRate?: string | number | null;
   vatTreatment?: "KLEINUNTERNEHMER_0" | "DE_STANDARD_19" | "DE_REDUCED_7" | "EXEMPT_4" | "NOT_TAXABLE_0" | "NOT_TAXABLE_ABROAD_0" | "EU_B2B_SERVICE_0" | null;
+  customerUstId?: string | null;
   currency?: string;
   description: string;
   category?: "customer_invoice" | "interest" | "refund" | "other" | "asset_disposal" | "pos_sale" | "saas_revenue_apple_iap" | "saas_revenue_google_iap";
@@ -4374,6 +4378,7 @@ export type BudgetsEventsResponseData = {
   availableCents: number;
 };
   recordedAt: string;
+  actorName: string | null;
 }>;
   nextBeforeId: number | null;
 };
@@ -4798,7 +4803,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","revenues"],
       summary: "Barzahlungs-Bestätigung widerrufen",
-      description: "Widerruft die Barzahlungs-Bestätigung einer Einnahme. Setzt den paymentStatus zurück auf 'unmatched' und entfernt das EÜR-Wirksamkeitsdatum. Nur möglich wenn paymentStatus = 'cash_confirmed'. Grund ist GoBD-Pflicht.",
+      description: "Widerruft die Barzahlungs-Bestätigung einer Einnahme und storniert die Kassenzahlung, die bookkeeping_revenues_commit dazu angelegt hat. Der paymentStatus geht zurück auf 'unmatched', das EÜR-Wirksamkeitsdatum entfällt; sind andere Zahlungen zugeordnet, folgen beide diesen. Nur möglich wenn paymentStatus = 'cash_confirmed'. Grund ist GoBD-Pflicht.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
@@ -5145,7 +5150,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","expenses"],
       summary: "Barzahlungs-Bestätigung widerrufen",
-      description: "Widerruft die Barzahlungs-Bestätigung einer Ausgabe. Setzt den paymentStatus zurück auf 'unmatched' und entfernt das EÜR-Wirksamkeitsdatum. Nur möglich wenn paymentStatus = 'cash_confirmed'. Grund ist GoBD-Pflicht.",
+      description: "Widerruft die Barzahlungs-Bestätigung einer Ausgabe und storniert die Kassenzahlung, die bookkeeping_expenses_commit dazu angelegt hat. Der paymentStatus geht zurück auf 'unmatched', das EÜR-Wirksamkeitsdatum entfällt; sind andere Zahlungen zugeordnet, folgen beide diesen. Nur möglich wenn paymentStatus = 'cash_confirmed'. Grund ist GoBD-Pflicht.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
@@ -8610,7 +8615,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","budgets"],
       summary: "Journal eines Budgets",
-      description: "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe und den mit ihr verknüpften Verbrauch samt Korrekturen; nach dem Lösen der Verknüpfung bleibt davon nur der Vorgang selbst. month die eines Budgetmonats.",
+      description: "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. actorName nennt den Menschen wie im Buchungsprotokoll, null bei einem Dienst (actorService). nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe und den mit ihr verknüpften Verbrauch samt Korrekturen; nach dem Lösen der Verknüpfung bleibt davon nur der Vorgang selbst. month die eines Budgetmonats.",
       validated: {"params":true,"query":true,"body":false},
     },
     types: null as unknown as {

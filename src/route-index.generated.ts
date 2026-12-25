@@ -375,6 +375,7 @@ export const ROUTE_INDEX: Readonly<Record<string, RouteIndexEntry>> = {
   "internal_amp_budgets_unlink_expense": ["POST", "/internal/amp/v1/budgets/companies/:companyId/reservations/:reservationId/expenses/unlink", "b", "amp_service_identity", 5],
   "internal_amp_receipt_analysis_analyze": ["POST", "/internal/amp/v1/receipt-analysis", "b", "amp_service_identity", 4],
   "internal_amp_receipt_analysis_feedback": ["POST", "/internal/amp/v1/receipt-analysis/feedback", "b", "amp_service_identity", 4],
+  "internal_amp_supplier_expenses_list": ["GET", "/internal/amp/v1/supplier-expenses/companies/:companyId", "b", "amp_service_identity", 3],
   "internal_boss_receipt_corpus_file": ["GET", "/internal/boss/v1/receipt-corpus/companies/:companyId/receipts/:expenseId/file", "b", "amp_service_identity", 1],
   "internal_boss_receipt_corpus_list": ["GET", "/internal/boss/v1/receipt-corpus/companies/:companyId/receipts", "b", "amp_service_identity", 3],
   "internal_fakturion_documents_source_pdf": ["GET", "/internal/fakturion/v1/documents/:billsDocumentId", "b", "amp_service_identity", 3],

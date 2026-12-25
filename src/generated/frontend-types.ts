@@ -2260,6 +2260,8 @@ export type BookkeepingRevenue = {
   vatLegalRef: string | null;
   /** { legalRef?, description?, vatRate?, vatAmountOverride? } */
   vatCustom: any | null;
+  /** USt-IdNr. des Kunden an einer Einnahme ohne Rechnung (TSK-000519 #9457); mit Rechnung steht sie dort. */
+  customerUstId: string | null;
   /** Contract identity and immutable evidence copied when an IAP revenue is posted. */
   iapContractProfileId: number | null;
   iapContractSnapshot: IapContractSnapshot | null;
@@ -2369,6 +2371,8 @@ export type BookkeepingRevenueInsert = {
   vatLegalRef?: string | null;
   /** { legalRef?, description?, vatRate?, vatAmountOverride? } */
   vatCustom?: any | null;
+  /** USt-IdNr. des Kunden an einer Einnahme ohne Rechnung (TSK-000519 #9457); mit Rechnung steht sie dort. */
+  customerUstId?: string | null;
   /** Contract identity and immutable evidence copied when an IAP revenue is posted. */
   iapContractProfileId?: number | null;
   iapContractSnapshot?: IapContractSnapshot | null;
@@ -4630,86 +4634,6 @@ export type IncomeTaxSettings = {
     updatedAt: Date | null;
 };
 
-export type EStCalculationResult = {
-    einkuenfteAusGewerbebetrieb: number;
-    einkuenfteAusSelbstaendigerArbeit: number;
-    einkuenfteAusNichtselbstaendigerArbeit: number;
-    gesamtbetragDerEinkuenfte: number;
-    abzugWerbungskosten: number;
-    abzugSonderausgaben: number;
-    abzugVorsorge: number;
-    abzugAussergewoehnlicheBelastungen: number;
-    zuVersteuerndesEinkommen: number;
-    tariflicheEinkommensteuer: number;
-    progressionsvorbehaltBetrag: number;
-    estNachProgressionsvorbehalt: number;
-    gewerbeertrag: number;
-    gewerbesteuerMessbetrag: number;
-    gewerbesteuer: number;
-    gewstAnrechnung: number;
-    estNachGewstAnrechnung: number;
-    steuerminderung35a: number;
-    estNachSteuerminderungen: number;
-    solidaritaetszuschlag: number;
-    kirchensteuer: number;
-    gesamtSteuerlast: number;
-    summeLohnsteuer: number;
-    summeSoli: number;
-    summeKirchensteuer: number;
-    summeVorauszahlungen: number;
-    vorauszahlungenESt: number;
-    vorauszahlungenSoli: number;
-    vorauszahlungenKiSt: number;
-    /** "actual" = tatsächliche Zahlungen aus capitalMovements, "estimated" = Settings-basierte Schätzung */
-    vorauszahlungenSource: "actual" | "estimated";
-    nachzahlungESt: number;
-    nachzahlungSoli: number;
-    nachzahlungKiSt: number;
-    nachzahlungGesamt: number;
-    empfohleneQuartalsVorauszahlungESt: number;
-    empfohleneQuartalsVorauszahlungSoli: number;
-    empfohleneQuartalsVorauszahlungKiSt: number;
-    accuracy: "full" | "partial";
-    limitations: string[];
-    legalDisclaimer: string;
-};
-
-export type VorauszahlungResult = {
-    quarterlyESt: number;
-    quarterlySoli: number;
-    quarterlyKiSt: number;
-    annualESt: number;
-    annualSoli: number;
-    annualKiSt: number;
-    paymentDates: string[];
-};
-
-export type IncomeTaxSummary = {
-    taxYear: number;
-    zuVersteuerndesEinkommen: number;
-    einkommensteuer: number;
-    solidaritaetszuschlag: number;
-    kirchensteuer: number;
-    gewerbesteuer: number;
-    gesamtSteuerlast: number;
-    nachzahlungGesamt: number;
-    vorauszahlungen: {
-        est: number;
-        soli: number;
-        kist: number;
-        /** "actual" = tatsächliche Zahlungen aus capitalMovements, "estimated" = Settings-basierte Schätzung */
-        source: "actual" | "estimated";
-    };
-    empfohleneQuartalsVorauszahlung: {
-        est: number;
-        soli: number;
-        kist: number;
-    };
-    accuracy: "full" | "partial";
-    limitations: string[];
-    legalDisclaimer: string;
-};
-
 export type CapitalMovement = {
   id: number;
   /** Mandant */
@@ -6548,6 +6472,90 @@ export type FakturionPeppolStateRow = {
   occurredAt: Date;
   eventId: string;
   updatedAt: Date;
+};
+
+
+
+// Quelle: src/routes/bookkeeping/income-tax/income-tax-results.schema.ts
+
+export type EStCalculationResult = {
+    einkuenfteAusGewerbebetrieb: number;
+    einkuenfteAusSelbstaendigerArbeit: number;
+    einkuenfteAusNichtselbstaendigerArbeit: number;
+    gesamtbetragDerEinkuenfte: number;
+    abzugWerbungskosten: number;
+    abzugSonderausgaben: number;
+    abzugVorsorge: number;
+    abzugAussergewoehnlicheBelastungen: number;
+    zuVersteuerndesEinkommen: number;
+    tariflicheEinkommensteuer: number;
+    progressionsvorbehaltBetrag: number;
+    estNachProgressionsvorbehalt: number;
+    gewerbeertrag: number;
+    gewerbesteuerMessbetrag: number;
+    gewerbesteuer: number;
+    gewstAnrechnung: number;
+    estNachGewstAnrechnung: number;
+    steuerminderung35a: number;
+    estNachSteuerminderungen: number;
+    solidaritaetszuschlag: number;
+    kirchensteuer: number;
+    gesamtSteuerlast: number;
+    summeLohnsteuer: number;
+    summeSoli: number;
+    summeKirchensteuer: number;
+    summeVorauszahlungen: number;
+    vorauszahlungenESt: number;
+    vorauszahlungenSoli: number;
+    vorauszahlungenKiSt: number;
+    /** "actual" = tatsächliche Zahlungen aus capitalMovements, "estimated" = Settings-basierte Schätzung */
+    vorauszahlungenSource: "actual" | "estimated";
+    nachzahlungESt: number;
+    nachzahlungSoli: number;
+    nachzahlungKiSt: number;
+    nachzahlungGesamt: number;
+    empfohleneQuartalsVorauszahlungESt: number;
+    empfohleneQuartalsVorauszahlungSoli: number;
+    empfohleneQuartalsVorauszahlungKiSt: number;
+    accuracy: "full" | "partial";
+    limitations: string[];
+    legalDisclaimer: string;
+};
+
+export type VorauszahlungResult = {
+    quarterlyESt: number;
+    quarterlySoli: number;
+    quarterlyKiSt: number;
+    annualESt: number;
+    annualSoli: number;
+    annualKiSt: number;
+    paymentDates: string[];
+};
+
+export type IncomeTaxSummary = {
+    taxYear: number;
+    zuVersteuerndesEinkommen: number;
+    einkommensteuer: number;
+    solidaritaetszuschlag: number;
+    kirchensteuer: number;
+    gewerbesteuer: number;
+    gesamtSteuerlast: number;
+    nachzahlungGesamt: number;
+    vorauszahlungen: {
+        est: number;
+        soli: number;
+        kist: number;
+        /** "actual" = tatsächliche Zahlungen aus capitalMovements, "estimated" = Settings-basierte Schätzung */
+        source: "actual" | "estimated";
+    };
+    empfohleneQuartalsVorauszahlung: {
+        est: number;
+        soli: number;
+        kist: number;
+    };
+    accuracy: "full" | "partial";
+    limitations: string[];
+    legalDisclaimer: string;
 };
 
 

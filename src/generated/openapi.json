@@ -50841,6 +50841,17 @@
                       }
                     ]
                   },
+                  "customerUstId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 32
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "currency": {
                     "type": "string",
                     "minLength": 3,
@@ -51382,6 +51393,17 @@
                           "NOT_TAXABLE_ABROAD_0",
                           "EU_B2B_SERVICE_0"
                         ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "customerUstId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 32
                       },
                       {
                         "type": "null"
@@ -52951,6 +52973,17 @@
                           }
                         ]
                       },
+                      "customerUstId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 32
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
                       "currency": {
                         "type": "string",
                         "minLength": 3,
@@ -53761,7 +53794,7 @@
           "revenues"
         ],
         "summary": "Barzahlungs-Bestätigung widerrufen",
-        "description": "Widerruft die Barzahlungs-Bestätigung einer Einnahme. Setzt den paymentStatus zurück auf 'unmatched' und entfernt das EÜR-Wirksamkeitsdatum. Nur möglich wenn paymentStatus = 'cash_confirmed'. Grund ist GoBD-Pflicht.",
+        "description": "Widerruft die Barzahlungs-Bestätigung einer Einnahme und storniert die Kassenzahlung, die bookkeeping_revenues_commit dazu angelegt hat. Der paymentStatus geht zurück auf 'unmatched', das EÜR-Wirksamkeitsdatum entfällt; sind andere Zahlungen zugeordnet, folgen beide diesen. Nur möglich wenn paymentStatus = 'cash_confirmed'. Grund ist GoBD-Pflicht.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -53982,6 +54015,17 @@
                           "NOT_TAXABLE_ABROAD_0",
                           "EU_B2B_SERVICE_0"
                         ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "customerUstId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 32
                       },
                       {
                         "type": "null"
@@ -58668,7 +58712,7 @@
           "expenses"
         ],
         "summary": "Barzahlungs-Bestätigung widerrufen",
-        "description": "Widerruft die Barzahlungs-Bestätigung einer Ausgabe. Setzt den paymentStatus zurück auf 'unmatched' und entfernt das EÜR-Wirksamkeitsdatum. Nur möglich wenn paymentStatus = 'cash_confirmed'. Grund ist GoBD-Pflicht.",
+        "description": "Widerruft die Barzahlungs-Bestätigung einer Ausgabe und storniert die Kassenzahlung, die bookkeeping_expenses_commit dazu angelegt hat. Der paymentStatus geht zurück auf 'unmatched', das EÜR-Wirksamkeitsdatum entfällt; sind andere Zahlungen zugeordnet, folgen beide diesen. Nur möglich wenn paymentStatus = 'cash_confirmed'. Grund ist GoBD-Pflicht.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -86499,7 +86543,7 @@
           "budgets"
         ],
         "summary": "Journal eines Budgets",
-        "description": "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe und den mit ihr verknüpften Verbrauch samt Korrekturen; nach dem Lösen der Verknüpfung bleibt davon nur der Vorgang selbst. month die eines Budgetmonats.",
+        "description": "Jede Änderung mit Auslöser, Grund, Beleg und Stand danach, neueste zuerst, höchstens 50. actorName nennt den Menschen wie im Buchungsprotokoll, null bei einem Dienst (actorService). nextBeforeId als beforeId für die nächste Seite. expenseId zeigt die Buchungen zu einer Ausgabe und den mit ihr verknüpften Verbrauch samt Korrekturen; nach dem Lösen der Verknüpfung bleibt davon nur der Vorgang selbst. month die eines Budgetmonats.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -86704,6 +86748,12 @@
                                   },
                                   "recordedAt": {
                                     "type": "string"
+                                  },
+                                  "actorName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -86725,7 +86775,8 @@
                                   "evidence",
                                   "expenseId",
                                   "after",
-                                  "recordedAt"
+                                  "recordedAt",
+                                  "actorName"
                                 ],
                                 "additionalProperties": false
                               }
@@ -136394,6 +136445,332 @@
             }
           }
         },
+        "security": [
+          {
+            "ampServiceIdentity": []
+          }
+        ],
+        "x-transport": "https",
+        "x-auth-mode": "amp-service-identity"
+      }
+    },
+    "/internal/amp/v1/supplier-expenses/companies/:companyId": {
+      "get": {
+        "operationId": "internal_amp_supplier_expenses_list",
+        "tags": [
+          "amp-internal",
+          "suppliers"
+        ],
+        "summary": "Ausgaben eines Lieferanten mit Belegdatum, Text und Zahlstand (nur AMP mit Dienstausweis).",
+        "description": "supplier wird als ganzer Name verglichen, ohne Gross/Klein, Satzzeichen und Rechtsform, nie als Teilwort; weitere Schreibweisen kommen aus den Lieferantenstammdaten. Ohne Treffer eine leere Liste.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "suppliers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "expenseId": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "receiptDate": {
+                            "type": "string"
+                          },
+                          "invoiceNumber": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "supplier": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "amount": {
+                            "type": "string"
+                          },
+                          "currency": {
+                            "type": "string"
+                          },
+                          "positionText": {
+                            "type": "string"
+                          },
+                          "confirmed": {
+                            "type": "boolean"
+                          },
+                          "documentId": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "payment": {
+                            "type": "object",
+                            "properties": {
+                              "state": {
+                                "type": "string",
+                                "enum": [
+                                  "open",
+                                  "partially_paid",
+                                  "paid",
+                                  "settled_without_payment"
+                                ]
+                              },
+                              "paidAt": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "proof": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "payment",
+                                      "receipt",
+                                      "manual",
+                                      "none"
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "state",
+                              "paidAt",
+                              "proof"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "expenseId",
+                          "receiptDate",
+                          "invoiceNumber",
+                          "supplier",
+                          "amount",
+                          "currency",
+                          "positionText",
+                          "confirmed",
+                          "documentId",
+                          "payment"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextAfterId": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "suppliers",
+                    "items",
+                    "nextAfterId"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "afterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
         "security": [
           {
             "ampServiceIdentity": []

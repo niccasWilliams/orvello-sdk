@@ -564,6 +564,42 @@ export type InternalAmpBudgetsSetLimitResponseData = {
 };
 export type InternalAmpBudgetsSetLimitResponse = InternalAmpBudgetsSetLimitResponseData;
 
+export type InternalAmpSupplierExpensesListParams = {
+  companyId: number;
+};
+export type InternalAmpSupplierExpensesListQuery = {
+  supplier: string;
+  from?: string;
+  to?: string;
+  afterId?: number;
+  limit?: number;
+};
+export type InternalAmpSupplierExpensesListBody = undefined;
+export type InternalAmpSupplierExpensesListResponseData = {
+  suppliers: Array<{
+  id: number;
+  name: string;
+}>;
+  items: Array<{
+  expenseId: number;
+  receiptDate: string;
+  invoiceNumber: string | null;
+  supplier: string | null;
+  amount: string;
+  currency: string;
+  positionText: string;
+  confirmed: boolean;
+  documentId: number | null;
+  payment: {
+  state: "open" | "partially_paid" | "paid" | "settled_without_payment";
+  paidAt: string | null;
+  proof: "payment" | "receipt" | "manual" | "none" | null;
+};
+}>;
+  nextAfterId: number | null;
+};
+export type InternalAmpSupplierExpensesListResponse = InternalAmpSupplierExpensesListResponseData;
+
 export const apiRoutes_amp_internal = {
   // Contract source: explicit
   "internal_amp_receipt_analysis_analyze": {
@@ -766,6 +802,25 @@ export const apiRoutes_amp_internal = {
       body: InternalAmpBudgetsSetLimitBody;
       response: InternalAmpBudgetsSetLimitResponse;
       responseData: InternalAmpBudgetsSetLimitResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_supplier_expenses_list": {
+    method: "GET",
+    path: "/internal/amp/v1/supplier-expenses/companies/:companyId",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","suppliers"],
+      summary: "Ausgaben eines Lieferanten mit Belegdatum, Text und Zahlstand (nur AMP mit Dienstausweis).",
+      description: "supplier wird als ganzer Name verglichen, ohne Gross/Klein, Satzzeichen und Rechtsform, nie als Teilwort; weitere Schreibweisen kommen aus den Lieferantenstammdaten. Ohne Treffer eine leere Liste.",
+      validated: {"params":true,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: InternalAmpSupplierExpensesListParams;
+      query: InternalAmpSupplierExpensesListQuery;
+      body: InternalAmpSupplierExpensesListBody;
+      response: InternalAmpSupplierExpensesListResponse;
+      responseData: InternalAmpSupplierExpensesListResponseData;
     },
   },
 } as const;
