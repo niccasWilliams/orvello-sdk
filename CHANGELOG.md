@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.16 - 2026-12-25
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: InternalAmpBudgetsCorrectParams, InternalAmpBudgetsCorrectQuery, InternalAmpBudgetsCorrectBody, InternalAmpBudgetsCorrectResponseData, InternalAmpBudgetsCorrectResponse, InternalAmpBudgetsLinkExpenseParams, InternalAmpBudgetsLinkExpenseQuery, InternalAmpBudgetsLinkExpenseBody (+2)
+
 ## 0.8.15 - 2026-12-25
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).

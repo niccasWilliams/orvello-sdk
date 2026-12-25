@@ -187,7 +187,7 @@ export type InternalAmpBudgetsEventsResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -239,7 +239,7 @@ export type InternalAmpBudgetsReserveResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -289,7 +289,7 @@ export type InternalAmpBudgetsConsumeResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -337,7 +337,7 @@ export type InternalAmpBudgetsReleaseResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -365,6 +365,104 @@ export type InternalAmpBudgetsReleaseResponseData = {
 };
 export type InternalAmpBudgetsReleaseResponse = InternalAmpBudgetsReleaseResponseData;
 
+export type InternalAmpBudgetsCorrectParams = {
+  companyId: number;
+  reservationId: number;
+};
+export type InternalAmpBudgetsCorrectQuery = undefined;
+export type InternalAmpBudgetsCorrectBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  amountCents: number;
+  currency: "EUR" | "USD" | "GBP" | "CHF";
+  triggeredBy: string;
+};
+export type InternalAmpBudgetsCorrectResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type InternalAmpBudgetsCorrectResponse = InternalAmpBudgetsCorrectResponseData;
+
+export type InternalAmpBudgetsLinkExpenseParams = {
+  companyId: number;
+  reservationId: number;
+};
+export type InternalAmpBudgetsLinkExpenseQuery = undefined;
+export type InternalAmpBudgetsLinkExpenseBody = {
+  idempotencyKey: string;
+  reason: string;
+  evidence: {
+  kind: "expense";
+  reference: string;
+};
+  triggeredBy: string;
+};
+export type InternalAmpBudgetsLinkExpenseResponseData = {
+  replayed: boolean;
+  event: {
+  id: number;
+  budgetId: number;
+  currency: string;
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
+  month: string;
+  amountCents: number;
+  reservationId: number | null;
+  expiresAt: string | null;
+  limitFromMonth: string | null;
+  limitThroughMonth: string | null;
+  actorUserId: number | null;
+  actorService: string | null;
+  triggeredBy: string;
+  approvedBy: string | null;
+  reason: string;
+  evidence: {
+  kind: "change" | "ticket" | "expense" | "document" | "note";
+  reference: string;
+};
+  expenseId: number | null;
+  after: {
+  limitCents: number;
+  consumedCents: number;
+  reservedCents: number;
+  availableCents: number;
+};
+  recordedAt: string;
+};
+};
+export type InternalAmpBudgetsLinkExpenseResponse = InternalAmpBudgetsLinkExpenseResponseData;
+
 export type InternalAmpBudgetsSetLimitParams = {
   companyId: number;
   budgetId: number;
@@ -390,7 +488,7 @@ export type InternalAmpBudgetsSetLimitResponseData = {
   id: number;
   budgetId: number;
   currency: string;
-  kind: "created" | "limit_set" | "reserved" | "consumed" | "released";
+  kind: "created" | "limit_set" | "reserved" | "consumed" | "released" | "corrected" | "expense_linked";
   month: string;
   amountCents: number;
   reservationId: number | null;
@@ -545,6 +643,44 @@ export const apiRoutes_amp_internal = {
       body: InternalAmpBudgetsReleaseBody;
       response: InternalAmpBudgetsReleaseResponse;
       responseData: InternalAmpBudgetsReleaseResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_correct": {
+    method: "POST",
+    path: "/internal/amp/v1/budgets/companies/:companyId/reservations/:reservationId/corrections",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Verbrauch ganz oder teilweise zuruecknehmen, nach Erstattung oder Fehlbuchung (nur AMP mit Dienstausweis).",
+      description: "amountCents ist der Betrag, der im Monat des Verbrauchs wieder frei wird. Mehrere Korrekturen sind moeglich, zusammen nie mehr als verbraucht: sonst 422 BUDGET_CORRECTION_EXCEEDS_CONSUMPTION mit correctableCents. Ohne Verbrauch 409 BUDGET_RESERVATION_NOT_CONSUMED.",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsCorrectParams;
+      query: InternalAmpBudgetsCorrectQuery;
+      body: InternalAmpBudgetsCorrectBody;
+      response: InternalAmpBudgetsCorrectResponse;
+      responseData: InternalAmpBudgetsCorrectResponseData;
+    },
+  },
+  // Contract source: explicit
+  "internal_amp_budgets_link_expense": {
+    method: "POST",
+    path: "/internal/amp/v1/budgets/companies/:companyId/reservations/:reservationId/expenses",
+    auth: {"type":"amp_service_identity"},
+    meta: {
+      tags: ["amp-internal","budgets"],
+      summary: "Ausgabe nachtraeglich mit einem Verbrauch verknuepfen, ohne Betrag (nur AMP mit Dienstausweis).",
+      description: "evidence.reference ist die Kennung der Ausgabe derselben Firma, sonst 422 BUDGET_EVIDENCE_NOT_FOUND. Danach liefert das Journal mit expenseId auch den Verbrauch. Schon verknuepft: 409 BUDGET_EXPENSE_ALREADY_LINKED. Ohne Verbrauch: 409 BUDGET_RESERVATION_NOT_CONSUMED.",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: InternalAmpBudgetsLinkExpenseParams;
+      query: InternalAmpBudgetsLinkExpenseQuery;
+      body: InternalAmpBudgetsLinkExpenseBody;
+      response: InternalAmpBudgetsLinkExpenseResponse;
+      responseData: InternalAmpBudgetsLinkExpenseResponseData;
     },
   },
   // Contract source: explicit
