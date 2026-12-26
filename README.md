@@ -1,5 +1,5 @@
 <!-- readme-header:start (generated: the picture follows the repository description and package.json) -->
-<p><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/header-dark.svg"><img src=".github/readme/header-light.svg" alt="@orvello/sdk: Public, zero-dependency SDK for the orvello accounting &amp; invoicing platform. Version 0.8.17, dependencies 0 at runtime, licence MIT, language TypeScript." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/header-dark.svg"><img src=".github/readme/header-light.svg" alt="@orvello/sdk: Public, zero-dependency SDK for the orvello accounting &amp; invoicing platform. Version 0.8.18, dependencies 0 at runtime, licence MIT, language TypeScript." width="100%"></picture></p>
 <!-- readme-header:end -->
 
 # `@orvello/sdk`
