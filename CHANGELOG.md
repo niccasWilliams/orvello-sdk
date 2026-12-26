@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.19 - 2026-12-26
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: BookkeepingSupplierBankDetail, SupplierPaymentMethodDto, SuppliersBankDetailsParams, SuppliersBankDetailsQuery, SuppliersBankDetailsBody, SuppliersBankDetailsResponseData, SuppliersBankDetailsResponse, SuppliersVerifyBankDetailParams (+4)
+
 ## 0.8.18 - 2026-12-25
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).

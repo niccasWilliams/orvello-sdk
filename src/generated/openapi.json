@@ -84967,6 +84967,23 @@
                       }
                     ]
                   },
+                  "paymentMethod": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "bank_transfer",
+                          "sepa_debit",
+                          "card",
+                          "paypal",
+                          "other"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "matchNames": {
                     "maxItems": 20,
                     "type": "array",
@@ -85319,7 +85336,7 @@
           "suppliers"
         ],
         "summary": "Lieferant aendern",
-        "description": "Aendert Stammdaten und Schreibweisen. Die Steuerbehandlung aendert sich nur ueber den Eintrag mit Gueltig-ab.",
+        "description": "Aendert Stammdaten und Schreibweisen. Eine andere IBAN gilt nicht als geprueft (POST /:id/bank-details). paymentMethod weggelassen bleibt unveraendert. Die Steuerbehandlung aendert sich nur ueber den Eintrag mit Gueltig-ab.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -85427,6 +85444,23 @@
                       }
                     ]
                   },
+                  "paymentMethod": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "bank_transfer",
+                          "sepa_debit",
+                          "card",
+                          "paypal",
+                          "other"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "matchNames": {
                     "maxItems": 20,
                     "type": "array",
@@ -85453,6 +85487,891 @@
                 },
                 "required": [
                   "name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
+    "/bookkeeping/suppliers/:id/bank-details": {
+      "get": {
+        "operationId": "suppliers_bank_details",
+        "tags": [
+          "bookkeeping",
+          "suppliers"
+        ],
+        "summary": "Geprüfte Bankverbindung eines Lieferanten",
+        "description": "current ist die gültige geprüfte Bankverbindung (null: keine), superseded sind die abgelösten, neueste zuerst, jeweils mit Prüfer, Zeitpunkt und Nachweis. supplierIban ist die ungeprüfte IBAN aus den Stammdaten; supplierIbanDiffers meldet, dass sie von der geprüften abweicht. Eine Prüfung gilt nur für die IBAN ihrer Zeile.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "supplierId": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "supplierIban": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "supplierIbanDiffers": {
+                              "type": "boolean"
+                            },
+                            "current": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "accountHolder": {
+                                      "type": "string"
+                                    },
+                                    "iban": {
+                                      "type": "string"
+                                    },
+                                    "bic": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "verifiedBy": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "verifiedByName": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "verifiedAt": {
+                                      "type": "string"
+                                    },
+                                    "evidenceNote": {
+                                      "type": "string"
+                                    },
+                                    "evidenceDocumentId": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "supersededAt": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "supersededByEntryId": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "accountHolder",
+                                    "iban",
+                                    "bic",
+                                    "verifiedBy",
+                                    "verifiedByName",
+                                    "verifiedAt",
+                                    "evidenceNote",
+                                    "evidenceDocumentId",
+                                    "supersededAt",
+                                    "supersededByEntryId"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "superseded": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "accountHolder": {
+                                    "type": "string"
+                                  },
+                                  "iban": {
+                                    "type": "string"
+                                  },
+                                  "bic": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "verifiedBy": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "verifiedByName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "verifiedAt": {
+                                    "type": "string"
+                                  },
+                                  "evidenceNote": {
+                                    "type": "string"
+                                  },
+                                  "evidenceDocumentId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "supersededAt": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "supersededByEntryId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "accountHolder",
+                                  "iban",
+                                  "bic",
+                                  "verifiedBy",
+                                  "verifiedByName",
+                                  "verifiedAt",
+                                  "evidenceNote",
+                                  "evidenceDocumentId",
+                                  "supersededAt",
+                                  "supersededByEntryId"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "supplierId",
+                            "supplierIban",
+                            "supplierIbanDiffers",
+                            "current",
+                            "superseded"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      },
+      "post": {
+        "operationId": "suppliers_verify_bank_detail",
+        "tags": [
+          "bookkeeping",
+          "suppliers"
+        ],
+        "summary": "Bankverbindung eines Lieferanten als geprüft eintragen",
+        "description": "Nur Firmenadmin, nur mit Nachweis (evidenceNote, dazu optional ein Dokument der Firma). Falsche Prüfziffer der IBAN ist 400 SUPPLIER_IBAN_INVALID. Ersetzt die bisher gültige Bankverbindung, die als abgelöst stehen bleibt; replacesId nennt sie (null: keine), sonst 409 SUPPLIER_BANK_DETAIL_CHANGED. Dieselbe Prüfung noch einmal schreibt nichts und antwortet 200. Ändert die IBAN in den Stammdaten nicht.",
+        "responses": {
+          "200": {
+            "description": "Schon genau so geprüft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "supplierId": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "supplierIban": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "supplierIbanDiffers": {
+                              "type": "boolean"
+                            },
+                            "current": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "accountHolder": {
+                                      "type": "string"
+                                    },
+                                    "iban": {
+                                      "type": "string"
+                                    },
+                                    "bic": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "verifiedBy": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "verifiedByName": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "verifiedAt": {
+                                      "type": "string"
+                                    },
+                                    "evidenceNote": {
+                                      "type": "string"
+                                    },
+                                    "evidenceDocumentId": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "supersededAt": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "supersededByEntryId": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "accountHolder",
+                                    "iban",
+                                    "bic",
+                                    "verifiedBy",
+                                    "verifiedByName",
+                                    "verifiedAt",
+                                    "evidenceNote",
+                                    "evidenceDocumentId",
+                                    "supersededAt",
+                                    "supersededByEntryId"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "superseded": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "accountHolder": {
+                                    "type": "string"
+                                  },
+                                  "iban": {
+                                    "type": "string"
+                                  },
+                                  "bic": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "verifiedBy": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "verifiedByName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "verifiedAt": {
+                                    "type": "string"
+                                  },
+                                  "evidenceNote": {
+                                    "type": "string"
+                                  },
+                                  "evidenceDocumentId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "supersededAt": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "supersededByEntryId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "accountHolder",
+                                  "iban",
+                                  "bic",
+                                  "verifiedBy",
+                                  "verifiedByName",
+                                  "verifiedAt",
+                                  "evidenceNote",
+                                  "evidenceDocumentId",
+                                  "supersededAt",
+                                  "supersededByEntryId"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "supplierId",
+                            "supplierIban",
+                            "supplierIbanDiffers",
+                            "current",
+                            "superseded"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "supplierId": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "supplierIban": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "supplierIbanDiffers": {
+                              "type": "boolean"
+                            },
+                            "current": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "accountHolder": {
+                                      "type": "string"
+                                    },
+                                    "iban": {
+                                      "type": "string"
+                                    },
+                                    "bic": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "verifiedBy": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "verifiedByName": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "verifiedAt": {
+                                      "type": "string"
+                                    },
+                                    "evidenceNote": {
+                                      "type": "string"
+                                    },
+                                    "evidenceDocumentId": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "supersededAt": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "supersededByEntryId": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "accountHolder",
+                                    "iban",
+                                    "bic",
+                                    "verifiedBy",
+                                    "verifiedByName",
+                                    "verifiedAt",
+                                    "evidenceNote",
+                                    "evidenceDocumentId",
+                                    "supersededAt",
+                                    "supersededByEntryId"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "superseded": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "accountHolder": {
+                                    "type": "string"
+                                  },
+                                  "iban": {
+                                    "type": "string"
+                                  },
+                                  "bic": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "verifiedBy": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "verifiedByName": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "verifiedAt": {
+                                    "type": "string"
+                                  },
+                                  "evidenceNote": {
+                                    "type": "string"
+                                  },
+                                  "evidenceDocumentId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "supersededAt": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "supersededByEntryId": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "accountHolder",
+                                  "iban",
+                                  "bic",
+                                  "verifiedBy",
+                                  "verifiedByName",
+                                  "verifiedAt",
+                                  "evidenceNote",
+                                  "evidenceDocumentId",
+                                  "supersededAt",
+                                  "supersededByEntryId"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "supplierId",
+                            "supplierIban",
+                            "supplierIbanDiffers",
+                            "current",
+                            "superseded"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "accountHolder": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 70
+                  },
+                  "iban": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 42
+                  },
+                  "bic": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 15
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "evidenceNote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "evidenceDocumentId": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 2147483647
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "replacesId": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 2147483647
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "accountHolder",
+                  "iban",
+                  "evidenceNote",
+                  "replacesId"
                 ],
                 "additionalProperties": false
               }

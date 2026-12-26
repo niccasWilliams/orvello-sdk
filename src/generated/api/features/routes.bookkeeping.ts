@@ -4180,6 +4180,7 @@ export type SuppliersCreateBody = {
   country?: string | null;
   vatId?: string | null;
   iban?: string | null;
+  paymentMethod?: "bank_transfer" | "sepa_debit" | "card" | "paypal" | "other" | null;
   matchNames?: Array<string>;
   notes?: string | null;
   isArchived?: boolean;
@@ -4210,12 +4211,96 @@ export type SuppliersUpdateBody = {
   country?: string | null;
   vatId?: string | null;
   iban?: string | null;
+  paymentMethod?: "bank_transfer" | "sepa_debit" | "card" | "paypal" | "other" | null;
   matchNames?: Array<string>;
   notes?: string | null;
   isArchived?: boolean;
 };
 export type SuppliersUpdateResponseData = SupplierDto;
 export type SuppliersUpdateResponse = import("../types").ApiEnvelope<SuppliersUpdateResponseData>;
+
+export type SuppliersBankDetailsParams = {
+  id: number;
+};
+export type SuppliersBankDetailsQuery = undefined;
+export type SuppliersBankDetailsBody = undefined;
+export type SuppliersBankDetailsResponseData = {
+  supplierId: number;
+  supplierIban: string | null;
+  supplierIbanDiffers: boolean;
+  current: {
+  id: number;
+  accountHolder: string;
+  iban: string;
+  bic: string | null;
+  verifiedBy: number;
+  verifiedByName: string | null;
+  verifiedAt: string;
+  evidenceNote: string;
+  evidenceDocumentId: number | null;
+  supersededAt: string | null;
+  supersededByEntryId: number | null;
+} | null;
+  superseded: Array<{
+  id: number;
+  accountHolder: string;
+  iban: string;
+  bic: string | null;
+  verifiedBy: number;
+  verifiedByName: string | null;
+  verifiedAt: string;
+  evidenceNote: string;
+  evidenceDocumentId: number | null;
+  supersededAt: string | null;
+  supersededByEntryId: number | null;
+}>;
+};
+export type SuppliersBankDetailsResponse = import("../types").ApiEnvelope<SuppliersBankDetailsResponseData>;
+
+export type SuppliersVerifyBankDetailParams = {
+  id: number;
+};
+export type SuppliersVerifyBankDetailQuery = undefined;
+export type SuppliersVerifyBankDetailBody = {
+  accountHolder: string;
+  iban: string;
+  bic?: string | null;
+  evidenceNote: string;
+  evidenceDocumentId?: number | null;
+  replacesId: number | null;
+};
+export type SuppliersVerifyBankDetailResponseData = {
+  supplierId: number;
+  supplierIban: string | null;
+  supplierIbanDiffers: boolean;
+  current: {
+  id: number;
+  accountHolder: string;
+  iban: string;
+  bic: string | null;
+  verifiedBy: number;
+  verifiedByName: string | null;
+  verifiedAt: string;
+  evidenceNote: string;
+  evidenceDocumentId: number | null;
+  supersededAt: string | null;
+  supersededByEntryId: number | null;
+} | null;
+  superseded: Array<{
+  id: number;
+  accountHolder: string;
+  iban: string;
+  bic: string | null;
+  verifiedBy: number;
+  verifiedByName: string | null;
+  verifiedAt: string;
+  evidenceNote: string;
+  evidenceDocumentId: number | null;
+  supersededAt: string | null;
+  supersededByEntryId: number | null;
+}>;
+};
+export type SuppliersVerifyBankDetailResponse = import("../types").ApiEnvelope<SuppliersVerifyBankDetailResponseData>;
 
 export type SuppliersPreviewTreatmentParams = {
   id: number;
@@ -8463,7 +8548,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","suppliers"],
       summary: "Lieferant aendern",
-      description: "Aendert Stammdaten und Schreibweisen. Die Steuerbehandlung aendert sich nur ueber den Eintrag mit Gueltig-ab.",
+      description: "Aendert Stammdaten und Schreibweisen. Eine andere IBAN gilt nicht als geprueft (POST /:id/bank-details). paymentMethod weggelassen bleibt unveraendert. Die Steuerbehandlung aendert sich nur ueber den Eintrag mit Gueltig-ab.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
@@ -8472,6 +8557,44 @@ export const apiRoutes_bookkeeping = {
       body: SuppliersUpdateBody;
       response: SuppliersUpdateResponse;
       responseData: SuppliersUpdateResponseData;
+    },
+  },
+  // Contract source: explicit
+  "suppliers_bank_details": {
+    method: "GET",
+    path: "/bookkeeping/suppliers/:id/bank-details",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","suppliers"],
+      summary: "Geprüfte Bankverbindung eines Lieferanten",
+      description: "current ist die gültige geprüfte Bankverbindung (null: keine), superseded sind die abgelösten, neueste zuerst, jeweils mit Prüfer, Zeitpunkt und Nachweis. supplierIban ist die ungeprüfte IBAN aus den Stammdaten; supplierIbanDiffers meldet, dass sie von der geprüften abweicht. Eine Prüfung gilt nur für die IBAN ihrer Zeile.",
+      validated: {"params":true,"query":false,"body":false},
+    },
+    types: null as unknown as {
+      params: SuppliersBankDetailsParams;
+      query: SuppliersBankDetailsQuery;
+      body: SuppliersBankDetailsBody;
+      response: SuppliersBankDetailsResponse;
+      responseData: SuppliersBankDetailsResponseData;
+    },
+  },
+  // Contract source: explicit
+  "suppliers_verify_bank_detail": {
+    method: "POST",
+    path: "/bookkeeping/suppliers/:id/bank-details",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","suppliers"],
+      summary: "Bankverbindung eines Lieferanten als geprüft eintragen",
+      description: "Nur Firmenadmin, nur mit Nachweis (evidenceNote, dazu optional ein Dokument der Firma). Falsche Prüfziffer der IBAN ist 400 SUPPLIER_IBAN_INVALID. Ersetzt die bisher gültige Bankverbindung, die als abgelöst stehen bleibt; replacesId nennt sie (null: keine), sonst 409 SUPPLIER_BANK_DETAIL_CHANGED. Dieselbe Prüfung noch einmal schreibt nichts und antwortet 200. Ändert die IBAN in den Stammdaten nicht.",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: SuppliersVerifyBankDetailParams;
+      query: SuppliersVerifyBankDetailQuery;
+      body: SuppliersVerifyBankDetailBody;
+      response: SuppliersVerifyBankDetailResponse;
+      responseData: SuppliersVerifyBankDetailResponseData;
     },
   },
   // Contract source: explicit
