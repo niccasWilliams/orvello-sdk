@@ -2518,7 +2518,7 @@ export type BookkeepingExpense = {
   vatTreatmentSource: ExpenseVatTreatmentSource | null;
   /** Regelfassung, aus der die Behandlung stammt (nur bei platform_rule), sonst null. */
   vatTreatmentRuleVersion: string | null;
-  /** Lieferant mit Steuerprofil (TSK-000382). vendor bleibt der Text vom Beleg. */
+  /** Lieferant mit Steuerprofil (TSK-000382). vendor bleibt der Text vom Beleg; nur ein leerer bekommt beim Zuordnen den Namen. */
   supplierId: number | null;
   /** Fee Proposal — for provider fee expenses that require user confirmation before booking */
   feeProposalStatus: FeeProposalStatus | null;
@@ -2632,7 +2632,7 @@ export type BookkeepingExpenseInsert = {
   vatTreatmentSource?: ExpenseVatTreatmentSource | null;
   /** Regelfassung, aus der die Behandlung stammt (nur bei platform_rule), sonst null. */
   vatTreatmentRuleVersion?: string | null;
-  /** Lieferant mit Steuerprofil (TSK-000382). vendor bleibt der Text vom Beleg. */
+  /** Lieferant mit Steuerprofil (TSK-000382). vendor bleibt der Text vom Beleg; nur ein leerer bekommt beim Zuordnen den Namen. */
   supplierId?: number | null;
   /** Fee Proposal — for provider fee expenses that require user confirmation before booking */
   feeProposalStatus?: FeeProposalStatus | null;
@@ -7920,7 +7920,7 @@ export type SupplierAssignRequestDto = { expenseIds: number[] };
 
 export type SupplierAssignResultDto = {
   assigned: Array<{ expenseId: number; reasons: SupplierMatchReasonDto[] }>;
-  /** Waren schon diesem Lieferanten zugeordnet. */
+  /** Trugen diesen Lieferanten schon. */
   unchanged: number[];
 };
 

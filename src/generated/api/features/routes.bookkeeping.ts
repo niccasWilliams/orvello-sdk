@@ -4194,6 +4194,45 @@ export type SuppliersUntreatedBody = undefined;
 export type SuppliersUntreatedResponseData = SupplierUntreatedOverviewDto;
 export type SuppliersUntreatedResponse = import("../types").ApiEnvelope<SuppliersUntreatedResponseData>;
 
+export type SuppliersUnassignedExpensesParams = undefined;
+export type SuppliersUnassignedExpensesQuery = {
+  afterId?: number;
+  limit?: number;
+};
+export type SuppliersUnassignedExpensesBody = undefined;
+export type SuppliersUnassignedExpensesResponseData = {
+  total: number;
+  items: Array<{
+  expenseId: number;
+  date: string;
+  description: string;
+  amount: string;
+  currency: string;
+  category: string;
+  confirmed: boolean;
+  documentId: number | null;
+  isProviderFee: boolean;
+  suggestion: {
+  name: string;
+  supplierId: number | null;
+  source: "fee_provider" | "supplier" | "match_name" | "known_vendor" | "counterparty";
+  foundIn: "fee_payment" | "iban" | "counterparty" | "text" | "receipt";
+  evidence: string;
+} | null;
+}>;
+  nextAfterId: number | null;
+};
+export type SuppliersUnassignedExpensesResponse = import("../types").ApiEnvelope<SuppliersUnassignedExpensesResponseData>;
+
+export type SuppliersAssignExpensesByNameParams = undefined;
+export type SuppliersAssignExpensesByNameQuery = undefined;
+export type SuppliersAssignExpensesByNameBody = {
+  expenseIds: Array<number>;
+  name: string;
+};
+export type SuppliersAssignExpensesByNameResponseData = SupplierAssignResultDto;
+export type SuppliersAssignExpensesByNameResponse = import("../types").ApiEnvelope<SuppliersAssignExpensesByNameResponseData>;
+
 export type SuppliersExpenseTreatmentBasisParams = {
   id: number;
 };
@@ -8522,6 +8561,44 @@ export const apiRoutes_bookkeeping = {
     },
   },
   // Contract source: explicit
+  "suppliers_unassigned_expenses": {
+    method: "GET",
+    path: "/bookkeeping/suppliers/unassigned-expenses",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","suppliers"],
+      summary: "Ausgaben ohne Lieferant mit Vorschlag",
+      description: "Ausgaben der Firma ohne zugeordneten Lieferanten und ohne Lieferantentext, auch bestaetigte und Gebuehrenbelege, aufsteigend nach Id (afterId, limit hoechstens 100); total zaehlt alle. suggestion nennt Name, Herkunft (source: Anbieter der Gebuehr, Stammdaten, hinterlegte Schreibweise, Lieferant anderer Belege, Gegenpartei der Zahlung) und Fundstelle (foundIn, evidence). Ohne eindeutigen Treffer null. Uebernehmen: mit supplierId POST /:id/assign, sonst POST /assign mit dem Namen.",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: SuppliersUnassignedExpensesParams;
+      query: SuppliersUnassignedExpensesQuery;
+      body: SuppliersUnassignedExpensesBody;
+      response: SuppliersUnassignedExpensesResponse;
+      responseData: SuppliersUnassignedExpensesResponseData;
+    },
+  },
+  // Contract source: explicit
+  "suppliers_assign_expenses_by_name": {
+    method: "POST",
+    path: "/bookkeeping/suppliers/assign",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","suppliers"],
+      summary: "Belegen einen Lieferanten ueber den Namen geben",
+      description: "Setzt den Lieferanten an Ausgaben ohne Lieferant, auch an bestaetigten, mit Audit. Kennt die Firma den Namen aus den Stammdaten (Name oder Schreibweise), wird dieser Lieferant zugeordnet, sonst steht der Name als Lieferantentext am Beleg. Betrag, Steuer und Zahlstand bleiben. 409, wenn eine Ausgabe schon einen anderen Lieferanten traegt oder der Name zu mehreren passt; in einem streng gesperrten Zeitraum 422 BOOKKEEPING_PERIOD_LOCKED. Alles oder nichts, Wiederholung ohne Wirkung.",
+      validated: {"params":false,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: SuppliersAssignExpensesByNameParams;
+      query: SuppliersAssignExpensesByNameQuery;
+      body: SuppliersAssignExpensesByNameBody;
+      response: SuppliersAssignExpensesByNameResponse;
+      responseData: SuppliersAssignExpensesByNameResponseData;
+    },
+  },
+  // Contract source: explicit
   "suppliers_expense_treatment_basis": {
     method: "GET",
     path: "/bookkeeping/suppliers/expenses/:id/treatment-basis",
@@ -8681,7 +8758,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","suppliers"],
       summary: "Belege einem Lieferanten zuordnen",
-      description: "Ordnet bestehende Ausgaben dem Lieferanten zu (bestaetigter Vorschlag oder von Hand), mit Audit und Grund. Die Steuerbehandlung aendert sich dabei nicht; dafuer das Nachziehen.",
+      description: "Ordnet bestehende Ausgaben dem Lieferanten zu (bestaetigter Vorschlag oder von Hand), auch bestaetigte, mit Audit und Grund. Geschrieben wird nur der Lieferant (ein leerer Lieferantentext bekommt seinen Namen, ein Gebuehrenbeleg nur den Text); Betrag, Steuerbehandlung und Zahlstand bleiben, fuer die Behandlung gibt es das Nachziehen. In einem streng gesperrten Zeitraum 422 BOOKKEEPING_PERIOD_LOCKED. Alles oder nichts.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
