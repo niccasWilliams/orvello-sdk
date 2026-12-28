@@ -36,6 +36,7 @@ export type InvoicesPreviewExternalBody = {
   paidAt?: string | null;
   productType?: "standard" | "reduced" | "custom";
   customVatRate?: number;
+  zeroRateBasis?: "ustg12_3" | "ustg4_8_29";
   vatOverrideReason?: string;
   acknowledgeSection14cLiability?: boolean;
   supplyType?: "goods" | "service" | "electronic_service" | "event_admission";
@@ -335,6 +336,7 @@ export type InvoicesCreateExternalBody = {
   paidAt?: string | null;
   productType?: "standard" | "reduced" | "custom";
   customVatRate?: number;
+  zeroRateBasis?: "ustg12_3" | "ustg4_8_29";
   vatOverrideReason?: string;
   acknowledgeSection14cLiability?: boolean;
   supplyType?: "goods" | "service" | "electronic_service" | "event_admission";
@@ -392,6 +394,7 @@ export type InvoicesDryRunExternalBody = {
   paidAt?: string | null;
   productType?: "standard" | "reduced" | "custom";
   customVatRate?: number;
+  zeroRateBasis?: "ustg12_3" | "ustg4_8_29";
   vatOverrideReason?: string;
   acknowledgeSection14cLiability?: boolean;
   supplyType?: "goods" | "service" | "electronic_service" | "event_admission";

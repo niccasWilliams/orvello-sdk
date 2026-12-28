@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.24 - 2026-12-28
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- neu: EuServiceZmOpenCase
+
 ## 0.8.23 - 2026-12-28
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).

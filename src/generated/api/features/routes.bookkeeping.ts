@@ -2039,6 +2039,34 @@ export type BookkeepingReportsVatUstvaResponseData = {
   taxBase?: number;
   taxRate?: number;
 };
+  zeroRate: {
+  kennziffer: string;
+  description: string;
+  amount: number;
+  taxBase?: number;
+  taxRate?: number;
+};
+  otherRates: {
+  kennziffer: string;
+  description: string;
+  amount: number;
+  taxBase?: number;
+  taxRate?: number;
+};
+  otherRatesTax: {
+  kennziffer: string;
+  description: string;
+  amount: number;
+  taxBase?: number;
+  taxRate?: number;
+};
+  zeroRateOpen: {
+  kennziffer: string;
+  description: string;
+  amount: number;
+  taxBase?: number;
+  taxRate?: number;
+};
   reverseCharge: {
   kennziffer: string;
   description: string;
@@ -2153,7 +2181,7 @@ export type BookkeepingReportsVatUstvaResponseData = {
   hasKleinunternehmerSegments?: boolean;
   kleinunternehmerNote?: string;
   outputVatWarnings?: Array<{
-  code: "missing_receipt_date" | "correction_without_refund" | "not_convertible" | "foreign_currency";
+  code: "missing_receipt_date" | "correction_without_refund" | "not_convertible" | "foreign_currency" | "zero_rate_basis_missing";
   invoiceId: number;
   message: string;
 }>;
@@ -8488,8 +8516,8 @@ export const apiRoutes_bookkeeping = {
     auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["bookkeeping","iap-payouts"],
-      summary: "ZM-Teilbericht fuer rechnungslose EU-B2B-Leistungen einschliesslich IAP",
-      description: "Summen in EUR-Cent je Empfaenger-USt-IdNr. und Monat/Quartal nach Leistungsdatum (§18a Abs.2, 7 Nr.3, 8 UStG). Keine elektronische Abgabe, keine Rechnungen oder Lieferungen. Fehlende Empfaengernachweise oder USt-Umrechnung verhindern den Bericht.",
+      summary: "Zusammenfassende Meldung: EU-Lieferungen und EU-Leistungen je USt-IdNr. und Meldezeitraum",
+      description: "Summen in EUR-Cent je USt-IdNr. des Kunden, Art (L Lieferung, S sonstige Leistung) und Monat/Quartal aus Rechnungen und Einnahmen ohne Rechnung (§18a UStG), mit Frist und verlangtem Meldezeitraum. Gutschrift, Storno, Skonto und Ausfall mindern. Umsaetze ohne brauchbare USt-IdNr. stehen in openCases, nicht in recipients. vatReturn nennt dieselben Umsaetze als Kz 41 und 21 der Voranmeldung. Fehlt die USt-Umrechnung eines Fremdwaehrungsbelegs, antwortet der Bericht 422. Keine elektronische Abgabe.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {

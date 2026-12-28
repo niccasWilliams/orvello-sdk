@@ -42102,6 +42102,13 @@
                     "minimum": 0,
                     "maximum": 1
                   },
+                  "zeroRateBasis": {
+                    "type": "string",
+                    "enum": [
+                      "ustg12_3",
+                      "ustg4_8_29"
+                    ]
+                  },
                   "vatOverrideReason": {
                     "type": "string",
                     "maxLength": 500
@@ -43507,6 +43514,13 @@
                     "minimum": 0,
                     "maximum": 1
                   },
+                  "zeroRateBasis": {
+                    "type": "string",
+                    "enum": [
+                      "ustg12_3",
+                      "ustg4_8_29"
+                    ]
+                  },
                   "vatOverrideReason": {
                     "type": "string",
                     "maxLength": 500
@@ -44645,6 +44659,13 @@
                     "type": "number",
                     "minimum": 0,
                     "maximum": 1
+                  },
+                  "zeroRateBasis": {
+                    "type": "string",
+                    "enum": [
+                      "ustg12_3",
+                      "ustg4_8_29"
+                    ]
                   },
                   "vatOverrideReason": {
                     "type": "string",
@@ -45964,6 +45985,13 @@
                     "type": "number",
                     "minimum": 0,
                     "maximum": 1
+                  },
+                  "zeroRateBasis": {
+                    "type": "string",
+                    "enum": [
+                      "ustg12_3",
+                      "ustg4_8_29"
+                    ]
                   },
                   "vatOverrideReason": {
                     "type": "string",
@@ -67323,6 +67351,110 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "zeroRate": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kennziffer": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "amount": {
+                                      "type": "number"
+                                    },
+                                    "taxBase": {
+                                      "type": "number"
+                                    },
+                                    "taxRate": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "kennziffer",
+                                    "description",
+                                    "amount"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "otherRates": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kennziffer": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "amount": {
+                                      "type": "number"
+                                    },
+                                    "taxBase": {
+                                      "type": "number"
+                                    },
+                                    "taxRate": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "kennziffer",
+                                    "description",
+                                    "amount"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "otherRatesTax": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kennziffer": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "amount": {
+                                      "type": "number"
+                                    },
+                                    "taxBase": {
+                                      "type": "number"
+                                    },
+                                    "taxRate": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "kennziffer",
+                                    "description",
+                                    "amount"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "zeroRateOpen": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kennziffer": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "amount": {
+                                      "type": "number"
+                                    },
+                                    "taxBase": {
+                                      "type": "number"
+                                    },
+                                    "taxRate": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "kennziffer",
+                                    "description",
+                                    "amount"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "reverseCharge": {
                                   "type": "object",
                                   "properties": {
@@ -67590,6 +67722,10 @@
                               "required": [
                                 "standard19",
                                 "reduced7",
+                                "zeroRate",
+                                "otherRates",
+                                "otherRatesTax",
+                                "zeroRateOpen",
                                 "reverseCharge",
                                 "section13bReceived",
                                 "section13bTax",
@@ -67770,7 +67906,8 @@
                                       "missing_receipt_date",
                                       "correction_without_refund",
                                       "not_convertible",
-                                      "foreign_currency"
+                                      "foreign_currency",
+                                      "zero_rate_basis_missing"
                                     ]
                                   },
                                   "invoiceId": {
@@ -84707,8 +84844,8 @@
           "bookkeeping",
           "iap-payouts"
         ],
-        "summary": "ZM-Teilbericht fuer rechnungslose EU-B2B-Leistungen einschliesslich IAP",
-        "description": "Summen in EUR-Cent je Empfaenger-USt-IdNr. und Monat/Quartal nach Leistungsdatum (§18a Abs.2, 7 Nr.3, 8 UStG). Keine elektronische Abgabe, keine Rechnungen oder Lieferungen. Fehlende Empfaengernachweise oder USt-Umrechnung verhindern den Bericht.",
+        "summary": "Zusammenfassende Meldung: EU-Lieferungen und EU-Leistungen je USt-IdNr. und Meldezeitraum",
+        "description": "Summen in EUR-Cent je USt-IdNr. des Kunden, Art (L Lieferung, S sonstige Leistung) und Monat/Quartal aus Rechnungen und Einnahmen ohne Rechnung (§18a UStG), mit Frist und verlangtem Meldezeitraum. Gutschrift, Storno, Skonto und Ausfall mindern. Umsaetze ohne brauchbare USt-IdNr. stehen in openCases, nicht in recipients. vatReturn nennt dieselben Umsaetze als Kz 41 und 21 der Voranmeldung. Fehlt die USt-Umrechnung eines Fremdwaehrungsbelegs, antwortet der Bericht 422. Keine elektronische Abgabe.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -116687,6 +116824,13 @@
                     "type": "number",
                     "minimum": 0,
                     "maximum": 1
+                  },
+                  "zeroRateBasis": {
+                    "type": "string",
+                    "enum": [
+                      "ustg12_3",
+                      "ustg4_8_29"
+                    ]
                   },
                   "vatOverrideReason": {
                     "type": "string",

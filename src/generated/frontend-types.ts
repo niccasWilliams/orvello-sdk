@@ -7358,21 +7358,58 @@ export type WebhookPayload = | WebhookPayloadStripe
 
 
 // ============================================================================
-// ZM RECHNUNGSLOSE EU-B2B-LEISTUNGEN
+// ZUSAMMENFASSENDE MELDUNG (§ 18a UStG)
 // ============================================================================
 // Quelle: src/routes/bookkeeping/vat/eu-service-revenues.ts
 
 
 
+export interface EuServiceZmOpenCase {
+    reason: "vat_id_missing" | "vat_id_invalid";
+    source: "invoice" | "revenue";
+    documentId: number;
+    /** Rechnungsnummer, bei einer Einnahme ohne Rechnung `null`. */
+    documentNumber: string | null;
+    /** Meldetag (ISO). */
+    date: string;
+    serviceType: "L" | "S";
+    netCents: number;
+    /** Nummer, wie sie am Beleg oder Kunden steht. */
+    vatId: string | null;
+    message: string;
+}
+
 export interface EuServiceZmReport {
-    scope: "invoice_less_eu_b2b_services";
+    scope: "eu_supplies_and_services";
     note: string;
     legalSource: string;
     period: { year: number; frequency: "monthly" | "quarterly"; number: number; start: string; end: string };
     currency: "EUR";
     generatedAt: string;
-    recipients: { vatId: string; serviceType: "S"; netCents: number; revenueIds: number[] }[];
+    /** Je USt-IdNr. und Art eine Zeile: L innergemeinschaftliche Lieferung, S sonstige Leistung. Eine Summe kann 0 oder negativ sein. */
+    recipients: { vatId: string; serviceType: "L" | "S"; netCents: number; revenueIds: number[]; invoiceIds: number[] }[];
+    /** Summe der Zeilen in `recipients`, ohne offene Faelle. */
     totalNetCents: number;
+    /** Umsaetze, die erst mit einer brauchbaren USt-IdNr. gemeldet werden koennen. */
+    openCases: EuServiceZmOpenCase[];
+    openNetCents: number;
+    /** Dieselben Umsaetze einschliesslich offener Faelle, wie sie in der Voranmeldung stehen (Kz 41 Lieferungen, Kz 21 Leistungen). */
+    vatReturn: { kz41NetCents: number; kz21NetCents: number };
+    /** Verlangter Meldezeitraum und Frist. Orvello uebermittelt nichts; `transmitted` ist deshalb immer false. */
+    filing: {
+        /** `null`, solange die Lieferungen eines massgeblichen Zeitraums nicht bekannt sind. */
+        requiredFrequency: "monthly" | "quarterly" | null;
+        basis: "below_threshold" | "earlier_quarter_exceeded" | "current_quarter_exceeded" | "history_unknown";
+        note: string;
+        /** Fristende (ISO-Tag). Verlangt ein angefragtes Vierteljahr den Monat (requiredFrequency), die frueheste seiner Monatsfristen. */
+        dueDate: string;
+        /** Zeitraeume, deren Lieferungen nicht zu rechnen waren, je mit Ursache und den Belegen, die zu berichtigen sind. */
+        unknownPeriods: { start: string; end: string; code: string; message: string; documents: { type: "invoice" | "expense" | "revenue"; id: number; number: string | null }[] }[];
+    };
+    transmitted: false;
+    /** Zuordnungen, die der Bericht nicht rechnen konnte. */
+    warnings: { code: "missing_receipt_date" | "correction_without_refund" | "not_convertible" | "foreign_currency" | "zero_rate_basis_missing"; invoiceId: number; message: string }[];
+    rule: { rule: string; id: string; sources: readonly { norm: string; url: string; retrievedAt: string; covers: string }[]; openPoints: readonly string[] };
 }
 
 // ============================================================================

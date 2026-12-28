@@ -1340,6 +1340,7 @@ export type ManagingCompaniesInvoiceTransparencyQuoteBody = {
   earlyPaymentDiscountDays?: number | null;
   productType?: "standard" | "reduced" | "custom";
   customVatRate?: number;
+  zeroRateBasis?: "ustg12_3" | "ustg4_8_29";
   vatOverrideReason?: string;
   acknowledgeSection14cLiability?: boolean;
   supplyType?: "goods" | "service" | "electronic_service" | "event_admission";
