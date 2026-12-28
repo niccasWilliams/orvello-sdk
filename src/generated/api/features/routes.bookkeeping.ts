@@ -1572,6 +1572,21 @@ export type BookkeepingReportsAnlageEuerResponseData = {
   amount: number;
   reason: string;
 }>;
+  unseparated: Array<{
+  key: "gifts" | "hospitality" | "subsistence" | "home_office" | "other_limited" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "commuting" | "non_deductible";
+  fields: Array<{
+  kz: string;
+  zeile: number;
+  label: string;
+}>;
+  categories: Array<{
+  category: string;
+  amount: number;
+  bookedIn: "line" | "open" | "not_included";
+  zeile: number | null;
+}>;
+  reason: string;
+}>;
   sourceFingerprint: string;
 };
 export type BookkeepingReportsAnlageEuerResponse = import("../types").ApiEnvelope<BookkeepingReportsAnlageEuerResponseData>;
@@ -6032,7 +6047,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","reports"],
       summary: "Anlage EÜR nach amtlichem Vordruck",
-      description: "Kennzahlen und Zeilen der Anlage EÜR des gewählten Jahres aus denselben Zuflüssen und derselben AfA wie der EÜR-Bericht, mit Quelle der Formularfassung. Mehrdeutige Kategorien stehen unter `open`, nicht in einer geratenen Zeile. Ohne veröffentlichte Formularfassung für das Jahr: 422.",
+      description: "Kennzahlen und Zeilen der Anlage EÜR des gewählten Jahres aus denselben Zuflüssen und derselben AfA wie der EÜR-Bericht, mit Quelle der Formularfassung. Mehrdeutige Kategorien stehen unter `open`, nicht in einer geratenen Zeile. Beschränkt abziehbare Ausgaben und Kfz-Kosten haben keine eigene Kategorie: `unseparated` nennt ihre Zeilen mit den Kategorien, in denen sie stecken können; deren Beträge stehen schon in `lines` oder `open`, bei `not_included` in keiner Summe. `complete` ist nur wahr, wenn auch dort kein Betrag steht. Ohne veröffentlichte Formularfassung für das Jahr: 422.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {

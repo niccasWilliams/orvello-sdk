@@ -51,6 +51,7 @@ export type ExportsDatevPreviewQuery = {
   profileRevision?: number;
   from?: string;
   to?: string;
+  receipts?: "true" | "false";
 };
 export type ExportsDatevPreviewBody = undefined;
 export type ExportsDatevPreviewResponseData = {
@@ -104,6 +105,26 @@ export type ExportsDatevPreviewResponseData = {
   subType: string;
   amount: number;
 }>;
+  receipts?: {
+  receiptCount: number;
+  totalBytes: number;
+  withinLimits: boolean;
+  limits: {
+  maxReceipts: number;
+  maxFileBytes: number;
+  maxTotalBytes: number;
+  maxFilesPerReceipt: number;
+};
+  bookingsWithoutReceipt: Array<{
+  reference: string;
+  date: string;
+  documentNumber: string;
+  text: string;
+  amount: number;
+  sollHaben: "S" | "H";
+  reason: "no_document" | "document_unavailable" | "private_document" | "file_missing" | "unsupported_type" | "too_large" | "image_too_large";
+}>;
+};
 };
 export type ExportsDatevPreviewResponse = import("../types").ApiEnvelope<ExportsDatevPreviewResponseData>;
 
@@ -119,6 +140,19 @@ export type ExportsDatevBuchungsstapelQuery = {
 export type ExportsDatevBuchungsstapelBody = undefined;
 export type ExportsDatevBuchungsstapelResponseData = Blob;
 export type ExportsDatevBuchungsstapelResponse = Blob;
+
+export type ExportsDatevBuchungsstapelMitBelegenParams = undefined;
+export type ExportsDatevBuchungsstapelMitBelegenQuery = {
+  year: number;
+  month?: number;
+  skr?: "skr03" | "skr04";
+  profileRevision?: number;
+  from?: string;
+  to?: string;
+};
+export type ExportsDatevBuchungsstapelMitBelegenBody = undefined;
+export type ExportsDatevBuchungsstapelMitBelegenResponseData = Blob;
+export type ExportsDatevBuchungsstapelMitBelegenResponse = Blob;
 
 export type ExportsDatevKursjournalParams = undefined;
 export type ExportsDatevKursjournalQuery = {
@@ -161,7 +195,7 @@ export const apiRoutes_exports = {
     meta: {
       tags: ["exports","datev"],
       summary: "DATEV-Stapel prüfen",
-      description: "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto, deren Abbuchung noch fehlt (clearingAccountBookings), Abbuchungen, die nur das Verrechnungskonto auflösen, mit dem Tag, in dessen Stapel der Aufwand steht (receiptSettlements), und bewusst nicht gebuchte Bewegungen ohne Geldfluss. profileSource sagt, ob das gespeicherte Firmenprofil oder die Vorbelegung gerechnet hat; placeholders nennt dann Berater- und Mandantennummer als Platzhalter, die Konten als Annahme und jeden Sonderfall, der ohne Steuerschlüssel gebucht ist. Fachliche Sperren kommen als 422 wie beim Download.",
+      description: "Rechnet denselben Stapel wie der Download und liefert Umfang, Zeilenzahl, Profilfassung, Eingabefingerabdruck, abweichende Steuerperioden, laut Quittung bezahlte Ausgaben auf dem Verrechnungskonto, deren Abbuchung noch fehlt (clearingAccountBookings), Abbuchungen, die nur das Verrechnungskonto auflösen, mit dem Tag, in dessen Stapel der Aufwand steht (receiptSettlements), und bewusst nicht gebuchte Bewegungen ohne Geldfluss. profileSource sagt, ob das gespeicherte Firmenprofil oder die Vorbelegung gerechnet hat; placeholders nennt dann Berater- und Mandantennummer als Platzhalter, die Konten als Annahme und jeden Sonderfall, der ohne Steuerschlüssel gebucht ist. Mit receipts=true nennt receipts zusätzlich Zahl und Größe der Belege, die Grenzen des Exports mit Belegen und jede Buchung ohne Beleg mit Grund. Fachliche Sperren kommen als 422 wie beim Download.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
@@ -189,6 +223,25 @@ export const apiRoutes_exports = {
       body: ExportsDatevBuchungsstapelBody;
       response: ExportsDatevBuchungsstapelResponse;
       responseData: ExportsDatevBuchungsstapelResponseData;
+    },
+  },
+  // Contract source: explicit
+  "exports_datev_buchungsstapel_mit_belegen": {
+    method: "GET",
+    path: "/exports/bookkeeping/datev/buchungsstapel-mit-belegen",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["exports","datev"],
+      summary: "DATEV-Buchungsstapel mit Belegen herunterladen",
+      description: "ZIP mit demselben Buchungsstapel wie exports_datev_buchungsstapel, in dem jede Buchung mit Beleg den Beleglink (Feld 20, BEDI und GUID) trägt, dem Belegpaket nach der DATEV XML-Schnittstelle online 6.0 (eigenes ZIP mit document.xml und Belegdateien, für DATEV Belegtransfer), einer CSV-Liste der Buchungen ohne Beleg mit Grund und einer LIESMICH.txt. Belege sind das Dokument der Ausgabe, Einnahme oder Kapitalbewegung und bei Rechnungen das Original samt Berichtigungen; nur Dokumente der eigenen Firma, keine privaten. Grenzen: 20 MB je Datei und 50 Megapixel je WebP-Bild (sonst steht die Buchung in der Liste), 1000 Belege und 100 MB je Export (sonst 422 DATEV_RECEIPTS_TOO_LARGE). Antwortet die Dateiablage nicht oder scheitert die Umwandlung eines Bildes am Server, kommt 503 und kein unvollständiges Archiv. Kopfzeilen wie beim Export ohne Belege, dazu X-Datev-Receipt-Count und X-Datev-Bookings-Without-Receipt.",
+      validated: {"params":false,"query":true,"body":false},
+    },
+    types: null as unknown as {
+      params: ExportsDatevBuchungsstapelMitBelegenParams;
+      query: ExportsDatevBuchungsstapelMitBelegenQuery;
+      body: ExportsDatevBuchungsstapelMitBelegenBody;
+      response: ExportsDatevBuchungsstapelMitBelegenResponse;
+      responseData: ExportsDatevBuchungsstapelMitBelegenResponseData;
     },
   },
   // Contract source: explicit

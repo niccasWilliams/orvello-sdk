@@ -361,6 +361,7 @@ export const ROUTE_INDEX: Readonly<Record<string, RouteIndexEntry>> = {
   "expense_tax_event_withdraw": ["POST", "/bookkeeping/expenses/:id/tax-events/withdraw", "b", "frontend_permission_http", 5],
   "expense_tax_events": ["GET", "/bookkeeping/expenses/:id/tax-events", "b", "frontend_permission_http", 1],
   "exports_datev_buchungsstapel": ["GET", "/exports/bookkeeping/datev/buchungsstapel", "b", "frontend_permission_http", 2],
+  "exports_datev_buchungsstapel_mit_belegen": ["GET", "/exports/bookkeeping/datev/buchungsstapel-mit-belegen", "b", "frontend_permission_http", 2],
   "exports_datev_kursjournal": ["GET", "/exports/bookkeeping/datev/kursjournal", "b", "frontend_permission_http", 2],
   "exports_datev_metadata": ["GET", "/exports/bookkeeping/datev/metadata", "b", "frontend_permission_http", 2],
   "exports_datev_preview": ["GET", "/exports/bookkeeping/datev/preview", "b", "frontend_permission_http", 2],
