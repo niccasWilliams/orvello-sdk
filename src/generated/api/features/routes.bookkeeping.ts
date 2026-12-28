@@ -438,7 +438,7 @@ export type BookkeepingExpensesSearchQuery = {
   q?: string;
   startDate?: string;
   endDate?: string;
-  category?: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "private_withdrawal" | "ust_payment";
+  category?: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "private_withdrawal" | "ust_payment" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "hospitality" | "gifts" | "subsistence" | "limited_deductible";
   vendor?: string;
   currency?: string;
   isConfirmed?: boolean;
@@ -462,7 +462,7 @@ export type BookkeepingExpensesExportQuery = {
   q?: string;
   startDate?: string;
   endDate?: string;
-  category?: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "private_withdrawal" | "ust_payment";
+  category?: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "private_withdrawal" | "ust_payment" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "hospitality" | "gifts" | "subsistence" | "limited_deductible";
   vendor?: string;
   currency?: string;
   isConfirmed?: boolean;
@@ -484,7 +484,7 @@ export type BookkeepingExpensesBulkUpdateQuery = undefined;
 export type BookkeepingExpensesBulkUpdateBody = {
   ids: Array<number>;
   patch: {
-  category?: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment";
+  category?: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "hospitality" | "gifts" | "subsistence" | "limited_deductible";
   costCenterId?: number | null;
   isDeductible?: boolean;
 };
@@ -538,7 +538,7 @@ export type BookkeepingExpensesCommitBody = {
   taxRate?: string | number | null;
   currency?: string;
   description: string;
-  category: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment";
+  category: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "hospitality" | "gifts" | "subsistence" | "limited_deductible";
   vendor?: string | null;
   vendorInvoiceNumber?: string | null;
   notes?: string | null;
@@ -786,7 +786,7 @@ export type BookkeepingExpensesCreateBody = {
   taxRate?: string | number | null;
   currency?: string;
   description: string;
-  category: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment";
+  category: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "hospitality" | "gifts" | "subsistence" | "limited_deductible";
   vendor?: string | null;
   vendorInvoiceNumber?: string | null;
   notes?: string | null;
@@ -868,7 +868,7 @@ export type BookkeepingExpensesUpdateBody = {
   taxRate?: string | number | null;
   currency?: string;
   description: string;
-  category: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment";
+  category: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "hospitality" | "gifts" | "subsistence" | "limited_deductible";
   vendor?: string | null;
   vendorInvoiceNumber?: string | null;
   notes?: string | null;
@@ -1151,7 +1151,7 @@ export type BookkeepingExpensesCreateExternalBody = {
   vendor?: string;
   description: string;
   currency?: string;
-  category: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment";
+  category: "infrastructure" | "office" | "software" | "hardware" | "travel" | "marketing" | "legal" | "accounting" | "insurance" | "personnel" | "depreciation" | "interest_expense" | "rent" | "bank_fees" | "professional_services" | "other" | "ust_payment" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "hospitality" | "gifts" | "subsistence" | "limited_deductible";
   vendorInvoiceNumber?: string;
   notes?: string;
   isDeductible?: boolean;
@@ -1527,6 +1527,13 @@ export type BookkeepingReportsEuerResponseData = {
   bankFees: number;
   professionalServices: number;
   ustPayment: number;
+  vehicleLeasing: number;
+  vehicleTaxInsurance: number;
+  vehicleRunning: number;
+  hospitality: number;
+  gifts: number;
+  subsistence: number;
+  limitedDeductible: number;
   other: number;
   total: number;
 };
@@ -1578,7 +1585,7 @@ export type BookkeepingReportsAnlageEuerResponseData = {
   reason: string;
 }>;
   unseparated: Array<{
-  key: "gifts" | "hospitality" | "subsistence" | "home_office" | "other_limited" | "vehicle_leasing" | "vehicle_tax_insurance" | "vehicle_running" | "commuting" | "non_deductible";
+  key: "home_office" | "commuting" | "non_deductible";
   fields: Array<{
   kz: string;
   zeile: number;
@@ -5790,7 +5797,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","assets"],
       summary: "IAB anlegen (geplante Investition)",
-      description: "Erstellt einen Investitionsabzugsbetrag: Bis zu 50% der geplanten AK werden vom Gewinn des Abzugsjahres abgezogen. Prüft die Gewinngrenze (§7g Abs. 1: höchstens 200.000 €) am Gewinn des Abzugsjahres ohne den Abzug; lässt er sich nicht ermitteln, lehnt der Aufruf mit 422 `IAB_NOT_ALLOWED` und Grund ab. 3-Jahres-Frist wird gesetzt.",
+      description: "Erstellt einen Investitionsabzugsbetrag: Bis zu 50% der geplanten AK werden vom Gewinn des Abzugsjahres abgezogen. Prüft die Gewinngrenze (§7g Abs. 1: höchstens 200.000 €) am Gewinn des Abzugsjahres ohne den Abzug; lässt er sich nicht ermitteln, lehnt der Aufruf mit 422 `IAB_NOT_ALLOWED` und Grund ab. Dasselbe gilt, wenn die noch offenen Abzugsbeträge aus Abzugsjahr und drei Vorjahren mit dem neuen zusammen 200.000 € übersteigen (§7g Abs. 1 Satz 4). 3-Jahres-Frist wird gesetzt.",
       validated: {"params":false,"query":false,"body":true},
     },
     types: null as unknown as {

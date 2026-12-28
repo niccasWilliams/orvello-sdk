@@ -982,7 +982,7 @@ export type OverviewOpenCasesResponseData = {
   asOf: string;
   cases: Array<{
   key: string;
-  source: "fee_assumption" | "supplier_untreated" | "gesamtumsatz_assumption" | "iap_import_skipped";
+  source: "fee_assumption" | "supplier_untreated" | "gesamtumsatz_assumption" | "iap_import_skipped" | "iab_profit_limit";
   status: "assumption" | "open";
   question: string;
   treatment: string | null;
@@ -998,7 +998,7 @@ export type OverviewOpenCasesResponseData = {
   documents: {
   count: number;
   refs: Array<{
-  type: "expense" | "revenue" | "invoice" | "iap_import";
+  type: "expense" | "revenue" | "invoice" | "iap_import" | "iab";
   id: number;
 }>;
   refsComplete: boolean;
@@ -1178,7 +1178,7 @@ export const apiRoutes_overview = {
     meta: {
       tags: ["overview"],
       summary: "Annahmen und offene Fälle",
-      description: "Worauf die Zahlen der aktiven Firma heute beruhen, ohne dass es amtlich belegt ist: Annahmen (die Plattform hat eine vorsichtige Behandlung gewählt, etwa Gebühren von Zahlungsanbietern oder Einnahmen im Gesamtumsatz nach § 19 Abs. 2 UStG) und offene Fälle (Belege ohne Steuerbehandlung, nicht gebuchte App-Store-Auszahlungen). Je Eintrag: Frage in Klartext, gewählte Behandlung, Grund, Gegenposition, Quelle, betroffene Belege mit Anzahl und der Betrag im schlimmsten Fall. rulePoints nennt die offenen Punkte der geltenden Steuerregeln; sie gelten für jede Firma. Quellen, die nicht gelesen werden konnten, stehen mit Grund in unavailable. Die Liste erzeugt keine Aufgabe. Ohne Firmenauswahl 409 NO_COMPANY_SELECTED.",
+      description: "Worauf die Zahlen der aktiven Firma heute beruhen, ohne dass es amtlich belegt ist: Annahmen (die Plattform hat eine vorsichtige Behandlung gewählt, etwa Gebühren von Zahlungsanbietern oder Einnahmen im Gesamtumsatz nach § 19 Abs. 2 UStG) und offene Fälle (Belege ohne Steuerbehandlung, nicht gebuchte App-Store-Auszahlungen, aktive Investitionsabzugsbeträge, deren Abzugsjahr beendet ist und dessen Gewinn die Grenze nach § 7g EStG übersteigt oder sich nicht ermitteln lässt). Je Eintrag: Frage in Klartext, gewählte Behandlung, Grund, Gegenposition, Quelle, betroffene Belege mit Anzahl und der Betrag im schlimmsten Fall. rulePoints nennt die offenen Punkte der geltenden Steuerregeln; sie gelten für jede Firma. Quellen, die nicht gelesen werden konnten, stehen mit Grund in unavailable. Die Liste erzeugt keine Aufgabe. Ohne Firmenauswahl 409 NO_COMPANY_SELECTED.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {

@@ -31,7 +31,6 @@ export type ZugferdProfile = 'MINIMUM' | 'BASIC_WL' | 'BASIC' | 'EN16931' | 'EXT
 export type BookkeepingPaymentStatus = 'unmatched' | 'cash_confirmed' | 'partially_matched' | 'fully_matched';
 export type BookkeepingRevenueCategory = 'customer_invoice' | 'interest' | 'refund' | 'other' | 'asset_disposal' | 'pos_sale' | 'saas_revenue_apple_iap' | 'saas_revenue_google_iap';
 export type IapPayoutPlatform = 'apple' | 'google';
-export type BookkeepingExpenseCategory = 'infrastructure' | 'office' | 'software' | 'hardware' | 'travel' | 'marketing' | 'legal' | 'accounting' | 'insurance' | 'personnel' | 'depreciation' | 'interest_expense' | 'rent' | 'bank_fees' | 'professional_services' | 'other' | 'private_withdrawal' | 'ust_payment';
 export type BookkeepingAssetType = 'equipment' | 'vehicle' | 'software' | 'furniture' | 'leasehold_improvement' | 'land' | 'building' | 'building_equipment' | 'intangible' | 'digital_asset' | 'other';
 export type DepreciationMethod = 'linear' | 'degressive' | 'immediate_gwg' | 'sammelposten' | 'digital_afa' | 'none';
 export type BuildingType = 'wohngebaeude_post2022' | 'wohngebaeude_1925_2022' | 'wohngebaeude_pre1925' | 'nichtwohngebaeude' | 'denkmal_7i' | 'mietwohnungsbau_7b';
@@ -96,6 +95,7 @@ export type PfInsightStatus = 'open' | 'accepted' | 'dismissed' | 'resolved';
 export type PfInsightSeverity = 'info' | 'warn' | 'critical';
 export type PfAllocationKind = 'percent' | 'fixed' | 'remainder';
 export type ExpenseVatTreatmentSource = 'receipt' | 'supplier_profile' | 'platform_rule' | 'platform_assumption';
+export type BookkeepingExpenseCategory = 'infrastructure' | 'office' | 'software' | 'hardware' | 'travel' | 'marketing' | 'legal' | 'accounting' | 'insurance' | 'personnel' | 'depreciation' | 'interest_expense' | 'rent' | 'bank_fees' | 'professional_services' | 'other' | 'private_withdrawal' | 'ust_payment' | 'vehicle_leasing' | 'vehicle_tax_insurance' | 'vehicle_running' | 'hospitality' | 'gifts' | 'subsistence' | 'limited_deductible';
 
 // ============================================================================
 // BASE APP TYPES (schema.ts)

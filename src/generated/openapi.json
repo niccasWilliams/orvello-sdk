@@ -54433,7 +54433,14 @@
                 "professional_services",
                 "other",
                 "private_withdrawal",
-                "ust_payment"
+                "ust_payment",
+                "vehicle_leasing",
+                "vehicle_tax_insurance",
+                "vehicle_running",
+                "hospitality",
+                "gifts",
+                "subsistence",
+                "limited_deductible"
               ]
             }
           },
@@ -54719,7 +54726,14 @@
                       "bank_fees",
                       "professional_services",
                       "other",
-                      "ust_payment"
+                      "ust_payment",
+                      "vehicle_leasing",
+                      "vehicle_tax_insurance",
+                      "vehicle_running",
+                      "hospitality",
+                      "gifts",
+                      "subsistence",
+                      "limited_deductible"
                     ]
                   },
                   "vendor": {
@@ -55343,7 +55357,14 @@
                 "professional_services",
                 "other",
                 "private_withdrawal",
-                "ust_payment"
+                "ust_payment",
+                "vehicle_leasing",
+                "vehicle_tax_insurance",
+                "vehicle_running",
+                "hospitality",
+                "gifts",
+                "subsistence",
+                "limited_deductible"
               ]
             }
           },
@@ -55630,7 +55651,14 @@
                           "bank_fees",
                           "professional_services",
                           "other",
-                          "ust_payment"
+                          "ust_payment",
+                          "vehicle_leasing",
+                          "vehicle_tax_insurance",
+                          "vehicle_running",
+                          "hospitality",
+                          "gifts",
+                          "subsistence",
+                          "limited_deductible"
                         ]
                       },
                       "costCenterId": {
@@ -56030,7 +56058,14 @@
                           "bank_fees",
                           "professional_services",
                           "other",
-                          "ust_payment"
+                          "ust_payment",
+                          "vehicle_leasing",
+                          "vehicle_tax_insurance",
+                          "vehicle_running",
+                          "hospitality",
+                          "gifts",
+                          "subsistence",
+                          "limited_deductible"
                         ]
                       },
                       "vendor": {
@@ -57141,7 +57176,14 @@
                       "bank_fees",
                       "professional_services",
                       "other",
-                      "ust_payment"
+                      "ust_payment",
+                      "vehicle_leasing",
+                      "vehicle_tax_insurance",
+                      "vehicle_running",
+                      "hospitality",
+                      "gifts",
+                      "subsistence",
+                      "limited_deductible"
                     ]
                   },
                   "vendor": {
@@ -60581,7 +60623,14 @@
                       "bank_fees",
                       "professional_services",
                       "other",
-                      "ust_payment"
+                      "ust_payment",
+                      "vehicle_leasing",
+                      "vehicle_tax_insurance",
+                      "vehicle_running",
+                      "hospitality",
+                      "gifts",
+                      "subsistence",
+                      "limited_deductible"
                     ]
                   },
                   "vendorInvoiceNumber": {
@@ -61877,7 +61926,7 @@
           "assets"
         ],
         "summary": "IAB anlegen (geplante Investition)",
-        "description": "Erstellt einen Investitionsabzugsbetrag: Bis zu 50% der geplanten AK werden vom Gewinn des Abzugsjahres abgezogen. Prüft die Gewinngrenze (§7g Abs. 1: höchstens 200.000 €) am Gewinn des Abzugsjahres ohne den Abzug; lässt er sich nicht ermitteln, lehnt der Aufruf mit 422 `IAB_NOT_ALLOWED` und Grund ab. 3-Jahres-Frist wird gesetzt.",
+        "description": "Erstellt einen Investitionsabzugsbetrag: Bis zu 50% der geplanten AK werden vom Gewinn des Abzugsjahres abgezogen. Prüft die Gewinngrenze (§7g Abs. 1: höchstens 200.000 €) am Gewinn des Abzugsjahres ohne den Abzug; lässt er sich nicht ermitteln, lehnt der Aufruf mit 422 `IAB_NOT_ALLOWED` und Grund ab. Dasselbe gilt, wenn die noch offenen Abzugsbeträge aus Abzugsjahr und drei Vorjahren mit dem neuen zusammen 200.000 € übersteigen (§7g Abs. 1 Satz 4). 3-Jahres-Frist wird gesetzt.",
         "responses": {
           "201": {
             "description": "JSON response",
@@ -64142,6 +64191,27 @@
                                 "ustPayment": {
                                   "type": "number"
                                 },
+                                "vehicleLeasing": {
+                                  "type": "number"
+                                },
+                                "vehicleTaxInsurance": {
+                                  "type": "number"
+                                },
+                                "vehicleRunning": {
+                                  "type": "number"
+                                },
+                                "hospitality": {
+                                  "type": "number"
+                                },
+                                "gifts": {
+                                  "type": "number"
+                                },
+                                "subsistence": {
+                                  "type": "number"
+                                },
+                                "limitedDeductible": {
+                                  "type": "number"
+                                },
                                 "other": {
                                   "type": "number"
                                 },
@@ -64166,6 +64236,13 @@
                                 "bankFees",
                                 "professionalServices",
                                 "ustPayment",
+                                "vehicleLeasing",
+                                "vehicleTaxInsurance",
+                                "vehicleRunning",
+                                "hospitality",
+                                "gifts",
+                                "subsistence",
+                                "limitedDeductible",
                                 "other",
                                 "total"
                               ],
@@ -64458,14 +64535,7 @@
                                   "key": {
                                     "type": "string",
                                     "enum": [
-                                      "gifts",
-                                      "hospitality",
-                                      "subsistence",
                                       "home_office",
-                                      "other_limited",
-                                      "vehicle_leasing",
-                                      "vehicle_tax_insurance",
-                                      "vehicle_running",
                                       "commuting",
                                       "non_deductible"
                                     ]
@@ -102050,7 +102120,7 @@
           "overview"
         ],
         "summary": "Annahmen und offene Fälle",
-        "description": "Worauf die Zahlen der aktiven Firma heute beruhen, ohne dass es amtlich belegt ist: Annahmen (die Plattform hat eine vorsichtige Behandlung gewählt, etwa Gebühren von Zahlungsanbietern oder Einnahmen im Gesamtumsatz nach § 19 Abs. 2 UStG) und offene Fälle (Belege ohne Steuerbehandlung, nicht gebuchte App-Store-Auszahlungen). Je Eintrag: Frage in Klartext, gewählte Behandlung, Grund, Gegenposition, Quelle, betroffene Belege mit Anzahl und der Betrag im schlimmsten Fall. rulePoints nennt die offenen Punkte der geltenden Steuerregeln; sie gelten für jede Firma. Quellen, die nicht gelesen werden konnten, stehen mit Grund in unavailable. Die Liste erzeugt keine Aufgabe. Ohne Firmenauswahl 409 NO_COMPANY_SELECTED.",
+        "description": "Worauf die Zahlen der aktiven Firma heute beruhen, ohne dass es amtlich belegt ist: Annahmen (die Plattform hat eine vorsichtige Behandlung gewählt, etwa Gebühren von Zahlungsanbietern oder Einnahmen im Gesamtumsatz nach § 19 Abs. 2 UStG) und offene Fälle (Belege ohne Steuerbehandlung, nicht gebuchte App-Store-Auszahlungen, aktive Investitionsabzugsbeträge, deren Abzugsjahr beendet ist und dessen Gewinn die Grenze nach § 7g EStG übersteigt oder sich nicht ermitteln lässt). Je Eintrag: Frage in Klartext, gewählte Behandlung, Grund, Gegenposition, Quelle, betroffene Belege mit Anzahl und der Betrag im schlimmsten Fall. rulePoints nennt die offenen Punkte der geltenden Steuerregeln; sie gelten für jede Firma. Quellen, die nicht gelesen werden konnten, stehen mit Grund in unavailable. Die Liste erzeugt keine Aufgabe. Ohne Firmenauswahl 409 NO_COMPANY_SELECTED.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -102109,7 +102179,8 @@
                                       "fee_assumption",
                                       "supplier_untreated",
                                       "gesamtumsatz_assumption",
-                                      "iap_import_skipped"
+                                      "iap_import_skipped",
+                                      "iab_profit_limit"
                                     ]
                                   },
                                   "status": {
@@ -102189,7 +102260,8 @@
                                                 "expense",
                                                 "revenue",
                                                 "invoice",
-                                                "iap_import"
+                                                "iap_import",
+                                                "iab"
                                               ]
                                             },
                                             "id": {
