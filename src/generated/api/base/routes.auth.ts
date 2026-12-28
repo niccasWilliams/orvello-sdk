@@ -568,7 +568,7 @@ export const apiRoutes_auth = {
     auth: {"type":"public"},
     meta: {
       tags: ["auth"],
-      summary: "Register a new direct-auth account; same answer for new and existing addresses, no session until the address is confirmed",
+      summary: "Register a new direct-auth account; same answer for new and existing addresses, no session until the address is confirmed; 422 email_undeliverable when the address cannot receive mail",
       bodyContentType: "application/json",
       validated: {"params":false,"query":false,"body":true},
     },
@@ -869,7 +869,7 @@ export const apiRoutes_auth = {
     auth: {"type":"frontend_bearer_http"},
     meta: {
       tags: ["auth"],
-      summary: "Send a fresh email-verification link to the current user",
+      summary: "Send a fresh email-verification link to the current user; 422 email_undeliverable when the address cannot receive mail",
       bodyContentType: "application/json",
       validated: {"params":false,"query":false,"body":true},
     },
@@ -1018,7 +1018,7 @@ export const apiRoutes_auth = {
     auth: {"type":"frontend_bearer_http"},
     meta: {
       tags: ["auth"],
-      summary: "Request an email change after password confirmation; the new address applies once its mailbox confirms, the old one gets a notice with an undo link",
+      summary: "Request an email change after password confirmation; the new address applies once its mailbox confirms, the old one gets a notice with an undo link; 422 email_undeliverable when the new address cannot receive mail",
       bodyContentType: "application/json",
       validated: {"params":false,"query":false,"body":true},
     },
