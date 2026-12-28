@@ -61849,7 +61849,7 @@
           "assets"
         ],
         "summary": "IAB anlegen (geplante Investition)",
-        "description": "Erstellt einen Investitionsabzugsbetrag: Bis zu 50% der geplanten AK werden vom Gewinn des Abzugsjahres abgezogen. Prüft §7g-Gewinngrenze automatisch. 3-Jahres-Frist wird gesetzt.",
+        "description": "Erstellt einen Investitionsabzugsbetrag: Bis zu 50% der geplanten AK werden vom Gewinn des Abzugsjahres abgezogen. Prüft die Gewinngrenze (§7g Abs. 1: höchstens 200.000 €) am Gewinn des Abzugsjahres ohne den Abzug; lässt er sich nicht ermitteln, lehnt der Aufruf mit 422 `IAB_NOT_ALLOWED` und Grund ab. 3-Jahres-Frist wird gesetzt.",
         "responses": {
           "201": {
             "description": "JSON response",
@@ -62239,7 +62239,7 @@
           "assets"
         ],
         "summary": "IAB rückabwickeln (Frist abgelaufen)",
-        "description": "Rückabwicklung: Abzugsbetrag wird zum Gewinn hinzugerechnet + 6% Zinsen pro Jahr (§7g Abs. 3).",
+        "description": "Rückabwicklung: Der Abzugsbetrag wird im Abzugsjahr rückgängig gemacht (§7g Abs. 3). Zinsen fallen auf die Steuernachzahlung an (§ 238 AO: 0,15 % je vollem Monat ab 2019, vorher 0,5 %), ab 15 Monaten nach Ablauf des Abzugsjahres. Ohne `interest` bleibt `reversalInterest` leer; für einen rückabgewickelten Eintrag ohne Zinsen trägt ein erneuter Aufruf mit `interest` sie nach.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -62313,6 +62313,24 @@
                     "type": "integer",
                     "minimum": 2000,
                     "maximum": 2100
+                  },
+                  "interest": {
+                    "type": "object",
+                    "properties": {
+                      "taxDifference": {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d{1,2})?$"
+                      },
+                      "assessmentDate": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "required": [
+                      "taxDifference",
+                      "assessmentDate"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -63405,7 +63423,7 @@
           "assets"
         ],
         "summary": "Sonderabschreibung §7g Abs. 5 anwenden",
-        "description": "Wendet Sonderabschreibung (max 20% der AK) an. Nur im Anschaffungsjahr, nur für bewegliche WG, ≥90% betriebliche Nutzung.",
+        "description": "Wendet die Sonderabschreibung einmal je Anlage an: bis 20 % der AK bei Anschaffung bis 31.12.2023, danach bis 40 %. `fiscalYear` wählt das Jahr des Ansatzes (Anschaffungsjahr und vier folgende Jahre, Vorgabe Anschaffungsjahr). Nur für bewegliche WG, ≥90% betriebliche Nutzung. Der Gewinn im Vorjahr der Anschaffung darf 200.000 € nicht übersteigen (§7g Abs. 6); lässt er sich nicht ermitteln, lehnt der Aufruf mit 422 `SONDERAFA_NOT_ALLOWED` und Grund ab.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -63478,6 +63496,11 @@
                   "amount": {
                     "type": "string",
                     "pattern": "^\\d+(\\.\\d{1,2})?$"
+                  },
+                  "fiscalYear": {
+                    "type": "integer",
+                    "minimum": 2000,
+                    "maximum": 2100
                   }
                 },
                 "required": [
@@ -67179,7 +67202,7 @@
           "reports"
         ],
         "summary": "UStVA-Voranmeldung",
-        "description": "Erzeugt die Umsatzsteuer-Voranmeldung (UStVA) für eine bestimmte Periode (Monat/Quartal/Jahr). Enthält Umsatzsteuer-Eingangsteuer, Ausgangsteuer und den zu zahlenden/erstattbaren Betrag.",
+        "description": "Erzeugt die Umsatzsteuer-Voranmeldung (UStVA) für eine bestimmte Periode (Monat/Quartal/Jahr). Enthält Umsatzsteuer-Eingangsteuer, Ausgangsteuer und den zu zahlenden/erstattbaren Betrag. `form` nennt dieselben Beträge in der Reihenfolge des amtlichen Vordrucks USt 1 A (Zeile, Kennzahl, Beschriftung, fertiger Eintrag) mit Quelle; für ein Jahr ohne hinterlegten Vordruck oder ein ganzes Jahr steht dort der Grund. Es wird nichts übermittelt.",
         "responses": {
           "200": {
             "description": "JSON response",
@@ -67768,6 +67791,267 @@
                             "reportFingerprint": {
                               "type": "string"
                             },
+                            "form": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "status": {
+                                      "type": "string",
+                                      "const": "available"
+                                    },
+                                    "formId": {
+                                      "type": "string"
+                                    },
+                                    "formYear": {
+                                      "type": "number"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "sources": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "norm": {
+                                            "type": "string"
+                                          },
+                                          "url": {
+                                            "type": "string"
+                                          },
+                                          "retrievedAt": {
+                                            "type": "string"
+                                          },
+                                          "covers": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "norm",
+                                          "url",
+                                          "retrievedAt",
+                                          "covers"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "openPoints": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "sections": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "key": {
+                                            "type": "string",
+                                            "enum": [
+                                              "A",
+                                              "B",
+                                              "C",
+                                              "D",
+                                              "E",
+                                              "F",
+                                              "G",
+                                              "H",
+                                              "I"
+                                            ]
+                                          },
+                                          "label": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "key",
+                                          "label"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "zeile": {
+                                            "type": "number"
+                                          },
+                                          "section": {
+                                            "type": "string",
+                                            "enum": [
+                                              "A",
+                                              "B",
+                                              "C",
+                                              "D",
+                                              "E",
+                                              "F",
+                                              "G",
+                                              "H",
+                                              "I"
+                                            ]
+                                          },
+                                          "label": {
+                                            "type": "string"
+                                          },
+                                          "base": {
+                                            "anyOf": [
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "kz": {
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ]
+                                                  },
+                                                  "value": {
+                                                    "anyOf": [
+                                                      {
+                                                        "type": "integer",
+                                                        "minimum": -9007199254740991,
+                                                        "maximum": 9007199254740991
+                                                      },
+                                                      {
+                                                        "type": "null"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "entry": {
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "kz",
+                                                  "value",
+                                                  "entry"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "tax": {
+                                            "anyOf": [
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "kz": {
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ]
+                                                  },
+                                                  "value": {
+                                                    "anyOf": [
+                                                      {
+                                                        "type": "integer",
+                                                        "minimum": -9007199254740991,
+                                                        "maximum": 9007199254740991
+                                                      },
+                                                      {
+                                                        "type": "null"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "entry": {
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "kz",
+                                                  "value",
+                                                  "entry"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "status": {
+                                            "type": "string",
+                                            "enum": [
+                                              "computed",
+                                              "incomplete",
+                                              "not_computed"
+                                            ]
+                                          },
+                                          "reason": {
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "zeile",
+                                          "section",
+                                          "label",
+                                          "base",
+                                          "tax",
+                                          "status",
+                                          "reason"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "status",
+                                    "formId",
+                                    "formYear",
+                                    "name",
+                                    "sources",
+                                    "openPoints",
+                                    "sections",
+                                    "lines"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "status": {
+                                      "type": "string",
+                                      "const": "unavailable"
+                                    },
+                                    "cause": {
+                                      "type": "string",
+                                      "enum": [
+                                        "year_without_form",
+                                        "annual_period"
+                                      ]
+                                    },
+                                    "year": {
+                                      "type": "number"
+                                    },
+                                    "reason": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "status",
+                                    "cause",
+                                    "year",
+                                    "reason"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            },
                             "taxEvents": {
                               "type": "array",
                               "items": {
@@ -67838,7 +68122,8 @@
                             "outputVat",
                             "inputVat",
                             "taxLiability",
-                            "currency"
+                            "currency",
+                            "form"
                           ],
                           "additionalProperties": false
                         },
@@ -76902,34 +77187,16 @@
                                         "sammelpostenDurationYears": {
                                           "type": "number"
                                         },
-                                        "degressiveMaxRate": {
-                                          "type": "number"
-                                        },
-                                        "degressiveLinearMultiplier": {
-                                          "type": "number"
-                                        },
-                                        "degressiveAllowed": {
-                                          "type": "boolean"
-                                        },
-                                        "sonderafaMaxRate": {
-                                          "type": "number"
-                                        },
                                         "sonderafaProfitLimit": {
                                           "type": "number"
                                         },
                                         "digitalUsefulLifeMonths": {
                                           "type": "number"
                                         },
-                                        "sonderafaClaimWindowYears": {
-                                          "type": "number"
-                                        },
                                         "iabMaxDeductionRate": {
                                           "type": "number"
                                         },
                                         "iabDeadlineYears": {
-                                          "type": "number"
-                                        },
-                                        "iabReversalInterestRate": {
                                           "type": "number"
                                         }
                                       },
@@ -76938,16 +77205,10 @@
                                         "sammelpostenLowerBound",
                                         "sammelpostenUpperBound",
                                         "sammelpostenDurationYears",
-                                        "degressiveMaxRate",
-                                        "degressiveLinearMultiplier",
-                                        "degressiveAllowed",
-                                        "sonderafaMaxRate",
                                         "sonderafaProfitLimit",
                                         "digitalUsefulLifeMonths",
-                                        "sonderafaClaimWindowYears",
                                         "iabMaxDeductionRate",
-                                        "iabDeadlineYears",
-                                        "iabReversalInterestRate"
+                                        "iabDeadlineYears"
                                       ],
                                       "additionalProperties": false
                                     },
@@ -77078,34 +77339,16 @@
                                         "sammelpostenDurationYears": {
                                           "type": "number"
                                         },
-                                        "degressiveMaxRate": {
-                                          "type": "number"
-                                        },
-                                        "degressiveLinearMultiplier": {
-                                          "type": "number"
-                                        },
-                                        "degressiveAllowed": {
-                                          "type": "boolean"
-                                        },
-                                        "sonderafaMaxRate": {
-                                          "type": "number"
-                                        },
                                         "sonderafaProfitLimit": {
                                           "type": "number"
                                         },
                                         "digitalUsefulLifeMonths": {
                                           "type": "number"
                                         },
-                                        "sonderafaClaimWindowYears": {
-                                          "type": "number"
-                                        },
                                         "iabMaxDeductionRate": {
                                           "type": "number"
                                         },
                                         "iabDeadlineYears": {
-                                          "type": "number"
-                                        },
-                                        "iabReversalInterestRate": {
                                           "type": "number"
                                         }
                                       },
@@ -77114,16 +77357,10 @@
                                         "sammelpostenLowerBound",
                                         "sammelpostenUpperBound",
                                         "sammelpostenDurationYears",
-                                        "degressiveMaxRate",
-                                        "degressiveLinearMultiplier",
-                                        "degressiveAllowed",
-                                        "sonderafaMaxRate",
                                         "sonderafaProfitLimit",
                                         "digitalUsefulLifeMonths",
-                                        "sonderafaClaimWindowYears",
                                         "iabMaxDeductionRate",
-                                        "iabDeadlineYears",
-                                        "iabReversalInterestRate"
+                                        "iabDeadlineYears"
                                       ],
                                       "additionalProperties": false
                                     },

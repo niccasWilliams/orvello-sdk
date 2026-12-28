@@ -3782,14 +3782,14 @@ export type BookkeepingAsset = {
   residualValue: string;
   /**
    * Degressive AfA (§7 Abs. 2 EStG)
-   * z.B. "0.25" für 25% – max 25% oder 2,5× linear
+   * z.B. "0.25" für 25% – Hoechstsatz je Anschaffungsdatum: tax-rules/depreciation.rules.ts
    */
   degressiveRate: string | null;
   /** Zeitpunkt Wechsel degressive → linear (§7 Abs. 3) */
   switchedToLinearDate: Date | null;
   /** Sonderabschreibung (§7g Abs. 5 EStG) */
   sonderafaApplied: boolean;
-  /** Betrag der Sonderabschreibung (max 20% AK) */
+  /** Betrag der Sonderabschreibung (Hoechstsatz je Anschaffungsdatum: tax-rules/depreciation.rules.ts) */
   sonderafaAmount: string | null;
   /** Jahr der Inanspruchnahme */
   sonderafaYear: number | null;
@@ -3912,14 +3912,14 @@ export type BookkeepingAssetInsert = {
   residualValue?: string;
   /**
    * Degressive AfA (§7 Abs. 2 EStG)
-   * z.B. "0.25" für 25% – max 25% oder 2,5× linear
+   * z.B. "0.25" für 25% – Hoechstsatz je Anschaffungsdatum: tax-rules/depreciation.rules.ts
    */
   degressiveRate?: string | null;
   /** Zeitpunkt Wechsel degressive → linear (§7 Abs. 3) */
   switchedToLinearDate?: Date | null;
   /** Sonderabschreibung (§7g Abs. 5 EStG) */
   sonderafaApplied?: boolean;
-  /** Betrag der Sonderabschreibung (max 20% AK) */
+  /** Betrag der Sonderabschreibung (Hoechstsatz je Anschaffungsdatum: tax-rules/depreciation.rules.ts) */
   sonderafaAmount?: string | null;
   /** Jahr der Inanspruchnahme */
   sonderafaYear?: number | null;
@@ -4293,7 +4293,7 @@ export type IabEntry = {
   reversedAt: Date | null;
   /** = deductionAmount (wird zum Gewinn hinzugerechnet) */
   reversalAmount: string | null;
-  /** 6% p.a. Zinsen (§7g Abs. 3 EStG) */
+  /** Zinsen auf die Steuernachzahlung (§7g Abs. 3 EStG, § 238 AO); null = Bescheid fehlt noch */
   reversalInterest: string | null;
   /** Jahr der Rueckabwicklung */
   reversalFiscalYear: number | null;
@@ -4338,7 +4338,7 @@ export type IabEntryInsert = {
   reversedAt?: Date | null;
   /** = deductionAmount (wird zum Gewinn hinzugerechnet) */
   reversalAmount?: string | null;
-  /** 6% p.a. Zinsen (§7g Abs. 3 EStG) */
+  /** Zinsen auf die Steuernachzahlung (§7g Abs. 3 EStG, § 238 AO); null = Bescheid fehlt noch */
   reversalInterest?: string | null;
   /** Jahr der Rueckabwicklung */
   reversalFiscalYear?: number | null;

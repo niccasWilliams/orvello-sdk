@@ -1282,6 +1282,10 @@ export type BookkeepingAssetsIabReverseParams = {
 export type BookkeepingAssetsIabReverseQuery = undefined;
 export type BookkeepingAssetsIabReverseBody = {
   reversalFiscalYear: number;
+  interest?: {
+  taxDifference: string;
+  assessmentDate: string;
+};
 };
 export type BookkeepingAssetsIabReverseResponseData = IabEntry;
 export type BookkeepingAssetsIabReverseResponse = import("../types").ApiEnvelope<BookkeepingAssetsIabReverseResponseData>;
@@ -1432,6 +1436,7 @@ export type BookkeepingAssetsApplySonderafaParams = {
 export type BookkeepingAssetsApplySonderafaQuery = undefined;
 export type BookkeepingAssetsApplySonderafaBody = {
   amount: string;
+  fiscalYear?: number;
 };
 export type BookkeepingAssetsApplySonderafaResponseData = BookkeepingAsset;
 export type BookkeepingAssetsApplySonderafaResponse = import("../types").ApiEnvelope<BookkeepingAssetsApplySonderafaResponseData>;
@@ -2153,6 +2158,45 @@ export type BookkeepingReportsVatUstvaResponseData = {
   message: string;
 }>;
   reportFingerprint?: string;
+  form: {
+  status: "available";
+  formId: string;
+  formYear: number;
+  name: string;
+  sources: Array<{
+  norm: string;
+  url: string;
+  retrievedAt: string;
+  covers: string;
+}>;
+  openPoints: Array<string>;
+  sections: Array<{
+  key: "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
+  label: string;
+}>;
+  lines: Array<{
+  zeile: number;
+  section: "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
+  label: string;
+  base: {
+  kz: string | null;
+  value: number | null;
+  entry: string | null;
+} | null;
+  tax: {
+  kz: string | null;
+  value: number | null;
+  entry: string | null;
+} | null;
+  status: "computed" | "incomplete" | "not_computed";
+  reason: string | null;
+}>;
+} | {
+  status: "unavailable";
+  cause: "year_without_form" | "annual_period";
+  year: number;
+  reason: string;
+};
   taxEvents?: Array<{
   id: number;
   expenseId: number;
@@ -3214,16 +3258,10 @@ export type BookkeepingTaxParamsHealthResponseData = {
   sammelpostenLowerBound: number;
   sammelpostenUpperBound: number;
   sammelpostenDurationYears: number;
-  degressiveMaxRate: number;
-  degressiveLinearMultiplier: number;
-  degressiveAllowed: boolean;
-  sonderafaMaxRate: number;
   sonderafaProfitLimit: number;
   digitalUsefulLifeMonths: number;
-  sonderafaClaimWindowYears: number;
   iabMaxDeductionRate: number;
   iabDeadlineYears: number;
-  iabReversalInterestRate: number;
 };
   vat: {
   standardRate: number;
@@ -5724,7 +5762,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","assets"],
       summary: "IAB anlegen (geplante Investition)",
-      description: "Erstellt einen Investitionsabzugsbetrag: Bis zu 50% der geplanten AK werden vom Gewinn des Abzugsjahres abgezogen. Prüft §7g-Gewinngrenze automatisch. 3-Jahres-Frist wird gesetzt.",
+      description: "Erstellt einen Investitionsabzugsbetrag: Bis zu 50% der geplanten AK werden vom Gewinn des Abzugsjahres abgezogen. Prüft die Gewinngrenze (§7g Abs. 1: höchstens 200.000 €) am Gewinn des Abzugsjahres ohne den Abzug; lässt er sich nicht ermitteln, lehnt der Aufruf mit 422 `IAB_NOT_ALLOWED` und Grund ab. 3-Jahres-Frist wird gesetzt.",
       validated: {"params":false,"query":false,"body":true},
     },
     types: null as unknown as {
@@ -5781,7 +5819,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","assets"],
       summary: "IAB rückabwickeln (Frist abgelaufen)",
-      description: "Rückabwicklung: Abzugsbetrag wird zum Gewinn hinzugerechnet + 6% Zinsen pro Jahr (§7g Abs. 3).",
+      description: "Rückabwicklung: Der Abzugsbetrag wird im Abzugsjahr rückgängig gemacht (§7g Abs. 3). Zinsen fallen auf die Steuernachzahlung an (§ 238 AO: 0,15 % je vollem Monat ab 2019, vorher 0,5 %), ab 15 Monaten nach Ablauf des Abzugsjahres. Ohne `interest` bleibt `reversalInterest` leer; für einen rückabgewickelten Eintrag ohne Zinsen trägt ein erneuter Aufruf mit `interest` sie nach.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
@@ -5933,7 +5971,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","assets"],
       summary: "Sonderabschreibung §7g Abs. 5 anwenden",
-      description: "Wendet Sonderabschreibung (max 20% der AK) an. Nur im Anschaffungsjahr, nur für bewegliche WG, ≥90% betriebliche Nutzung.",
+      description: "Wendet die Sonderabschreibung einmal je Anlage an: bis 20 % der AK bei Anschaffung bis 31.12.2023, danach bis 40 %. `fiscalYear` wählt das Jahr des Ansatzes (Anschaffungsjahr und vier folgende Jahre, Vorgabe Anschaffungsjahr). Nur für bewegliche WG, ≥90% betriebliche Nutzung. Der Gewinn im Vorjahr der Anschaffung darf 200.000 € nicht übersteigen (§7g Abs. 6); lässt er sich nicht ermitteln, lehnt der Aufruf mit 422 `SONDERAFA_NOT_ALLOWED` und Grund ab.",
       validated: {"params":true,"query":false,"body":true},
     },
     types: null as unknown as {
@@ -6252,7 +6290,7 @@ export const apiRoutes_bookkeeping = {
     meta: {
       tags: ["bookkeeping","reports"],
       summary: "UStVA-Voranmeldung",
-      description: "Erzeugt die Umsatzsteuer-Voranmeldung (UStVA) für eine bestimmte Periode (Monat/Quartal/Jahr). Enthält Umsatzsteuer-Eingangsteuer, Ausgangsteuer und den zu zahlenden/erstattbaren Betrag.",
+      description: "Erzeugt die Umsatzsteuer-Voranmeldung (UStVA) für eine bestimmte Periode (Monat/Quartal/Jahr). Enthält Umsatzsteuer-Eingangsteuer, Ausgangsteuer und den zu zahlenden/erstattbaren Betrag. `form` nennt dieselben Beträge in der Reihenfolge des amtlichen Vordrucks USt 1 A (Zeile, Kennzahl, Beschriftung, fertiger Eintrag) mit Quelle; für ein Jahr ohne hinterlegten Vordruck oder ein ganzes Jahr steht dort der Grund. Es wird nichts übermittelt.",
       validated: {"params":false,"query":true,"body":false},
     },
     types: null as unknown as {
