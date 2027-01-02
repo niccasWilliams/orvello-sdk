@@ -53707,6 +53707,114 @@
         ]
       }
     },
+    "/bookkeeping/revenues/:id/customer-vat-id": {
+      "put": {
+        "operationId": "bookkeeping_revenues_set_customer_vat_id",
+        "tags": [
+          "bookkeeping",
+          "revenues"
+        ],
+        "summary": "USt-IdNr. des Kunden an einer bestätigten Einnahme nachtragen",
+        "description": "Trägt die USt-IdNr. des Kunden an einer bestätigten Einnahme ohne Rechnung nach oder berichtigt sie; alle anderen Felder bleiben unveränderlich, weitere Felder im Body sind 400. Danach steht ein Umsatz an EU-Unternehmer in der Zusammenfassenden Meldung unter recipients statt openCases. Verlangt Firmen-Editor und Zugriff auf die Kostenstelle (sonst 404 REVENUE_NOT_FOUND). Ablehnungen: Einnahme mit Rechnung 400 REVENUE_CUSTOMER_VAT_ID_FROM_INVOICE, In-App-Verkauf 422 REVENUE_CUSTOMER_VAT_ID_FROM_CONTRACT, unbrauchbare Nummer 422 REVENUE_CUSTOMER_VAT_ID_INVALID, unbestätigte Einnahme 422 REVENUE_NOT_CONFIRMED (dann bookkeeping_revenues_update), Einnahme- oder Leistungsdatum im abgeschlossenen Zeitraum 422 BOOKKEEPING_PERIOD_LOCKED. Optional expectedRevision: bei Abweichung 409 STALE_WRITE. Es entsteht ein Protokolleintrag revenue_update mit altem und neuem Wert, bei unveränderter Nummer keiner.",
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "data": {
+                      "anyOf": [
+                        {},
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerUstId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "customerUstId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "frontendBearer": []
+          }
+        ],
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
+      }
+    },
     "/bookkeeping/revenues/:id/confirm-cash": {
       "post": {
         "operationId": "bookkeeping_revenues_confirm_cash",

@@ -1365,7 +1365,7 @@ export type Invoice = {
   customerCountry: string | null;
   customerEmail: string | null;
   customerPhone: string | null;
-  /** USt-IdNr für B2B (optional) */
+  /** USt-IdNr für B2B (optional), Stand bei der Ausstellung, auch bei einer Kundenfirma (#10163) */
   customerUstId: string | null;
   language: string;
   /** Bankverbindung: Welches Konto soll auf der Rechnung stehen? */
@@ -1476,7 +1476,7 @@ export type InvoiceInsert = {
   customerCountry?: string | null;
   customerEmail?: string | null;
   customerPhone?: string | null;
-  /** USt-IdNr für B2B (optional) */
+  /** USt-IdNr für B2B (optional), Stand bei der Ausstellung, auch bei einer Kundenfirma (#10163) */
   customerUstId?: string | null;
   language?: string;
   /** Bankverbindung: Welches Konto soll auf der Rechnung stehen? */

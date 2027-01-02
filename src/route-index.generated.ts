@@ -243,6 +243,7 @@ export const ROUTE_INDEX: Readonly<Record<string, RouteIndexEntry>> = {
   "bookkeeping_revenues_revoke_cash_confirm": ["POST", "/bookkeeping/revenues/:id/revoke-cash-confirm", "b", "frontend_permission_http", 5],
   "bookkeeping_revenues_search": ["GET", "/bookkeeping/revenues", "b", "frontend_permission_http", 2],
   "bookkeeping_revenues_set_cost_center": ["POST", "/bookkeeping/revenues/cost-center", "b", "frontend_permission_http", 4],
+  "bookkeeping_revenues_set_customer_vat_id": ["PUT", "/bookkeeping/revenues/:id/customer-vat-id", "b", "frontend_permission_http", 5],
   "bookkeeping_revenues_update": ["PUT", "/bookkeeping/revenues/:id", "b", "frontend_permission_http", 5],
   "bookkeeping_revenues_upload_receipt": ["POST", "/bookkeeping/revenues/:id/upload-receipt", "b", "frontend_permission_http", 1],
   "bookkeeping_saved_views_create": ["POST", "/bookkeeping/saved-views", "b", "frontend_permission_http", 4],

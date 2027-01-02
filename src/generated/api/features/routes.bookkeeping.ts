@@ -366,6 +366,17 @@ export type BookkeepingRevenuesConfirmBody = {
 export type BookkeepingRevenuesConfirmResponseData = BookkeepingRevenue;
 export type BookkeepingRevenuesConfirmResponse = import("../types").ApiEnvelope<BookkeepingRevenuesConfirmResponseData>;
 
+export type BookkeepingRevenuesSetCustomerVatIdParams = {
+  id: number;
+};
+export type BookkeepingRevenuesSetCustomerVatIdQuery = undefined;
+export type BookkeepingRevenuesSetCustomerVatIdBody = {
+  customerUstId: string;
+  expectedRevision?: number;
+};
+export type BookkeepingRevenuesSetCustomerVatIdResponseData = BookkeepingRevenue;
+export type BookkeepingRevenuesSetCustomerVatIdResponse = import("../types").ApiEnvelope<BookkeepingRevenuesSetCustomerVatIdResponseData>;
+
 export type BookkeepingRevenuesConfirmCashParams = {
   id: number;
 };
@@ -4986,6 +4997,25 @@ export const apiRoutes_bookkeeping = {
       body: BookkeepingRevenuesConfirmBody;
       response: BookkeepingRevenuesConfirmResponse;
       responseData: BookkeepingRevenuesConfirmResponseData;
+    },
+  },
+  // Contract source: explicit
+  "bookkeeping_revenues_set_customer_vat_id": {
+    method: "PUT",
+    path: "/bookkeeping/revenues/:id/customer-vat-id",
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
+    meta: {
+      tags: ["bookkeeping","revenues"],
+      summary: "USt-IdNr. des Kunden an einer bestätigten Einnahme nachtragen",
+      description: "Trägt die USt-IdNr. des Kunden an einer bestätigten Einnahme ohne Rechnung nach oder berichtigt sie; alle anderen Felder bleiben unveränderlich, weitere Felder im Body sind 400. Danach steht ein Umsatz an EU-Unternehmer in der Zusammenfassenden Meldung unter recipients statt openCases. Verlangt Firmen-Editor und Zugriff auf die Kostenstelle (sonst 404 REVENUE_NOT_FOUND). Ablehnungen: Einnahme mit Rechnung 400 REVENUE_CUSTOMER_VAT_ID_FROM_INVOICE, In-App-Verkauf 422 REVENUE_CUSTOMER_VAT_ID_FROM_CONTRACT, unbrauchbare Nummer 422 REVENUE_CUSTOMER_VAT_ID_INVALID, unbestätigte Einnahme 422 REVENUE_NOT_CONFIRMED (dann bookkeeping_revenues_update), Einnahme- oder Leistungsdatum im abgeschlossenen Zeitraum 422 BOOKKEEPING_PERIOD_LOCKED. Optional expectedRevision: bei Abweichung 409 STALE_WRITE. Es entsteht ein Protokolleintrag revenue_update mit altem und neuem Wert, bei unveränderter Nummer keiner.",
+      validated: {"params":true,"query":false,"body":true},
+    },
+    types: null as unknown as {
+      params: BookkeepingRevenuesSetCustomerVatIdParams;
+      query: BookkeepingRevenuesSetCustomerVatIdQuery;
+      body: BookkeepingRevenuesSetCustomerVatIdBody;
+      response: BookkeepingRevenuesSetCustomerVatIdResponse;
+      responseData: BookkeepingRevenuesSetCustomerVatIdResponseData;
     },
   },
   // Contract source: explicit
