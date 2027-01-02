@@ -5878,7 +5878,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/providers": {
@@ -5992,7 +5995,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/institutes": {
@@ -6119,7 +6125,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections": {
@@ -6454,7 +6463,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       },
       "post": {
         "operationId": "banking_company_fints_create_connection",
@@ -6837,7 +6849,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/credentials": {
@@ -7204,7 +7219,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId": {
@@ -7293,7 +7311,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/unlock": {
@@ -7657,7 +7678,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/audit": {
@@ -7802,7 +7826,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/accounts": {
@@ -7979,7 +8006,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/accounts/:bankAccountId/binding": {
@@ -8099,7 +8129,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       },
       "delete": {
         "operationId": "banking_company_fints_unbind",
@@ -8196,7 +8229,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/accounts/:bankAccountId/ignore": {
@@ -8314,7 +8350,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/sync": {
@@ -8514,7 +8553,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId": {
@@ -8691,7 +8733,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId/continue": {
@@ -8893,7 +8938,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId/cancel": {
@@ -9004,7 +9052,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId/import": {
@@ -9146,7 +9197,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/banking/company/fints/connections/:connectionId/operations/:operationId/discard": {
@@ -9265,7 +9319,10 @@
             "frontendBearer": []
           }
         ],
-        "x-transport": "either"
+        "x-transport": "either",
+        "x-permissions": [
+          "bookkeeping_access"
+        ]
       }
     },
     "/personal-finance/accounts/overview": {

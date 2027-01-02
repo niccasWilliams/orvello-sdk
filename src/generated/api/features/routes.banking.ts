@@ -1373,7 +1373,7 @@ export const apiRoutes_banking = {
   "banking_company_accounts": {
     method: "GET",
     path: "/banking/company/accounts",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Konten und Anbieterfähigkeiten des geprüften Bereichs",
@@ -1391,7 +1391,7 @@ export const apiRoutes_banking = {
   "banking_company_providers": {
     method: "GET",
     path: "/banking/company/providers",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Verfügbare Bankanbieter",
@@ -1409,7 +1409,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_institutes": {
     method: "GET",
     path: "/banking/company/fints/institutes",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Bankinstitut suchen, ohne Bankkontakt",
@@ -1427,7 +1427,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_connections": {
     method: "GET",
     path: "/banking/company/fints/connections",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Eigene Bankverbindungen ohne Zugangsdaten",
@@ -1445,7 +1445,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_create_connection": {
     method: "POST",
     path: "/banking/company/fints/connections",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Bankzugang verschlüsselt anlegen, ohne Bankkontakt",
@@ -1463,7 +1463,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_update_credentials": {
     method: "PATCH",
     path: "/banking/company/fints/connections/:connectionId/credentials",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Zugangsdaten korrigieren und Sperrzähler erhalten",
@@ -1481,7 +1481,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_delete_connection": {
     method: "DELETE",
     path: "/banking/company/fints/connections/:connectionId",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Unverknüpften Bankzugang löschen, Sperrzähler schützen",
@@ -1499,7 +1499,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_unlock": {
     method: "POST",
     path: "/banking/company/fints/connections/:connectionId/unlock",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Banksperre nach bewusster Prüfung zurücksetzen",
@@ -1517,7 +1517,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_audit": {
     method: "GET",
     path: "/banking/company/fints/connections/:connectionId/audit",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Bereinigtes Zugriffsprotokoll des Bankzugangs",
@@ -1535,7 +1535,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_catalog": {
     method: "GET",
     path: "/banking/company/fints/connections/:connectionId/accounts",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Bankkonten aus gespeichertem Zustand, ohne Bankkontakt",
@@ -1553,7 +1553,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_bind": {
     method: "PUT",
     path: "/banking/company/fints/connections/:connectionId/accounts/:bankAccountId/binding",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Bankkonto ausdrücklich dem passenden Zielkonto zuordnen",
@@ -1571,7 +1571,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_unbind": {
     method: "DELETE",
     path: "/banking/company/fints/connections/:connectionId/accounts/:bankAccountId/binding",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Kontozuordnung ohne Bankkontakt lösen",
@@ -1589,7 +1589,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_ignore": {
     method: "POST",
     path: "/banking/company/fints/connections/:connectionId/accounts/:bankAccountId/ignore",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Bankkonto von künftigen Abfragen ausschließen",
@@ -1607,7 +1607,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_sync": {
     method: "POST",
     path: "/banking/company/fints/connections/:connectionId/sync",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Nach Nutzerauslösung Bankdialog starten; niemals automatisch",
@@ -1625,7 +1625,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_operation": {
     method: "GET",
     path: "/banking/company/fints/connections/:connectionId/operations/:operationId",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Gespeicherten Bankvorgang lesen, ohne neue Anmeldung",
@@ -1643,7 +1643,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_continue": {
     method: "POST",
     path: "/banking/company/fints/connections/:connectionId/operations/:operationId/continue",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Nach Nutzerauslösung TAN senden oder Freigabe weiter abfragen",
@@ -1661,7 +1661,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_cancel": {
     method: "POST",
     path: "/banking/company/fints/connections/:connectionId/operations/:operationId/cancel",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Laufenden Bankvorgang abbrechen",
@@ -1679,7 +1679,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_import": {
     method: "POST",
     path: "/banking/company/fints/connections/:connectionId/operations/:operationId/import",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Bankergebnis atomar und wiederholbar in zugeordnete Konten übernehmen",
@@ -1697,7 +1697,7 @@ export const apiRoutes_banking = {
   "banking_company_fints_discard": {
     method: "POST",
     path: "/banking/company/fints/connections/:connectionId/operations/:operationId/discard",
-    auth: {"type":"frontend_bearer_http"},
+    auth: {"type":"frontend_permission_http","permission":"bookkeeping_access"},
     meta: {
       tags: ["banking"],
       summary: "Bereitliegendes Bankergebnis bewusst verwerfen",

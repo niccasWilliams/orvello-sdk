@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.28 - 2027-01-02
+
+- Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
+- Live orvello-Endpoint aus der Boss/AMP-Registry (fuer Kanten-Erkennung): https://bills.geilemukke.de
+- Vertragsinhalt geaendert, Oberflaeche gleich geblieben
+
 ## 0.8.27 - 2027-01-02
 
 - Sync the node-bill contract snapshot (released automatically by node-boss on contract change).
